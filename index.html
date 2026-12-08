@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +29,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);
   font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   -webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:var(--gold2);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
@@ -63,7 +63,7 @@ h3{font-size:1.1rem;margin-bottom:6px}
 .hero{padding:64px 0 54px;background:
   radial-gradient(900px 480px at 82% -10%,rgba(216,176,74,.16),transparent 60%),
   radial-gradient(700px 400px at -10% 30%,rgba(62,201,138,.06),transparent 60%)}
-.hero .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(380px,.8fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem);font-weight:900}
 .hero .tagline{font-size:clamp(1.12rem,2vw,1.4rem);margin:18px 0 0;max-width:34ch}
 .hero .sub{color:var(--muted);margin:12px 0 0;max-width:52ch}
@@ -72,9 +72,9 @@ h3{font-size:1.1rem;margin-bottom:6px}
 .pill b{color:var(--gold2);font-weight:700}
 .shot{position:relative}
 .shot .frame{border:1px solid rgba(216,176,74,.5);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(216,176,74,.05)}
-.shot .frame img{width:100%}
+.shot .frame img{width:100%;height:auto}
 .shot .cap{font-size:.78rem;color:var(--muted);margin-top:10px;text-align:center}
-.hero .shot .frame{max-width:380px;margin:0 auto}
+.hero .shot .frame{max-width:420px;margin:0 auto}
 
 /* strip */
 .strip{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
@@ -97,9 +97,23 @@ h3{font-size:1.1rem;margin-bottom:6px}
 
 /* dashboard */
 .dash{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.dash .grid{display:grid;grid-template-columns:.62fr 1.38fr;gap:36px;align-items:start;margin-top:32px}
-.dash .panel img{border-radius:12px}
-.dash .panel .frame{max-width:386px;margin:0 auto}
+.dash .grid{display:grid;grid-template-columns:minmax(380px,430px) 1fr;gap:40px;align-items:start;margin-top:26px}
+.dash .panel .frame{max-width:430px;margin:0 auto}
+.dash .panel img{border-radius:12px;width:100%;height:auto}
+.dash .side .checks{grid-template-columns:1fr;margin-top:0}
+.dash .wide{margin-top:34px}
+.dash .wide .frame{max-width:1000px;margin:0 auto}
+.dash .wide a.zoom{display:block;cursor:zoom-in;position:relative}
+.dash .wide a.zoom:after{content:"Click to enlarge";position:absolute;right:12px;bottom:12px;background:rgba(7,20,13,.85);color:var(--gold2);border:1px solid rgba(216,176,74,.5);border-radius:999px;padding:4px 12px;font-size:.78rem}
+html[data-lang=ru] .dash .wide a.zoom:after{content:"Нажмите, чтобы увеличить"}
+.dtabs{display:inline-flex;gap:0;margin-top:18px;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.dtabs button{background:transparent;color:var(--muted);border:0;padding:7px 18px;font:inherit;font-size:.86rem;cursor:pointer}
+.dtabs button[aria-pressed=true]{background:rgba(216,176,74,.16);color:var(--gold2);font-weight:700}
+html[data-lang=en] .l-ru,html[data-lang=ru] .l-en{display:none!important}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,6,5,.94);display:none;overflow:auto;cursor:zoom-out;padding:18px}
+.lb.on{display:block}
+.lb img{max-width:none;width:min(2000px,100%);margin:0 auto;border-radius:6px}
+.lb .x{position:fixed;right:18px;top:12px;color:#fff;font-size:2rem;line-height:1}
 .checks{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 36px}
 .checks li{display:flex;gap:10px;color:var(--muted);font-size:.96rem}
 .checks li:before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px}
@@ -171,6 +185,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 @media (max-width:900px){
   section{padding:56px 0}
   .hero .grid,.dash .grid{grid-template-columns:1fr}
+  .dash .panel .frame{max-width:430px}
   .cards,.steps,.tools,.bars,.ru .cols,.checks{grid-template-columns:1fr}
   .strip .row{grid-template-columns:1fr 1fr}
   .nav ul{display:none}
@@ -228,7 +243,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <li><a href="#try">Try it</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="lang" href="#ru">RU · Русский</a>
+    <a class="lang" href="#ru" data-set="ru">RU · Русский</a>
   </div>
 </header>
 
@@ -256,8 +271,9 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       </div>
     </div>
     <div class="shot">
-      <div class="frame"><img src="assets/gs357-panel-en-top.png" alt="Golden Sniper XAU 3.57 on-chart dashboard (English): status, today and weekly profit, equity, open position, modules and the Booster line" width="442" height="746"></div>
-      <div class="cap">The on-chart dashboard of version 3.57, with the new Booster line. Frame from the MetaTrader 5 terminal on 8 Dec 2026, no open trade at that moment. Not a live-trading screenshot.</div>
+      <div class="frame"><img class="l-en" src="assets/gs357-panel-en-top.png" srcset="assets/gs357-panel-en-top.png 1x, assets/gs357-panel-en-top-2x.png 2x" alt="Golden Sniper XAU 3.57 on-chart dashboard (English): status, today and weekly profit, equity, open position, modules and the Booster line" width="460" height="752"><img class="l-ru" src="assets/gs357-panel-ru-top.png" srcset="assets/gs357-panel-ru-top.png 1x, assets/gs357-panel-ru-top-2x.png 2x" alt="Панель Golden Sniper XAU 3.57 на русском: статус, прибыль за сегодня и неделю, эквити, открытая позиция, модули и бустер" width="460" height="752"></div>
+      <div class="cap l-en">The on-chart dashboard of version 3.57, with the new Booster line. Frame from the MetaTrader 5 terminal on 8 Dec 2026, no open trade at that moment. Not a live-trading screenshot.</div>
+      <div class="cap l-ru">Панель на графике, версия 3.57, со строкой «Бустер». Кадр из терминала MetaTrader 5 от 8 декабря 2026, в этот момент открытых сделок нет. Это не скриншот реальной торговли.</div>
     </div>
   </div>
 </section>
@@ -302,28 +318,47 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 
 <section id="dashboard" class="dash">
   <div class="wrap">
-    <div class="eyebrow">On-chart dashboard</div>
-    <h2>A dashboard that tells you what the robot is doing</h2>
-    <p class="lead">Dark theme with gold accents, scaled for high-resolution screens including 4K. A compact mode is one click away.</p>
+    <div class="eyebrow l-en">On-chart dashboard</div>
+    <div class="eyebrow l-ru">Панель на графике</div>
+    <h2 class="l-en">A dashboard that tells you what the robot is doing</h2>
+    <h2 class="l-ru">Панель, которая показывает, что делает робот</h2>
+    <p class="lead l-en">Dark theme with gold accents, scaled for high-resolution screens including 4K. A compact mode is one click away.</p>
+    <p class="lead l-ru">Тёмная тема с золотыми акцентами, масштабируется под экраны высокого разрешения, включая 4K. Компактный режим включается одним нажатием.</p>
+    <div class="dtabs" role="group" aria-label="Language of the dashboard screenshots"><button type="button" data-set="en">English</button><button type="button" data-set="ru">Русский</button></div>
     <div class="grid">
       <div class="shot panel">
-        <div class="frame"><img src="assets/gs357-panel-ru.png" alt="Панель Golden Sniper XAU 3.57 на русском: модули, бустер, новости и лимиты убытка" loading="lazy" width="442" height="1182"></div>
-        <div class="cap">Russian UI, version 3.57 · the English UI is shown at the top of the page</div>
-      </div>
-      <div>
-        <div class="shot">
-          <div class="frame"><img src="assets/gs357-chart-dashboard.png" alt="Golden Sniper XAU 3.57 dashboard over an XAUUSD H1 chart in MetaTrader 5" loading="lazy" width="1100" height="990"></div>
-          <div class="cap">XAUUSD H1 chart with the dashboard, MetaTrader 5, 8 Dec 2026. No open trade at that moment.</div>
+        <div class="frame">
+          <img class="l-en" src="assets/gs357-panel-en.png" srcset="assets/gs357-panel-en.png 1x, assets/gs357-panel-en-2x.png 2x" alt="Golden Sniper XAU 3.57 full on-chart dashboard (English): modules, Booster, channel module, news calendar and loss limits" loading="lazy" width="460" height="1171">
+          <img class="l-ru" src="assets/gs357-panel-ru.png" srcset="assets/gs357-panel-ru.png 1x, assets/gs357-panel-ru-2x.png 2x" alt="Панель Golden Sniper XAU 3.57 на русском: модули, бустер, новости и лимиты убытка" loading="lazy" width="460" height="1171">
         </div>
+        <div class="cap l-en">Full dashboard, version 3.57, English UI</div>
+        <div class="cap l-ru">Полная панель, версия 3.57, русский интерфейс</div>
       </div>
-    </div>
-    <ul class="checks">
+      <div class="side">
+        <ul class="checks l-en">
           <li>A large status line: trading in a trend, trading in a calm market, waiting for a trend, paused on news.</li>
           <li>Today’s and this week’s profit, equity and balance.</li>
           <li>The open position with stop loss and take profit in price and in money.</li>
           <li>The state of every module: in a trade, waiting for a signal, or paused.</li>
           <li>The next high-impact USD events and how much of the daily and weekly loss limits is used.</li>
         </ul>
+        <ul class="checks l-ru">
+          <li>Крупная строка статуса: торгует по тренду, торгует в спокойном рынке, ждёт тренд, пауза на новостях.</li>
+          <li>Прибыль за сегодня и за неделю, эквити и баланс.</li>
+          <li>Открытая позиция со стоп-лоссом и тейк-профитом в цене и в деньгах.</li>
+          <li>Состояние каждого модуля: в сделке, ждёт сигнал или на паузе.</li>
+          <li>Ближайшие важные события по USD и какая доля дневного и недельного лимита убытка использована.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="shot wide">
+      <div class="frame">
+        <a class="zoom l-en" href="assets/gs357-chart-dashboard-en-full.png" data-full="assets/gs357-chart-dashboard-en-full.png"><img src="assets/gs357-chart-dashboard-en.png" srcset="assets/gs357-chart-dashboard-en.png 1x, assets/gs357-chart-dashboard-en-2x.png 2x" alt="Golden Sniper XAU 3.57 dashboard over an XAUUSD H1 chart in MetaTrader 5 (English)" loading="lazy" width="1000" height="625"></a>
+        <a class="zoom l-ru" href="assets/gs357-chart-dashboard-ru-full.png" data-full="assets/gs357-chart-dashboard-ru-full.png"><img src="assets/gs357-chart-dashboard-ru.png" srcset="assets/gs357-chart-dashboard-ru.png 1x, assets/gs357-chart-dashboard-ru-2x.png 2x" alt="Панель Golden Sniper XAU 3.57 на графике XAUUSD H1 в MetaTrader 5 (русский интерфейс)" loading="lazy" width="1000" height="625"></a>
+      </div>
+      <div class="cap l-en">XAUUSD H1 chart with the dashboard, MetaTrader 5, 8 Dec 2026. No open trade at that moment. Click the picture for the full-size frame.</div>
+      <div class="cap l-ru">График XAUUSD H1 с панелью, MetaTrader 5, 8 декабря 2026. В этот момент открытых сделок нет. Нажмите на картинку, чтобы открыть кадр в полном размере.</div>
+    </div>
   </div>
 </section>
 
@@ -429,6 +464,10 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <a class="btn" href="https://www.youtube.com/@GoldenSniperXAU">YouTube</a>
       <a class="btn" href="https://vk.com/club243743218">VK</a>
     </div>
+    <div class="shot wide" style="margin:26px 0">
+      <div class="frame" style="max-width:1000px;margin:0 auto"><a class="zoom" href="assets/gs357-chart-dashboard-ru-full.png" data-full="assets/gs357-chart-dashboard-ru-full.png" style="display:block;cursor:zoom-in"><img src="assets/gs357-chart-dashboard-ru.png" srcset="assets/gs357-chart-dashboard-ru.png 1x, assets/gs357-chart-dashboard-ru-2x.png 2x" alt="Панель Golden Sniper XAU 3.57 на графике XAUUSD H1 в MetaTrader 5" loading="lazy" width="1000" height="625"></a></div>
+      <div class="cap">Панель на русском: график XAUUSD H1, MetaTrader 5, 8 декабря 2026. Открытых сделок в этот момент нет. Нажмите на картинку, чтобы увеличить.</div>
+    </div>
     <div class="cols">
       <div class="card"><h3>Что это</h3><p>Торговый робот, а не индикатор. Это не индикатор «Golden Sniper Mt5» (товар 114137 другого автора). Несколько независимых модулей пропускают каждую заявку через общий слой защиты: новости, дневной и недельный лимит убытка, экспозиция, размер лота.</p></div>
       <div class="card new"><h3>Новое в 3.57: Бустер</h3><p>Когда открывается вход и младший таймфрейм подтверждает направление, советник добавляет вторую позицию того же объёма с тем же стоп-лоссом и тейк-профитом. Она закрывается вместе со входом и работает только при подходящей волатильности. С включённым бустером риск в деньгах по такой сделке удваивается; бустер отключается во входных параметрах. На графике — табло: статус, результат дня и недели, открытая позиция, модули, новости США и лимиты убытка.</p></div>
@@ -470,5 +509,22 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   </div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-label="Full-size screenshot"><span class="x">×</span><img alt=""></div>
+<script>
+(function(){
+  var h=document.documentElement;
+  function setLang(l,save){h.setAttribute('data-lang',l);var b=document.querySelectorAll('.dtabs button');for(var i=0;i<b.length;i++){b[i].setAttribute('aria-pressed',b[i].getAttribute('data-set')===l?'true':'false')}if(save){try{localStorage.setItem('gsl',l)}catch(e){}}}
+  var l='en';try{l=localStorage.getItem('gsl')||'en'}catch(e){}
+  if(location.hash==='#ru'){l='ru'}else if(location.hash==='#dashboard'||location.hash==='#top'){}
+  setLang(l,false);
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-set]');if(t){setLang(t.getAttribute('data-set'),true);if(t.tagName==='A'){return}return}
+    var z=e.target.closest('a.zoom');if(z){e.preventDefault();var lb=document.getElementById('lb');lb.querySelector('img').src=z.getAttribute('data-full');lb.classList.add('on');return}
+    if(e.target.closest('#lb')){document.getElementById('lb').classList.remove('on')}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('lb').classList.remove('on')}});
+  window.addEventListener('hashchange',function(){if(location.hash==='#ru'){setLang('ru',true)}});
+})();
+</script>
 </body>
 </html>
