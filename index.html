@@ -7,14 +7,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Golden Sniper XAU — MT5 Expert Advisor for Gold (XAUUSD, H1)</title>
-<meta name="description" content="Golden Sniper XAU 3.66 is a MetaTrader 5 Expert Advisor for gold (XAUUSD) on H1. A stop loss on every trade. No grid, no martingale, no averaging. Free 1-month trial in the Telegram bot @KrechetSniperBot.">
+<meta name="description" content="Golden Sniper XAU 3.66 is a MetaTrader 5 Expert Advisor for gold (XAUUSD) on H1. A stop loss on every trade. No grid, no martingale, no averaging. Free 1-month trial available.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="canonical" href="https://krechet233.github.io/golden-sniper-xau/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://krechet233.github.io/golden-sniper-xau/">
 <meta property="og:site_name" content="Golden Sniper XAU">
 <meta property="og:title" content="Golden Sniper XAU — MT5 Expert Advisor for Gold (XAUUSD, H1)">
-<meta property="og:description" content="Stop loss on every trade. No grid, no martingale, no averaging. Version 3.66. Free 1-month trial in the Telegram bot @KrechetSniperBot.">
+<meta property="og:description" content="Stop loss on every trade. No grid, no martingale, no averaging. Version 3.66. Free 1-month trial available.">
 <meta property="og:image" content="https://krechet233.github.io/golden-sniper-xau/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Golden Sniper XAU — MT5 Expert Advisor for Gold">
@@ -243,10 +243,10 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     {"@type":"Question","name":"Does Golden Sniper XAU use martingale, grid or averaging?","acceptedAnswer":{"@type":"Answer","text":"No. It does not use grid, martingale or averaging, and it never adds to a losing position. Every trade is opened with a fixed stop loss."}},
     {"@type":"Question","name":"Which timeframe and symbol does it trade?","acceptedAnswer":{"@type":"Answer","text":"XAUUSD (or your broker's gold symbol) on the H1 timeframe. It decides once per closed H1 bar. A low-spread raw or ECN account and a VPS are recommended."}},
     {"@type":"Question","name":"What do the backtest numbers on this page mean?","acceptedAnswer":{"@type":"Answer","text":"They come from the MetaTrader 5 Strategy Tester on 100% real ticks, XAUUSD H1, with a 600 USD starting deposit: 2020-2023 net profit 3,061.54 USD (678 trades, profit factor 2.13, relative equity drawdown 15.24%) and 1 January 2024 to 12 December 2026 net profit 22,366.72 USD (770 trades, profit factor 4.43, relative equity drawdown 11.34%). They are historical backtests, not live trading results, and they do not guarantee future performance."}},
-    {"@type":"Question","name":"Is there a live MQL5 signal?","acceptedAnswer":{"@type":"Answer","text":"Yes. A signal on the author's real account has been running on MQL5 since 9 December 2026: https://www.mql5.com/en/signals/2403578. Its history is still far too short to count as a track record. You can also get the free 1-month trial in the Telegram bot, or rent the EA for 30 USD for 3 months."}},
-    {"@type":"Question","name":"Is there a free trial on my own account?","acceptedAnswer":{"@type":"Answer","text":"Yes. Get a free 1-month trial in the Telegram bot @KrechetSniperBot. The trial license is bound to your trading account, works for 30 days, and is given once per Telegram account and per MT5 account number."}},
-    {"@type":"Question","name":"How can I buy or rent it?","acceptedAnswer":{"@type":"Answer","text":"Via the Telegram bot @KrechetSniperBot (payment in USDT) or on MQL5 Market: rent 30 USD for 3 months or 60 USD for 6 months, full license 100 USD."}},
-    {"@type":"Question","name":"Is it suitable for a small account?","acceptedAnswer":{"@type":"Answer","text":"The default settings were tuned on a 600 USD account and are not conservative: one losing trade can cost several percent of the balance. Lower the risk inputs if that is too much, and start with the free month in the Telegram bot. Trading gold is risky and you can lose money."}}
+    {"@type":"Question","name":"Is there a live MQL5 signal?","acceptedAnswer":{"@type":"Answer","text":"Yes. A signal on the author's real account has been running on MQL5 since 9 December 2026: https://www.mql5.com/en/signals/2403578. Its history is still far too short to count as a track record. You can also rent the EA on MQL5 Market for 30 USD for 3 months."}},
+    {"@type":"Question","name":"Is there a free trial on my own account?","acceptedAnswer":{"@type":"Answer","text":"Yes. See the Free 1-month trial section at the top of this page. The trial license is bound to your trading account, works for 30 days, and is given once per Telegram account and per MT5 account number."}},
+    {"@type":"Question","name":"How can I buy or rent it?","acceptedAnswer":{"@type":"Answer","text":"On MQL5 Market: rent 30 USD for 3 months or 60 USD for 6 months, full license 100 USD."}},
+    {"@type":"Question","name":"Is it suitable for a small account?","acceptedAnswer":{"@type":"Answer","text":"The default settings were tuned on a 600 USD account and are not conservative: one losing trade can cost several percent of the balance. Lower the risk inputs if that is too much, and start with the free trial. Trading gold is risky and you can lose money."}}
   ]
 }
 </script>
@@ -282,7 +282,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
       <p class="tagline">An automated robot for gold (XAUUSD, H1). A stop loss on every trade. No grid, no martingale, no averaging.</p>
       <p class="sub">Several independent strategies pass every order through one shared risk layer: news, daily and weekly loss limits, exposure and lot size.</p>
       <div class="btns">
-        <a class="btn primary big cta-bot" href="https://t.me/KrechetSniperBot?start=site"><span class="l-en">🎁 Get 1 month free · Telegram bot</span><span class="l-ru">🎁 Получить месяц бесплатно · Telegram-бот</span></a>
+        <a class="btn primary big" href="#trial"><span class="l-en">🎁 Free 1-month trial</span><span class="l-ru">🎁 Месяц бесплатно</span></a>
         <a class="btn" href="https://www.mql5.com/en/market/product/207995">MQL5 Market (EN)</a>
         <a class="btn" href="https://www.mql5.com/ru/market/product/207995">MQL5 Маркет (RU)</a>
         <a class="btn" href="#buy">Buy or rent</a>
@@ -331,6 +331,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
       <h3 class="l-ru">Как получить месяц бесплатно</h3>
       <ol>
         <li><span class="l-en">Open the Telegram bot @KrechetSniperBot and tap “🎁 Get 1 month free”.</span><span class="l-ru">Откройте Telegram-бот @KrechetSniperBot и нажмите «🎁 Получить месяц бесплатно».</span></li>
+        <li><span class="l-en">Subscribe to the channel <a href="https://t.me/GS_Sniper_Signals">@GS_Sniper_Signals</a>.</span><span class="l-ru">Подпишитесь на канал <a href="https://t.me/GS_Sniper_Signals">@GS_Sniper_Signals</a>.</span></li>
         <li><span class="l-en">The license is bound to your trading account.</span><span class="l-ru">Лицензия привязана к вашему торговому счёту.</span></li>
         <li><span class="l-en">It works for 30 days.</span><span class="l-ru">Она работает 30 дней.</span></li>
         <li><span class="l-en">Once per Telegram account and per MT5 account number.</span><span class="l-ru">Один раз на Telegram-аккаунт и на номер счёта MT5.</span></li>
@@ -408,18 +409,9 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
   <div class="wrap">
     <div class="eyebrow l-en">Buy or rent</div>
     <div class="eyebrow l-ru">Купить или арендовать</div>
-    <h2 class="l-en">Buy or rent via Telegram bot (USDT) or MQL5 Market</h2>
-    <h2 class="l-ru">Покупка и аренда через Telegram-бот (USDT) или MQL5 Market</h2>
+    <h2 class="l-en">Buy or rent on MQL5 Market</h2>
+    <h2 class="l-ru">Покупка и аренда на MQL5 Market</h2>
     <div class="buy-grid">
-      <div class="card buy-card">
-        <h3>Telegram bot · USDT</h3>
-        <p class="l-en">Buy or rent Golden Sniper XAU in the Telegram bot and pay in USDT. The same bot gives the free 1-month trial.</p>
-        <p class="l-ru">Купите или арендуйте Golden Sniper XAU в Telegram-боте с оплатой в USDT. В том же боте можно получить месяц бесплатно.</p>
-        <div class="btns">
-          <a class="btn primary" href="https://t.me/KrechetSniperBot?start=site">Open @KrechetSniperBot</a>
-          <a class="btn" href="https://t.me/KrechetSniperBot?start=site"><span class="l-en">Free 1-month trial</span><span class="l-ru">Месяц бесплатно</span></a>
-        </div>
-      </div>
       <div class="card buy-card">
         <h3>MQL5 Market</h3>
         <p class="l-en">Rent for 3 or 6 months or buy a full license on the MQL5 Market page.</p>
@@ -448,8 +440,6 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
       <div class="tool"><span class="free">FREE</span><h3>Gold Session Cost Panel</h3><p>XAUUSD context panel: session countdowns, live spread and swaps, daily range, news and a cost verdict for the current hour.</p><a href="https://www.mql5.com/en/market/product/208852">Open on MQL5 Market →</a></div>
     </div>
     <div class="links">
-      <a class="btn" href="https://t.me/KrechetSniperBot?start=site">Telegram bot @KrechetSniperBot</a>
-      <a class="btn" href="https://t.me/GS_Sniper_Signals">Telegram channel</a>
       <a class="btn" href="https://www.youtube.com/@GoldenSniperXAU">YouTube @GoldenSniperXAU</a>
       <a class="btn" href="https://vk.com/club243743218">VK</a>
       <a class="btn" href="https://www.mql5.com/en/users/krechet233/seller">Seller profile · krechet233</a>
@@ -465,10 +455,10 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
     <details><summary>Does Golden Sniper XAU use martingale, grid or averaging?</summary><p>No. It does not use grid, martingale or averaging, and it never adds to a losing position. Every trade is opened with a fixed stop loss.</p></details>
     <details><summary>Which timeframe and symbol does it trade?</summary><p>XAUUSD (or your broker’s gold symbol) on the H1 timeframe. It decides once per closed H1 bar. A low-spread raw or ECN account and a VPS are recommended.</p></details>
     <details><summary>What do the backtest numbers on this page mean?</summary><p>They come from the MetaTrader 5 Strategy Tester on 100% real ticks, XAUUSD H1, with a 600 USD starting deposit: 2020–2023 net profit 3,061.54 USD (678 trades, profit factor 2.13, relative equity drawdown 15.24%) and 1 January 2024 to 12 December 2026 net profit 22,366.72 USD (770 trades, profit factor 4.43, relative equity drawdown 11.34%). They are historical backtests, not live trading results, and they do not guarantee future performance.</p></details>
-    <details><summary>Is there a live MQL5 signal?</summary><p>Yes. A <a href="https://www.mql5.com/en/signals/2403578">signal</a> on the author’s real account has been running on MQL5 since 9 December 2026, and its history is still far too short to count as a track record. Get the free 1-month trial in the Telegram bot, or rent the EA for 30 USD for 3 months.</p></details>
-    <details><summary>Is there a free trial on my own account?</summary><p>Yes. Get a free 1-month trial in the Telegram bot <a href="https://t.me/KrechetSniperBot?start=site">@KrechetSniperBot</a>. The trial license is bound to your trading account, works for 30 days, and is given once per Telegram account and per MT5 account number.</p></details>
-    <details><summary>How can I buy or rent it?</summary><p>Via the Telegram bot <a href="https://t.me/KrechetSniperBot?start=site">@KrechetSniperBot</a> (payment in USDT) or on MQL5 Market: rent 30 USD for 3 months or 60 USD for 6 months, full license 100 USD.</p></details>
-    <details><summary>Is it suitable for a small account?</summary><p>The default settings were tuned on a 600 USD account and are not conservative: one losing trade can cost several percent of the balance. Lower the risk inputs if that is too much, and start with the free month in the Telegram bot. Trading gold is risky and you can lose money.</p></details>
+    <details><summary>Is there a live MQL5 signal?</summary><p>Yes. A <a href="https://www.mql5.com/en/signals/2403578">signal</a> on the author’s real account has been running on MQL5 since 9 December 2026, and its history is still far too short to count as a track record. You can also rent the EA on MQL5 Market for 30 USD for 3 months.</p></details>
+    <details><summary>Is there a free trial on my own account?</summary><p>Yes. See the <a href="#trial">Free 1-month trial</a> section at the top of this page. The trial license is bound to your trading account, works for 30 days, and is given once per Telegram account and per MT5 account number.</p></details>
+    <details><summary>How can I buy or rent it?</summary><p>On <a href="https://www.mql5.com/en/market/product/207995">MQL5 Market</a>: rent 30 USD for 3 months or 60 USD for 6 months, full license 100 USD.</p></details>
+    <details><summary>Is it suitable for a small account?</summary><p>The default settings were tuned on a 600 USD account and are not conservative: one losing trade can cost several percent of the balance. Lower the risk inputs if that is too much, and start with the free trial. Trading gold is risky and you can lose money.</p></details>
   </div>
 </section>
 
@@ -478,9 +468,8 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
     <h2>Golden Sniper XAU — советник для золота на MT5</h2>
     <p class="lead">Автоматический советник для MetaTrader 5: золото (XAUUSD), таймфрейм H1, версия 3.66. Стоп-лосс на каждой сделке. Без сетки, без мартингейла, без усреднения.</p>
     <div class="btns">
-      <a class="btn primary big cta-bot" href="https://t.me/KrechetSniperBot?start=site">🎁 Получить месяц бесплатно · Telegram-бот</a>
-      <a class="btn" href="https://t.me/KrechetSniperBot?start=site">Telegram-бот (USDT)</a>
-      <a class="btn" href="https://www.mql5.com/ru/market/product/207995">MQL5 Маркет</a>
+      <a class="btn primary big" href="#trial">🎁 Месяц бесплатно</a>
+            <a class="btn" href="https://www.mql5.com/ru/market/product/207995">MQL5 Маркет</a>
       <a class="btn" href="https://www.youtube.com/@GoldenSniperXAU">YouTube</a>
       <a class="btn" href="https://vk.com/club243743218">VK</a>
     </div>
@@ -503,7 +492,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
     </div>
     <div class="bt-note"><b>Это исторический тест на 100% реальных тиках, а не результат живого счёта и не обещание прибыли.</b> Настройки по умолчанию подобраны на счёт 600 USD и не консервативны: одна убыточная сделка может стоить несколько процентов баланса. Живой сигнал MQL5 на реальном счёте автора идёт с 9 декабря 2026 (<a href="https://www.mql5.com/ru/signals/2403578">открыть сигнал</a>); его история пока слишком короткая, чтобы считаться статистикой.</div>
     <div class="cols">
-      <div class="card"><h3>Как попробовать</h3><p>Месяц бесплатно на своём счёте — в <a href="https://t.me/KrechetSniperBot?start=site">Telegram-боте</a>: полная версия 3.66, лицензия привязана к вашему счёту, работает 30 дней, один раз на Telegram-аккаунт и на номер счёта; нужна подписка на канал @GS_Sniper_Signals. Аренда 30 USD на 3 месяца или 60 USD на 6 месяцев, полная лицензия 100 USD.</p></div>
+      <div class="card"><h3>Как попробовать</h3><p>Месяц бесплатно на своём счёте: подробности в блоке <a href="#trial">«Месяц бесплатно»</a> вверху страницы. Аренда 30 USD на 3 месяца или 60 USD на 6 месяцев, полная лицензия 100 USD.</p></div>
       <div class="card"><h3>Бесплатные инструменты автора</h3><p><a href="https://www.mql5.com/ru/market/product/208384">Swing Structure ATR</a> и <a href="https://www.mql5.com/ru/market/product/208852">Gold Session Cost Panel</a> — индикаторы и панели, они не торгуют.</p></div>
     </div>
   </div>
@@ -511,8 +500,8 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="risk"><b>Risk disclaimer.</b> Trading gold and other leveraged instruments is risky and you can lose money. Backtests are simulations on historical data; results depend on your broker, spread, execution and settings, and past results do not guarantee future performance. Nothing on this page is financial advice or a promise of profit. Start with the free month in the Telegram bot.</div>
-    <div class="risk" style="margin-top:12px"><b>Предупреждение о рисках.</b> Торговля золотом с кредитным плечом рискованна, можно потерять деньги. Тесты — это симуляция на истории; результат зависит от брокера, спреда и настроек, прошлые результаты не гарантируют будущих. Ничто на странице не является инвестиционной рекомендацией или обещанием прибыли. Начните с бесплатного месяца в Telegram-боте.</div>
+    <div class="risk"><b>Risk disclaimer.</b> Trading gold and other leveraged instruments is risky and you can lose money. Backtests are simulations on historical data; results depend on your broker, spread, execution and settings, and past results do not guarantee future performance. Nothing on this page is financial advice or a promise of profit. Start with the free trial.</div>
+    <div class="risk" style="margin-top:12px"><b>Предупреждение о рисках.</b> Торговля золотом с кредитным плечом рискованна, можно потерять деньги. Тесты — это симуляция на истории; результат зависит от брокера, спреда и настроек, прошлые результаты не гарантируют будущих. Ничто на странице не является инвестиционной рекомендацией или обещанием прибыли. Начните с бесплатного пробного месяца.</div>
   </div>
 </section>
 
@@ -525,7 +514,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
         <img src="https://hits.sh/krechet233.github.io/golden-sniper-xau.svg?view=today-total&amp;style=flat-square&amp;label=visits&amp;color=d8b04a&amp;labelColor=141a22" alt="Site visit counter" height="20">
       </a>
     </div>
-    <div>Updated 13 Dec 2026 · Not the indicator “Golden Sniper Mt5” (product 114137)</div>
+    <div>Updated 14 Dec 2026 · Not the indicator “Golden Sniper Mt5” (product 114137)</div>
   </div>
 </footer>
 
