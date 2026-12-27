@@ -7,14 +7,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Golden Sniper XAU — MT5 Expert Advisor for Gold (XAUUSD, H1)</title>
-<meta name="description" content="Golden Sniper XAU 3.70 is a MetaTrader 5 Expert Advisor for gold (XAUUSD) on H1. A stop loss on every trade. No grid, no martingale, no averaging. Free 1-month trial available.">
+<meta name="description" content="Golden Sniper XAU 3.70 is a MetaTrader 5 Expert Advisor for gold (XAUUSD) on H1. A stop loss on every trade. No grid, no martingale, no averaging.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="canonical" href="https://krechet233.github.io/golden-sniper-xau/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://krechet233.github.io/golden-sniper-xau/">
 <meta property="og:site_name" content="Golden Sniper XAU">
 <meta property="og:title" content="Golden Sniper XAU — MT5 Expert Advisor for Gold (XAUUSD, H1)">
-<meta property="og:description" content="Stop loss on every trade. No grid, no martingale, no averaging. Version 3.70. Free 1-month trial available.">
+<meta property="og:description" content="Stop loss on every trade. No grid, no martingale, no averaging. Version 3.70.">
 <meta property="og:image" content="https://krechet233.github.io/golden-sniper-xau/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Golden Sniper XAU — MT5 Expert Advisor for Gold">
@@ -244,9 +244,8 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     {"@type":"Question","name":"Which timeframe and symbol does it trade?","acceptedAnswer":{"@type":"Answer","text":"XAUUSD (or your broker's gold symbol) on the H1 timeframe. It decides once per closed H1 bar. A low-spread raw or ECN account and a VPS are recommended."}},
     {"@type":"Question","name":"What do the backtest numbers on this page mean?","acceptedAnswer":{"@type":"Answer","text":"They come from the MetaTrader 5 Strategy Tester on 100% real ticks, XAUUSD H1, with a 600 USD starting deposit: 2020-2023 net profit 3,061.54 USD (678 trades, profit factor 2.13, relative equity drawdown 15.24%) and 1 January 2024 to 12 December 2026 net profit 22,366.72 USD (770 trades, profit factor 4.43, relative equity drawdown 11.34%). They are historical backtests, not live trading results, and they do not guarantee future performance."}},
     {"@type":"Question","name":"Is there a live MQL5 signal?","acceptedAnswer":{"@type":"Answer","text":"Public MQL5 signal monitoring is currently paused while the next major system update is being prepared and validated. A new live signal will be published once the updated release is ready. You can also test the EA on your own MT5 account or rent it on MQL5 Market for 30 USD for 3 months."}},
-    {"@type":"Question","name":"Is there a free trial on my own account?","acceptedAnswer":{"@type":"Answer","text":"Yes. See the Free 1-month trial section at the top of this page. The trial license is bound to your trading account, works for 30 days, and is given once per Telegram account and per MT5 account number."}},
     {"@type":"Question","name":"How can I buy or rent it?","acceptedAnswer":{"@type":"Answer","text":"On MQL5 Market: rent 30 USD for 3 months or 60 USD for 6 months, full license 100 USD."}},
-    {"@type":"Question","name":"Is it suitable for a small account?","acceptedAnswer":{"@type":"Answer","text":"The default settings were tuned on a 600 USD account and are not conservative: one losing trade can cost several percent of the balance. Lower the risk inputs if that is too much, and start with the free trial. Trading gold is risky and you can lose money."}}
+    {"@type":"Question","name":"Is it suitable for a small account?","acceptedAnswer":{"@type":"Answer","text":"The default settings were tuned on a 600 USD account and are not conservative: one losing trade can cost several percent of the balance. Lower the risk inputs if that is too much. Trading gold is risky and you can lose money."}}
   ]
 }
 </script>
@@ -262,7 +261,6 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo-200.png" alt="Golden Sniper XAU logo" width="32" height="32"><span>GOLDEN SNIPER <span class="gold-text">XAU</span></span></a>
     <ul>
-      <li><a href="#trial">Free trial</a></li>
       <li><a href="#features">Protection</a></li>
       <li><a href="#backtest">Backtest</a></li>
       <li><a href="#buy">Buy or rent</a></li>
@@ -282,8 +280,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
       <p class="tagline">An automated robot for gold (XAUUSD, H1). A stop loss on every trade. No grid, no martingale, no averaging.</p>
       <p class="sub">Several independent strategies pass every order through one shared risk layer: news, daily and weekly loss limits, exposure and lot size.</p>
       <div class="btns">
-        <a class="btn primary big" href="#trial"><span class="l-en">🎁 Free 1-month trial</span><span class="l-ru">🎁 Месяц бесплатно</span></a>
-        <a class="btn" href="https://www.mql5.com/en/market/product/207995">MQL5 Market (EN)</a>
+        <a class="btn primary big" href="https://www.mql5.com/en/market/product/207995">MQL5 Market (EN)</a>
         <a class="btn" href="https://www.mql5.com/ru/market/product/207995">MQL5 Маркет (RU)</a>
         <a class="btn" href="#buy">Buy or rent</a>
         <a class="btn" href="https://www.youtube.com/@GoldenSniperXAU">YouTube</a>
@@ -292,7 +289,6 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
         <span class="pill"><b>XAUUSD</b> · H1</span>
         <span class="pill"><b>100 USD</b> license</span>
         <span class="pill"><b>30 USD</b> / 3 months rent</span>
-        <span class="pill"><b>Free</b> 1-month trial</span>
       </div>
     </div>
     <div class="shot">
@@ -311,34 +307,6 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
     <div class="stat"><b>US news calendar</b><span>built in, through 2027</span></div>
   </div>
 </div>
-
-<section id="trial" class="trial">
-  <div class="wrap trial-box">
-    <div class="trial-main">
-      <div class="eyebrow l-en">Free 1-month trial</div>
-      <div class="eyebrow l-ru">Месяц бесплатно</div>
-      <h2 class="l-en">Try Golden Sniper XAU free for 30 days on your own account</h2>
-      <h2 class="l-ru">Попробуйте Golden Sniper XAU бесплатно 30 дней на своём счёте</h2>
-      <p class="lead l-en">Get a free 1-month trial of version 3.70 in our Telegram bot, install the EA on your own MetaTrader 5 and see how it trades before you pay.</p>
-      <p class="lead l-ru">Получите месяц бесплатно в нашем Telegram-боте, поставьте советник в свой MetaTrader 5 и посмотрите, как он торгует, до покупки.</p>
-      <div class="btns">
-        <a class="btn primary big" href="https://t.me/KrechetSniperBot?start=site"><span class="l-en">Get the free 1-month trial</span><span class="l-ru">Получить месяц бесплатно</span></a>
-        <a class="btn" href="#buy"><span class="l-en">Buy or rent</span><span class="l-ru">Купить или арендовать</span></a>
-      </div>
-    </div>
-    <div class="trial-how">
-      <h3 class="l-en">How the trial works</h3>
-      <h3 class="l-ru">Как получить месяц бесплатно</h3>
-      <ol>
-        <li><span class="l-en">Open the Telegram bot @KrechetSniperBot and tap “🎁 Get 1 month free”.</span><span class="l-ru">Откройте Telegram-бот @KrechetSniperBot и нажмите «🎁 Получить месяц бесплатно».</span></li>
-        <li><span class="l-en">Subscribe to the channel <a href="https://t.me/GS_Sniper_Signals">@GS_Sniper_Signals</a>.</span><span class="l-ru">Подпишитесь на канал <a href="https://t.me/GS_Sniper_Signals">@GS_Sniper_Signals</a>.</span></li>
-        <li><span class="l-en">The license is bound to your trading account.</span><span class="l-ru">Лицензия привязана к вашему торговому счёту.</span></li>
-        <li><span class="l-en">It works for 30 days.</span><span class="l-ru">Она работает 30 дней.</span></li>
-        <li><span class="l-en">Once per Telegram account and per MT5 account number.</span><span class="l-ru">Один раз на Telegram-аккаунт и на номер счёта MT5.</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
 
 <section>
   <div class="wrap">
@@ -456,9 +424,8 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
     <details><summary>Which timeframe and symbol does it trade?</summary><p>XAUUSD (or your broker’s gold symbol) on the H1 timeframe. It decides once per closed H1 bar. A low-spread raw or ECN account and a VPS are recommended.</p></details>
     <details><summary>What do the backtest numbers on this page mean?</summary><p>They come from the MetaTrader 5 Strategy Tester on 100% real ticks, XAUUSD H1, with a 600 USD starting deposit: 2020–2023 net profit 3,061.54 USD (678 trades, profit factor 2.13, relative equity drawdown 15.24%) and 1 January 2024 to 12 December 2026 net profit 22,366.72 USD (770 trades, profit factor 4.43, relative equity drawdown 11.34%). They are historical backtests, not live trading results, and they do not guarantee future performance.</p></details>
     <details><summary>Is there a live MQL5 signal?</summary><p>Public MQL5 signal monitoring is currently paused while the next major system update is being prepared and validated. A new live signal will be published once the updated release is ready. You can also test the EA on your own MT5 account or rent it on MQL5 Market for 30 USD for 3 months.</p></details>
-    <details><summary>Is there a free trial on my own account?</summary><p>Yes. See the <a href="#trial">Free 1-month trial</a> section at the top of this page. The trial license is bound to your trading account, works for 30 days, and is given once per Telegram account and per MT5 account number.</p></details>
     <details><summary>How can I buy or rent it?</summary><p>On <a href="https://www.mql5.com/en/market/product/207995">MQL5 Market</a>: rent 30 USD for 3 months or 60 USD for 6 months, full license 100 USD.</p></details>
-    <details><summary>Is it suitable for a small account?</summary><p>The default settings were tuned on a 600 USD account and are not conservative: one losing trade can cost several percent of the balance. Lower the risk inputs if that is too much, and start with the free trial. Trading gold is risky and you can lose money.</p></details>
+    <details><summary>Is it suitable for a small account?</summary><p>The default settings were tuned on a 600 USD account and are not conservative: one losing trade can cost several percent of the balance. Lower the risk inputs if that is too much. Trading gold is risky and you can lose money.</p></details>
   </div>
 </section>
 
@@ -468,8 +435,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
     <h2>Golden Sniper XAU — советник для золота на MT5</h2>
     <p class="lead">Автоматический советник для MetaTrader 5: золото (XAUUSD), таймфрейм H1, версия 3.70. Стоп-лосс на каждой сделке. Без сетки, без мартингейла, без усреднения.</p>
     <div class="btns">
-      <a class="btn primary big" href="#trial">🎁 Месяц бесплатно</a>
-            <a class="btn" href="https://www.mql5.com/ru/market/product/207995">MQL5 Маркет</a>
+      <a class="btn primary big" href="https://www.mql5.com/ru/market/product/207995">MQL5 Маркет</a>
       <a class="btn" href="https://www.youtube.com/@GoldenSniperXAU">YouTube</a>
       <a class="btn" href="https://vk.com/club243743218">VK</a>
     </div>
@@ -492,7 +458,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
     </div>
     <div class="bt-note"><b>Это исторический тест на 100% реальных тиках, а не результат живого счёта и не обещание прибыли.</b> Настройки по умолчанию подобраны на счёт 600 USD и не консервативны: одна убыточная сделка может стоить несколько процентов баланса. Публичный мониторинг MQL5-сигнала временно поставлен на паузу на время подготовки и проверки следующего крупного обновления.</div>
     <div class="cols">
-      <div class="card"><h3>Как попробовать</h3><p>Месяц бесплатно на своём счёте: подробности в блоке <a href="#trial">«Месяц бесплатно»</a> вверху страницы. Аренда 30 USD на 3 месяца или 60 USD на 6 месяцев, полная лицензия 100 USD.</p></div>
+      <div class="card"><h3>Как попробовать</h3><p>Аренда 30 USD на 3 месяца или 60 USD на 6 месяцев, полная лицензия 100 USD.</p></div>
       <div class="card"><h3>Бесплатные инструменты автора</h3><p><a href="https://www.mql5.com/ru/market/product/208384">Swing Structure ATR</a> и <a href="https://www.mql5.com/ru/market/product/208852">Gold Session Cost Panel</a> — индикаторы и панели, они не торгуют.</p></div>
     </div>
   </div>
@@ -500,8 +466,8 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="risk"><b>Risk disclaimer.</b> Trading gold and other leveraged instruments is risky and you can lose money. Backtests are simulations on historical data; results depend on your broker, spread, execution and settings, and past results do not guarantee future performance. Nothing on this page is financial advice or a promise of profit. Start with the free trial.</div>
-    <div class="risk" style="margin-top:12px"><b>Предупреждение о рисках.</b> Торговля золотом с кредитным плечом рискованна, можно потерять деньги. Тесты — это симуляция на истории; результат зависит от брокера, спреда и настроек, прошлые результаты не гарантируют будущих. Ничто на странице не является инвестиционной рекомендацией или обещанием прибыли. Начните с бесплатного пробного месяца.</div>
+    <div class="risk"><b>Risk disclaimer.</b> Trading gold and other leveraged instruments is risky and you can lose money. Backtests are simulations on historical data; results depend on your broker, spread, execution and settings, and past results do not guarantee future performance. Nothing on this page is financial advice or a promise of profit.</div>
+    <div class="risk" style="margin-top:12px"><b>Предупреждение о рисках.</b> Торговля золотом с кредитным плечом рискованна, можно потерять деньги. Тесты — это симуляция на истории; результат зависит от брокера, спреда и настроек, прошлые результаты не гарантируют будущих. Ничто на странице не является инвестиционной рекомендацией или обещанием прибыли.</div>
   </div>
 </section>
 
