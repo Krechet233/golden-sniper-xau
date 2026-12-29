@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prop Firm Daily Loss Calculator: How Much Is Left Today</title>
+<meta name="description" content="Prop firm daily loss calculator: type in the start of the day and the equity now, see the floor of the day, the floor of the account and what is left.">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="canonical" href="https://krechet233.github.io/golden-sniper-xau/prop-firm-daily-loss-calculator/">
+<link rel="alternate" hreflang="en" href="https://krechet233.github.io/golden-sniper-xau/prop-firm-daily-loss-calculator/">
+<link rel="alternate" hreflang="ru" href="https://krechet233.github.io/golden-sniper-xau/ru/prop-firm-daily-loss-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://krechet233.github.io/golden-sniper-xau/prop-firm-daily-loss-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Golden Sniper XAU">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:url" content="https://krechet233.github.io/golden-sniper-xau/prop-firm-daily-loss-calculator/">
+<meta property="og:title" content="Prop Firm Daily Loss Calculator: How Much Is Left Today">
+<meta property="og:description" content="Prop firm daily loss calculator: type in the start of the day and the equity now, see the floor of the day, the floor of the account and what is left.">
+<meta property="og:image" content="https://krechet233.github.io/golden-sniper-xau/assets/og-image-376.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Golden Sniper XAU, an MT5 Expert Advisor for gold. A stop loss on every trade, no grid, no martingale.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prop Firm Daily Loss Calculator: How Much Is Left Today">
+<meta name="twitter:description" content="Prop firm daily loss calculator: type in the start of the day and the equity now, see the floor of the day, the floor of the account and what is left.">
+<meta name="twitter:image" content="https://krechet233.github.io/golden-sniper-xau/assets/og-image-376.png">
+<meta name="theme-color" content="#0b0e13">
+<style>
+:root{
+  --bg:#0b0e13; --bg2:#10151c; --card:#141a22; --card2:#18202a; --line:#242e3a;
+  --text:#eaeef3; --muted:#9aa8b6; --gold:#d8b04a; --gold2:#f0d27a; --green:#3ec98a; --red:#e0626a;
+  --radius:16px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+section{padding:76px 0}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.4vw,2.35rem);margin-bottom:12px}
+h3{font-size:1.1rem;margin-bottom:6px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:62ch;margin:0 0 6px}
+.gold-text{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#a98521);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,14,19,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--text)}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand:hover{text-decoration:none}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.92rem}
+.nav ul a{color:var(--muted)}
+.nav ul a:hover{color:var(--text);text-decoration:none}
+.lang{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--gold2)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:.97rem;border:1px solid var(--line);color:var(--text);background:var(--card);transition:.15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px);border-color:#3a4757}
+.btn.primary{background:linear-gradient(180deg,#f0d27a,#c9a032);color:#16120a;border-color:transparent;box-shadow:0 8px 28px rgba(216,176,74,.22)}
+.btn.primary:hover{box-shadow:0 10px 34px rgba(216,176,74,.34)}
+.hero{padding:64px 0 54px;background:
+  radial-gradient(900px 480px at 82% -10%,rgba(216,176,74,.16),transparent 60%),
+  radial-gradient(700px 400px at -10% 30%,rgba(62,201,138,.06),transparent 60%)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(380px,.8fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem);font-weight:900}
+.hero .tagline{font-size:clamp(1.12rem,2vw,1.4rem);margin:18px 0 0;max-width:34ch}
+.hero .sub{color:var(--muted);margin:12px 0 0;max-width:52ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pill{border:1px solid var(--line);background:rgba(20,26,34,.8);border-radius:999px;padding:6px 13px;font-size:.84rem;color:var(--text)}
+.pill b{color:var(--gold2);font-weight:700}
+.shot{position:relative}
+.shot .frame{border:1px solid rgba(216,176,74,.5);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(216,176,74,.05)}
+.shot .frame img{width:100%;height:auto}
+.shot .cap{font-size:.78rem;color:var(--muted);margin-top:10px;text-align:center}
+.hero .shot .frame{max-width:420px;margin:0 auto}
+.strip{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.strip .row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat b{display:block;font-size:1.35rem;color:var(--gold2)}
+.stat span{color:var(--muted);font-size:.88rem}
+.namecheck{display:flex;gap:16px;align-items:flex-start;border:1px solid rgba(216,176,74,.4);background:linear-gradient(180deg,rgba(216,176,74,.08),rgba(216,176,74,.02));border-radius:var(--radius);padding:20px 22px}
+.namecheck .ic{flex:0 0 38px;height:38px;border-radius:10px;background:rgba(216,176,74,.16);color:var(--gold2);display:grid;place-items:center;font-weight:900}
+.namecheck p{margin:4px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .ico{width:40px;height:40px;border-radius:10px;background:rgba(216,176,74,.12);border:1px solid rgba(216,176,74,.3);display:grid;place-items:center;color:var(--gold2);font-weight:800;margin-bottom:14px}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.card.new{border-color:rgba(62,201,138,.4)}
+.badge{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#07140d;background:var(--green);border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.dash{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dash .grid{display:grid;grid-template-columns:minmax(380px,430px) 1fr;gap:40px;align-items:start;margin-top:26px}
+.dash .panel .frame{max-width:430px;margin:0 auto}
+.dash .panel img{border-radius:12px;width:100%;height:auto}
+.dash .side .checks{grid-template-columns:1fr;margin-top:0}
+.dash .wide{margin-top:34px}
+.dash .wide .frame{max-width:1000px;margin:0 auto}
+.dash .wide a.zoom{display:block;cursor:zoom-in;position:relative}
+.dash .wide a.zoom:after{content:"Click to enlarge";position:absolute;right:12px;bottom:12px;background:rgba(7,20,13,.85);color:var(--gold2);border:1px solid rgba(216,176,74,.5);border-radius:999px;padding:4px 12px;font-size:.78rem}
+html[data-lang=ru] .dash .wide a.zoom:after{content:"Нажмите, чтобы увеличить"}
+.dtabs{display:inline-flex;gap:0;margin-top:18px;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.dtabs button{background:transparent;color:var(--muted);border:0;padding:7px 18px;font:inherit;font-size:.86rem;cursor:pointer}
+.dtabs button[aria-pressed=true]{background:rgba(216,176,74,.16);color:var(--gold2);font-weight:700}
+html[data-lang=en] .l-ru,html[data-lang=ru] .l-en{display:none!important}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,6,5,.94);display:none;overflow:auto;cursor:zoom-out;padding:18px}
+.lb.on{display:block}
+.lb img{max-width:none;width:min(2000px,100%);margin:0 auto;border-radius:6px}
+.lb .x{position:fixed;right:18px;top:12px;color:#fff;font-size:2rem;line-height:1}
+.checks{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 36px}
+.checks li{display:flex;gap:10px;color:var(--muted);font-size:.96rem}
+.checks li:before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px}
+.bt-note{border-left:3px solid var(--gold);padding:10px 16px;background:rgba(216,176,74,.06);color:var(--text);border-radius:0 10px 10px 0;margin:22px 0 0;font-size:.95rem}
+.tbl{width:100%;border-collapse:collapse;margin-top:24px;font-size:.96rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--card2)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.num{font-variant-numeric:tabular-nums;font-weight:700}
+.pos{color:var(--green)}
+.scroll{overflow-x:auto}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.bar-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.bar-card h3{font-size:.95rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.bar-row{margin:12px 0}
+.bar-row .lab{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:6px}
+.bar-row .lab span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.track{height:12px;border-radius:999px;background:#0e131a;border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;border-radius:999px}
+.fill.g{background:linear-gradient(90deg,#2a9f6c,var(--green))}
+.fill.y{background:linear-gradient(90deg,#a98521,var(--gold2))}
+.bar-card .foot{font-size:.78rem;color:var(--muted);margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#f0d27a,#c9a032);color:#16120a;font-weight:900;display:grid;place-items:center}
+.step p{color:var(--muted);margin:0;font-size:.96rem}
+.price{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px}
+.price div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.price b{display:block;font-size:1.25rem;color:var(--gold2)}
+.price span{color:var(--muted);font-size:.84rem}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.tool .free{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.1em;color:var(--gold2);border:1px solid rgba(216,176,74,.45);border-radius:6px;padding:2px 7px;margin-bottom:10px}
+.tool p{color:var(--muted);margin:6px 0 12px;font-size:.96rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 18px}
+summary{cursor:pointer;padding:16px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold2);font-size:1.3rem;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin:0 0 16px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.counter{display:block;margin-top:12px;width:max-content;line-height:0}
+.counter img{height:20px;width:auto;display:block;opacity:.92}
+.counter:hover{text-decoration:none}
+.counter:hover img{opacity:1}
+.ru{background:var(--bg2);border-top:1px solid var(--line)}
+.ru .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.ru p{color:var(--muted)}
+.ru .card p{color:var(--muted)}
+.risk{border:1px solid rgba(224,98,106,.4);background:rgba(224,98,106,.06);border-radius:var(--radius);padding:20px 22px;color:var(--text);font-size:.95rem}
+.risk b{color:#ff9aa1}
+footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--muted);font-size:.86rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+@media (max-width:900px){
+  section{padding:56px 0}
+  .hero .grid,.dash .grid{grid-template-columns:1fr}
+  .dash .panel .frame{max-width:430px}
+  .cards,.steps,.tools,.bars,.ru .cols,.checks{grid-template-columns:1fr}
+  .strip .row{grid-template-columns:1fr 1fr}
+  .nav ul{display:none}
+  .hero{padding-top:38px}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .btn{width:100%;justify-content:center}
+  .tbl th,.tbl td{padding:10px 6px;font-size:.8rem}
+  .tbl th{letter-spacing:0;font-size:.68rem}
+  .namecheck{flex-direction:column}
+}
+.btn.big{padding:15px 26px;font-size:1.08rem}
+.buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.buy-card{display:flex;flex-direction:column}
+.buy-card .btns{margin-top:auto;padding-top:18px}
+@media (max-width:900px){.buy-grid{grid-template-columns:1fr}}
+section{scroll-margin-top:76px}
+section.tight{padding:40px 0}
+#top{position:absolute;top:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#16120a;padding:8px 14px;border-radius:0 0 8px 0;font-weight:700;z-index:200}
+.skip:focus{left:0}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px;border-radius:6px}
+.nav nav{display:flex;flex:1;justify-content:center;min-width:0}
+.nav .lang{order:3;white-space:nowrap}
+.nav .lang:hover{text-decoration:none;border-color:var(--gold)}
+.hero .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero .shot .frame{max-width:none}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.2rem)}
+.h3{font-size:1.1rem;margin-bottom:6px;letter-spacing:-.01em}
+.namecheck .ic{width:38px}
+.namecheck p+p{margin-top:10px}
+.namecheck p b{color:var(--text)}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card h3 .badge{margin-left:6px}
+.checks.one{grid-template-columns:1fr;margin-top:16px}
+.checks.wide-list{max-width:92ch;margin-top:22px}
+.checks li b{color:var(--text)}
+.checks li{display:block;position:relative;padding-left:20px}
+.checks li:before{position:absolute;left:0;top:0;width:8px}
+.note{color:var(--muted);font-size:.92rem;margin:14px 0 0;max-width:92ch}
+.sub-h{margin:34px 0 0;font-size:1.15rem}
+.tbl caption{caption-side:top;text-align:left;color:var(--muted);font-size:.86rem;padding:12px 16px;background:var(--card2);border-bottom:1px solid var(--line)}
+.tbl th[scope=row]{font-size:.96rem;letter-spacing:0;text-transform:none;color:var(--text);background:transparent;font-weight:700}
+.tbl tr.hl th,.tbl tr.hl td{background:rgba(216,176,74,.08)}
+.tbl td.num,.tbl th[scope=row]{white-space:nowrap}
+.tbl tbody tr:last-child th{border-bottom:0}
+.neg{color:var(--red)}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.figs.single{grid-template-columns:1fr;max-width:1000px}
+.fig{margin:0}
+.fig a.zoom{display:block;cursor:zoom-in;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d1117}
+.fig a.zoom:hover{border-color:rgba(216,176,74,.5)}
+.fig img{width:100%;height:auto}
+.fig video{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#0d1117}
+.fig figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
+.hero .frame a.zoom{display:block;cursor:zoom-in}
+.buy-card{max-width:760px;margin-top:22px}
+.buy-card p{margin:0 0 4px}
+.steps{margin-top:36px}
+.lb{-webkit-overflow-scrolling:touch}
+.lb .x{cursor:pointer;background:none;border:0;padding:4px 10px}
+footer a{color:var(--gold2)}
+@media (max-width:1120px){
+  .nav .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:0;gap:0 12px}
+  .nav .lang{order:2}
+  .nav nav{order:3;flex:0 0 100%;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -22px;padding:0 22px}
+  .nav nav::-webkit-scrollbar{display:none}
+  .nav ul{display:flex;gap:20px;white-space:nowrap;padding:10px 0 11px}
+  .nav ul a{display:block;padding:4px 0}
+  section{scroll-margin-top:104px}
+}
+@media (max-width:900px){
+  .hero .grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .figs{grid-template-columns:1fr}
+  section.tight{padding:30px 0}
+}
+@media (max-width:480px){
+  .nav nav{margin:0 -16px;padding:0 16px}
+  .hero h1{font-size:2.3rem}
+  .namecheck{padding:16px}
+  .pill{font-size:.8rem}
+  .lb{padding:8px}
+  .lb img{width:auto;max-width:none;height:auto;min-width:900px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+  .btn:hover{transform:none}
+}
+@media print{
+  .nav,.lb,.btns,.counter{display:none!important}
+  body{background:#fff;color:#000}
+  details>p{display:block}
+}
+.olist{margin:22px 0 0;padding-left:24px;color:var(--muted);max-width:92ch}
+.olist li{margin:10px 0;padding-left:4px}
+.olist li::marker{color:var(--gold2);font-weight:800}
+.olist li b{color:var(--text)}
+.sticky-buy{display:none}
+@media (max-width:700px){
+  .sticky-buy{display:flex;position:fixed;left:12px;right:12px;bottom:10px;z-index:30;justify-content:center;padding:13px;border-radius:12px;font-weight:800;background:linear-gradient(180deg,#f0d27a,#c9a032);color:#16120a;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+  .sticky-buy:hover{text-decoration:none}
+  .sticky-buy.off{opacity:0;visibility:hidden}
+  body{padding-bottom:72px}
+}
+@media print{.sticky-buy{display:none!important}}
+.buy-card .note{margin-top:16px}
+html{color-scheme:dark}
+.nav ul{white-space:nowrap;gap:20px}
+.nav .wrap{gap:0 18px}
+.brand{white-space:nowrap}
+.btn{text-align:center}
+.stat b{line-height:1.25;margin-bottom:4px}
+.badge,.tool .free{font-size:.75rem;letter-spacing:.06em}
+.card.new h3{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.card.new h3 .badge{margin-left:0}
+.dash+.dash{border-top:0}
+#faq h2{margin-bottom:20px}
+#update{padding-bottom:18px}
+.tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.checks a,.card p a,.step p a,.namecheck p a,details p a,.lead a,.note a,footer a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+footer a.counter{text-decoration:none;padding:4px 0}
+.hero .shot .frame.panel{max-width:430px}
+.frame.panel img{width:100%;height:auto}
+.nb{white-space:nowrap}
+.fig a.zoom{position:relative}
+.fig a.zoom:after{content:"+";content:"+" / "";position:absolute;right:8px;bottom:8px;width:26px;height:26px;border-radius:50%;background:rgba(11,14,19,.82);border:1px solid rgba(216,176,74,.6);color:var(--gold2);font:700 17px/24px system-ui,Arial,sans-serif;text-align:center}
+.scroll:focus-visible{outline:2px solid var(--gold2);outline-offset:2px;border-radius:var(--radius)}
+.frame a.zoom:focus-visible{outline-offset:-3px}
+.lb .x{width:48px;height:48px;padding:0;right:12px;top:8px;background:rgba(3,6,5,.7);border-radius:50%}
+@media (max-width:1120px){
+  .tbl th[scope=row]{white-space:normal}
+  .nav .wrap{gap:0 12px}
+  .nav nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+  .nav ul{padding-right:34px}
+}
+@media (max-width:900px){
+  .tools{grid-template-columns:1fr}
+  .tbl th,.tbl td{padding:12px 11px}
+  .tbl.per th:first-child{width:36%}
+}
+@media (max-width:700px){
+  .nav .wrap{padding-top:8px}
+  .nav ul{padding-top:5px;padding-bottom:7px}
+  section{scroll-margin-top:92px}
+  .stat b{font-size:1.15rem}
+  .tbl caption{padding:10px;font-size:.82rem}
+  .tbl th,.tbl td,.tbl th[scope=row]{padding:10px 3px;font-size:.8rem}
+  .tbl thead th{font-size:.75rem;letter-spacing:0;text-transform:none;line-height:1.25;vertical-align:bottom}
+  .tbl tr>:first-child{padding-left:10px}
+  .tbl tr>:last-child{padding-right:8px}
+  .tbl td.num{letter-spacing:-.01em}
+  .tbl:not(.per){table-layout:fixed}
+  .scroll{margin:0 -10px}
+  .tbl:not(.per) th:nth-child(1){width:18%}
+  .tbl:not(.per) th:nth-child(2){width:20.5%}
+  .tbl:not(.per) th:nth-child(3){width:14%}
+  .tbl:not(.per) th:nth-child(4){width:10%}
+  .tbl:not(.per) th:nth-child(5){width:18.5%}
+  .tbl.per,.tbl.per thead,.tbl.per tbody{display:block}
+  .tbl.per tr{display:grid;grid-template-columns:1.25fr .95fr .75fr 1.2fr 1.15fr;border-bottom:1px solid var(--line)}
+  .tbl.per tbody tr:last-child{border-bottom:0}
+  .tbl.per tr>*{border-bottom:0;padding:2px 3px 10px;background:transparent}
+  .tbl.per thead tr{background:var(--card2)}
+  .tbl.per thead th{display:flex;align-items:flex-end}
+  .tbl.per tr>:first-child{grid-column:1/-1;width:auto;padding:10px 10px 2px}
+  .tbl.per tr>:nth-child(2){padding-left:10px}
+}
+@media (max-width:480px){
+  .price{flex-direction:column;gap:8px}
+  .price div{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px}
+}
+@media (max-width:389px){
+  .nav .lang span{display:none}
+  .eyebrow{letter-spacing:.1em}
+  .tbl th,.tbl td,.tbl th[scope=row]{padding-left:2px;padding-right:2px;font-size:.76rem}
+  .tbl thead th{font-size:.72rem}
+  .tbl tr>:first-child{padding-left:8px}
+  .tbl tr>:last-child{padding-right:5px}
+}
+@media (max-height:480px) and (max-width:1120px){.nav{position:static}section{scroll-margin-top:12px}}
+@media print{
+  :root{--bg:#fff;--bg2:#fff;--card:#fff;--card2:#fff;--line:#bbb;--text:#000;--muted:#333;--gold:#6b5000;--gold2:#6b5000;--green:#0a5c34}
+  html{color-scheme:light}
+  .gold-text{background:none;color:#000}
+  .fig a.zoom:after{display:none}
+  .risk b{color:#900}
+  .pill,.hero,.namecheck,.risk{background:none}
+  .fig,.card,.step,.tool,.price div,details,tr{break-inside:avoid}
+  h2,h3,.eyebrow{break-after:avoid}
+  .badge{background:none;color:var(--green);border:1px solid}
+  summary:after{display:none}
+  details::details-content{content-visibility:visible;display:block}
+}
+.ghero{padding:34px 0 38px;background:radial-gradient(900px 420px at 82% -10%,rgba(216,176,74,.14),transparent 60%)}
+.ghero h1{font-size:clamp(1.85rem,4.4vw,3rem);font-weight:900;max-width:24ch;line-height:1.1}
+.ghero .lead{font-size:1.1rem;max-width:72ch;color:var(--text);margin:18px 0 0}
+.ghero .meta{color:var(--muted);font-size:.84rem;margin:14px 0 0}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;list-style:none;margin:0 0 20px;padding:0;font-size:.84rem;color:var(--muted)}
+.crumbs li+li:before{content:"›";content:"›" / "";margin-right:8px;color:#5a6878}
+.crumbs a{color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.nav ul a[aria-current]{color:var(--gold2)}
+section.art{padding:44px 0}
+.art h2{font-size:clamp(1.4rem,2.6vw,1.85rem);max-width:30ch}
+.art h3{margin-top:28px;font-size:1.1rem;line-height:1.3;max-width:70ch}
+.art p{margin:14px 0 0;color:#c3ced9;max-width:76ch}
+.art p b,.art li b,.art td b{color:var(--text)}
+.art p a,.art li a,.art td a,.cta a,.morelist a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.art .olist,.art .checks.wide-list{max-width:80ch;color:#c3ced9}
+.art .checks li{color:#c3ced9}
+.art .checks.one{margin-top:18px}
+.art .note{margin-top:16px}
+.art details p{color:#c3ced9}
+.art h2+details{margin-top:20px}
+.gt{width:100%;border-collapse:collapse;margin-top:22px;font-size:.94rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.gt th,.gt td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.gt thead th{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--card2);vertical-align:bottom}
+.gt tbody th{color:var(--text);font-weight:700}
+.gt td{color:#c3ced9}
+.gt tbody tr:last-child th,.gt tbody tr:last-child td{border-bottom:0}
+.gt .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gt thead th.num{white-space:normal}
+.gt td.num{color:var(--text);font-weight:700}
+.gt.seg td.net{color:var(--green)}
+.gt tr.loss th,.gt tr.loss td{background:rgba(224,98,106,.13)}
+.gt.seg tr.loss td.net,.gt td.neg{color:var(--red)}
+.gt tr.sum th,.gt tr.sum td{background:rgba(216,176,74,.09);color:var(--text);font-weight:700}
+.gt .tag{display:inline-block;margin-left:8px;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#ffb3b8;border:1px solid rgba(224,98,106,.6);border-radius:6px;padding:0 6px;vertical-align:middle}
+.gt caption{caption-side:top;text-align:left;color:var(--muted);font-size:.86rem;padding:12px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chart{margin:24px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px 12px}
+.chart{max-width:900px}
+.chart svg{width:100%;height:auto;display:block}
+.chart figcaption{font-size:.84rem;color:var(--muted);margin-top:8px}
+.art.more{border-top:1px solid var(--line)}
+.cta{border:1px solid rgba(216,176,74,.4);background:linear-gradient(180deg,rgba(216,176,74,.08),rgba(216,176,74,.02));border-radius:var(--radius);padding:20px 22px;color:var(--text);max-width:860px}
+.more-h{margin-top:30px}
+.morelist{margin:10px 0 28px;padding-left:20px;color:var(--muted);max-width:80ch}
+.morelist li{margin:6px 0}
+@media (max-width:700px){
+  section.art{padding:34px 0}
+  .ghero{padding:24px 0 30px}
+  .gt.stack{display:block;border-radius:12px}
+  .gt.stack thead{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .gt.stack tbody,.gt.stack tr,.gt.stack th,.gt.stack td{display:block}
+  .gt.stack tr{border-bottom:1px solid var(--line);padding:10px 0}
+  .gt.stack tbody tr:last-child{border-bottom:0}
+  .gt.stack th,.gt.stack td{border:0;padding:3px 14px}
+  .gt.stack td[data-th]:before{content:attr(data-th);display:block;color:var(--muted);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;margin-top:6px}
+  .gt:not(.stack){font-size:.82rem}
+  .gt:not(.stack) th,.gt:not(.stack) td{padding:9px 6px}
+  .gt:not(.stack) thead th{font-size:.7rem;letter-spacing:0;text-transform:none}
+  .gt:not(.stack) tr>:first-child{padding-left:10px}
+  .gt:not(.stack) tr>:last-child{padding-right:10px}
+  .gt .tag{margin-left:4px;font-size:.66rem;padding:0 4px}
+  .cta{padding:16px}
+}
+@media (max-width:560px){
+  .gt .opt{display:none}
+  .gt:not(.stack) thead th{hyphens:auto;overflow-wrap:anywhere}
+}
+@media (max-width:389px){
+  .gt:not(.stack){font-size:.76rem}
+  .gt:not(.stack) th,.gt:not(.stack) td{padding:8px 4px}
+}
+@media print{.crumbs,.morelist,.more-h{display:none}}
+.phone-note{display:none}
+@media (max-width:560px){.phone-note{display:block}}
+@media (max-width:700px){.chart svg text{font-size:21px}.chart svg text.y17{display:none}.chart{padding:12px 8px 10px}}
+.calc{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 18px}
+.calc label{display:flex;flex-direction:column;justify-content:flex-end;font-size:.84rem;color:var(--muted)}
+.calc .full{grid-column:1/-1}
+.calc input,.calc select{display:block;width:100%;margin-top:6px;padding:11px 12px;font:inherit;font-size:1rem;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:10px;min-height:46px}
+.calc input:focus,.calc select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.calc .chk{flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;color:var(--text);font-size:.94rem}
+.calc .chk input{flex:0 0 22px;width:22px;height:22px;min-height:0;margin:0;accent-color:var(--gold)}
+.calc .res{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.calc .res .big{grid-column:1/-1}
+.calc .res b{display:block;font-size:1.25rem;color:var(--text);font-variant-numeric:tabular-nums;margin-top:3px}
+.calc .res .big b{font-size:clamp(1.7rem,5vw,2.5rem);color:var(--green);line-height:1.15}
+.calc .res.bad .big b{color:var(--red)}
+.calc .res span{font-size:.84rem;color:var(--muted)}
+.calc .res .why{grid-column:1/-1;color:#c3ced9;font-size:.94rem;margin:0}
+.gt td .n{display:block;color:var(--muted);font-size:.84rem}
+@media (min-width:1000px){.nav ul{gap:16px}.nav ul a{font-size:.88rem;white-space:nowrap}}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lead.wide{max-width:92ch}
+.chart{margin:24px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px 12px;max-width:900px}
+.chart.yrs{max-width:640px}
+.gt td.pos,.tbl td.pos{color:var(--green)}
+.step p{margin:0}
+.glist{margin-top:14px}
+a.gcard{display:block;color:var(--text)}
+a.gcard:hover{text-decoration:none;border-color:rgba(216,176,74,.5)}
+a.gcard h3{color:var(--gold2);font-size:1.02rem;line-height:1.3}
+a.gcard p{color:var(--muted);margin:6px 0 0;font-size:.92rem}
+#guides .sub-h{margin-top:28px}
+.calc .hint{grid-column:1/-1;margin:0;color:var(--muted);font-size:.86rem}
+.calc .res b.warn{color:var(--red)}
+.calc input:invalid{border-color:var(--red)}
+.eabox{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:18px 20px;max-width:860px;color:#c3ced9;font-size:.95rem}
+.eabox b{color:var(--text)}
+@media (max-width:900px){.cards.two{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .tbl.d5{table-layout:auto}
+  .tbl.d5 th:nth-child(n){width:auto}
+  .chart.yrs svg text{font-size:23px}
+}
+.calc [hidden]{display:none!important}
+@media (max-width:560px){.gt:not(.stack) thead th{hyphens:manual;overflow-wrap:normal;word-break:normal}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Prop firm daily loss calculator","description":"Prop firm daily loss calculator: type in the start of the day and the equity now, see the floor of the day, the floor of the account and what is left.","inLanguage":"en","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Person","name":"Pavel Polikarpov","alternateName":"krechet233","url":"https://www.mql5.com/en/users/krechet233/seller"},"publisher":{"@type":"Organization","name":"Golden Sniper XAU","url":"https://krechet233.github.io/golden-sniper-xau/"},"image":"https://krechet233.github.io/golden-sniper-xau/assets/og-image-376.png","mainEntityOfPage":"https://krechet233.github.io/golden-sniper-xau/prop-firm-daily-loss-calculator/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Golden Sniper XAU","item":"https://krechet233.github.io/golden-sniper-xau/"},{"@type":"ListItem","position":2,"name":"Prop firm daily loss calculator","item":"https://krechet233.github.io/golden-sniper-xau/prop-firm-daily-loss-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does an open loss count in the daily loss?","acceptedAnswer":{"@type":"Answer","text":"At most firms, yes. They compare the equity, open trades included, with the floor, so a loss counts before you close it. Check the text of your firm."}},{"@type":"Question","name":"What if the equity touched the floor for a second and came back?","acceptedAnswer":{"@type":"Answer","text":"Usually that is enough to lose the account. The rule is broken at the moment of the touch. This is why a reserve above the floor matters more than a good entry."}},{"@type":"Question","name":"Do swap and commission count?","acceptedAnswer":{"@type":"Answer","text":"Yes, both change the balance and the equity."}},{"@type":"Question","name":"How much of the money left can one trade risk?","acceptedAnswer":{"@type":"Answer","text":"Less than the calculator shows. A stop can slip, the spread grows at the reset, and other open trades take their share. Leave a part untouched."}}]}</script>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114985504,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href*='/market/product/207995']");if(a){ym(114985504,"reachGoal","market_click");}},true);</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="../"><img src="../assets/logo-64.png" alt="Golden Sniper XAU" width="32" height="32"><span>GOLDEN SNIPER <span class="gold-text">XAU</span></span></a><a class="lang" href="../ru/prop-firm-daily-loss-calculator/" hreflang="ru" lang="ru" aria-label="RU · Русский: русская версия страницы">RU<span> · Русский</span></a><nav aria-label="Sections"><ul><li><a href="../">The EA</a></li><li><a href="../#years">Results</a></li><li><a href="../#demo">Free demo</a></li><li><a href="../#guides">Guides and calculators</a></li><li><a href="../#buy">Buy or rent</a></li></ul></nav></div></header>
+<main id="main">
+<section class="ghero"><div class="wrap"><nav class="crumbs-nav" aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../">Golden Sniper XAU</a></li><li><a href="../#guides">Guides</a></li><li aria-current="page">Daily loss</li></ol></nav>
+<div class="eyebrow">Tool · Prop accounts</div><h1>Prop firm daily loss calculator</h1><p class="lead">This prop firm daily loss calculator answers one question: how much can the account still lose today? Type in the rule of your firm the way its contract states it, and see the floor of the day, the floor of the account and the money left to the nearer one.</p><p class="meta">Updated 30 Dec 2026 · Author: Pavel Polikarpov (krechet233)</p></div></section>
+<section class="art"><div class="wrap"><h2 id="calc">Type in your numbers</h2>
+<p>Take them from the dashboard of the firm, not from memory. If a trade was open at the reset, the balance and the equity at the start of the day are two different numbers.</p>
+<form class="calc" data-calc="daily" data-loc="en-US" data-m-ask="Fill in the numbers of the account." data-m-off="no limit" data-m-lost="The equity is at or below a floor: by these rules the account is lost." data-m-day="The floor of the day is nearer." data-m-all="The floor of the account is nearer: the daily limit does not help here." data-m-none="No limit is set."><label>Starting balance of the account<input name="start" inputmode="decimal" value="100000"></label><label>Balance at the start of the day<input name="bal" inputmode="decimal" value="100000"></label><label>Equity at the start of the day, open trades included<input name="eq" inputmode="decimal" value="102000"></label><label>Equity now<input name="now" inputmode="decimal" value="98500"></label><label>Daily loss limit, % (0 = none)<input name="daypct" inputmode="decimal" value="5"></label><label>The daily % is a share of<select name="share"><option value="start">the starting balance</option><option value="day">the value of the day</option></select></label><label>The daily loss is counted from<select name="from"><option value="balance">the balance</option><option value="equity">the equity</option><option value="higher">the higher of the two</option></select></label><label>Overall loss limit, % (0 = none)<input name="allpct" inputmode="decimal" value="10"></label><label>The overall floor<select name="mode"><option value="static">stands still (static)</option><option value="trail">follows the peak by a fixed amount</option><option value="trailpct">follows the peak, % of the peak</option></select></label><label>Highest balance or equity so far (for a trailing floor)<input name="peak" inputmode="decimal" value=""></label><label class="chk full"><input type="checkbox" name="stop">The trailing floor stops at the starting balance</label><div class="res" aria-live="polite"><div class="big"><span>Can still be lost today</span><b data-out="left">—</b></div><div><span>Value of the day</span><b data-out="ref">—</b></div><div><span>Floor of the day</span><b data-out="dayfloor">—</b></div><div><span>Floor of the account</span><b data-out="allfloor">—</b></div><div><span>Left to the floor of the day</span><b data-out="dayleft">—</b></div><div><span>Left to the floor of the account</span><b data-out="allleft">—</b></div><p class="why"></p></div></form>
+<p class="note">The calculator does arithmetic with the numbers you type in and shows one moment. Firms word these rules differently and change them, and they depend on the program and the stage: your contract decides.</p></div></section>
+<section class="art"><div class="wrap"><h2>Four questions behind the number</h2>
+<ul class="checks one wide-list">
+  <li><b>When does the day start?</b> By the clock of the firm: midnight of the server, 00:00 UTC or 17:00 in New York. Your chart may show another day.</li>
+  <li><b>Which number is the loss counted from?</b> The balance at that moment, or the higher of balance and equity. An open profit at the reset then raises the start of the day.</li>
+  <li><b>A share of what?</b> 5% of the starting balance is always the same amount. 5% of the value of the day moves with the account.</li>
+  <li><b>Does the overall floor move?</b> A static floor stands still. A trailing one follows the highest equity or balance, and at many firms it stops at the starting balance.</li>
+</ul></div></section>
+<section class="art"><div class="wrap"><h2>One day, the same trades, two rules</h2>
+<p>An account has 100,000 USD and a daily limit of 5%. At the reset an open trade shows +2,000. <b>Counted from the balance</b>, the day starts at 100,000 and the floor is 95,000. <b>Counted from the higher of the two</b>, it starts at 102,000 and the floor is 97,000. Then the equity falls to 96,400. The first account is alive, the second one is closed.</p>
+<table class="gt">
+  <caption>The same account under the two rules</caption>
+  <thead><tr><th scope="col">Counted from</th><th scope="col" class="num">Start of the day</th><th scope="col" class="num">Floor of the day</th><th scope="col" class="num">Equity 96,400</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">the balance</th><td class="num">100,000</td><td class="num">95,000</td><td class="num">alive</td></tr>
+    <tr class="loss"><th scope="row">the higher of balance and equity</th><td class="num">102,000</td><td class="num">97,000</td><td class="num neg">closed</td></tr>
+  </tbody>
+</table></div></section>
+<section class="art"><div class="wrap"><h2>A trailing floor: one more example</h2>
+<p>A starting balance of 100,000 USD and an overall limit of 6% that follows the peak. The equity once reached 108,000, so the floor of the account is 108,000 − 6,000 = 102,000, above the starting balance. An account that is 4% in profit can be 3% away from closing. Choose “follows the peak” in the calculator and type in the highest value.</p></div></section>
+<section class="art"><div class="wrap"><h2>How to keep a reserve</h2>
+<ul class="checks one wide-list">
+  <li><b>Set your own limits below the limits of the firm.</b> A stop can slip, and the spread grows at the reset.</li>
+  <li><b>Count open trades.</b> Most firms compare the equity, open trades included, with the floor: a loss counts before you close it.</li>
+  <li><b>Remember the swap.</b> After the night of the triple swap a position you hold can start the new day with a loss.</li>
+</ul>
+<p class="note">Rules about news, the best day and opposite positions are on the page <a href="../gold-ea-prop-firm-rules/">prop firm rules that break an EA</a>. For the best day rule there is a separate <a href="../best-day-rule-calculator/">calculator</a>.</p></div></section>
+<section class="art"><div class="wrap"><h2>Questions and answers</h2><details><summary>Does an open loss count in the daily loss?</summary><p>At most firms, yes. They compare the equity, open trades included, with the floor, so a loss counts before you close it. Check the text of your firm.</p></details><details><summary>What if the equity touched the floor for a second and came back?</summary><p>Usually that is enough to lose the account. The rule is broken at the moment of the touch. This is why a reserve above the floor matters more than a good entry.</p></details><details><summary>Do swap and commission count?</summary><p>Yes, both change the balance and the equity.</p></details><details><summary>How much of the money left can one trade risk?</summary><p>Less than the calculator shows. A stop can slip, the spread grows at the reset, and other open trades take their share. Leave a part untouched.</p></details></div></section>
+<section class="art more"><div class="wrap"><div class="eabox"><b>About Golden Sniper XAU.</b> The author of this page makes Golden Sniper XAU 3.76, an MT5 Expert Advisor for gold. Its strict mode for prop accounts is off by default; switched on, it has a daily loss limit and your own total drawdown limit. Its numbers are Strategy Tester results on history, not a promise, and it does not promise that you will pass a prop firm challenge: <a href="../">the page of the EA</a>.</div><h2 class="h3 more-h">More guides and calculators</h2><ul class="morelist"><li><a href="../gold-lot-size-calculator/">Gold lot size calculator (XAUUSD), standard and cent accounts</a></li><li><a href="../gold-spread-swap-cost-calculator/">Gold spread and swap calculator: the cost of a XAUUSD trade in money</a></li><li><a href="../best-day-rule-calculator/">Best day rule calculator (consistency rule)</a></li><li><a href="../how-to-backtest-gold-ea-mt5/">How to backtest a gold EA in MT5 before you buy</a></li><li><a href="../mt5-1-minute-ohlc-vs-real-ticks/">MT5 tester modes: “1 minute OHLC”, “Every tick” and real ticks</a></li><li><a href="../gold-ea-backtest-results/">Gold EA backtest results 2018–2026: years, deposits, weak spots</a></li><li><a href="../gold-ea-checklist-before-buying/">Seven checks before buying a gold EA</a></li><li><a href="../gold-ea-deposit-leverage-broker/">Gold EA: minimum deposit, leverage, spread and broker</a></li><li><a href="../gold-ea-prop-firm-rules/">Gold EA on a prop firm account: the rules that break it</a></li><li><a href="../ea-not-opening-trades-mt5/">EA not opening trades in MT5: why, and what to check</a></li></ul><div class="risk"><b>Risk disclaimer.</b> Trading gold with leverage can lose money. Tester results on history are not a promise; live results are usually lower. Use only money you can afford to lose. Nothing on this page is financial advice.</div></div></section>
+</main>
+<footer><div class="wrap row"><div><b>Golden Sniper XAU</b> · version 3.76 · MT5 Expert Advisor for gold (XAUUSD)<br>Author: Pavel Polikarpov (krechet233) · MQL5 Market product 207995 · <a href="../ru/prop-firm-daily-loss-calculator/" hreflang="ru" lang="ru">Русская версия</a>
+<a class="counter" href="https://hits.sh/krechet233.github.io/golden-sniper-xau/" rel="noopener" title="Visit statistics"><img src="https://hits.sh/krechet233.github.io/golden-sniper-xau.svg?view=today-total&amp;style=flat-square&amp;label=visits&amp;color=d8b04a&amp;labelColor=141a22" alt="Site visit counter" height="20" loading="lazy" onerror="this.parentNode.style.display='none'"></a></div><div>Updated 30 Dec 2026 · Not the indicator “Golden Sniper Mt5” (product 114137)<br>Visits are counted by Yandex Metrika and hits.sh.</div></div></footer>
+<script>
+/* Calculators of the site. Plain JavaScript, no libraries, nothing is sent anywhere. */
+var GSCalc = (function () {
+  'use strict';
+  function ok(x) { return typeof x === 'number' && isFinite(x); }
+  function floorStep(v, step) { return Math.floor(v / step + 1e-9) * step; }
+  function r2(v) { return Math.round(v * 100) / 100; }
+
+  /* Lot for gold. oz = ounces behind 1.00 lot in the money of the account (100 on a standard account, 1 on a cent or micro account). */
+  function lot(a) {
+    if (!(ok(a.balance) && a.balance > 0 && ok(a.riskPct) && a.riskPct > 0 && a.riskPct <= 100 && ok(a.stop) && a.stop > 0 && ok(a.oz) && a.oz > 0 &&
+          ok(a.minLot) && a.minLot > 0 && ok(a.step) && a.step > 0)) { return { err: 'input' }; }
+    var riskMoney = a.balance * a.riskPct / 100;
+    var perLot = a.stop * a.oz;                       /* loss of 1.00 lot at the stop */
+    var raw = riskMoney / perLot;
+    var lots = floorStep(raw, a.step);
+    lots = Math.round(lots * 1e6) / 1e6;
+    var tooSmall = lots < a.minLot - 1e-9;
+    var used = tooSmall ? a.minLot : lots;
+    var loss = used * perLot;
+    var o = { riskMoney: riskMoney, raw: raw, lots: used, tooSmall: tooSmall, loss: loss, lossPct: loss / a.balance * 100, perMin: a.minLot * perLot };
+    if (ok(a.price) && a.price > 0 && ok(a.leverage) && a.leverage > 0) { o.margin = used * a.oz * a.price / a.leverage; o.marginPct = o.margin / a.balance * 100; }
+    return o;
+  }
+
+  /* Best day rule. mode 'total': best day <= pct of the whole profit. mode 'target': best day <= pct of the profit target. */
+  function bestDay(a) {
+    if (!(ok(a.best) && a.best >= 0 && ok(a.total) && ok(a.pct) && a.pct > 0 && a.pct <= 100)) { return { err: 'input' }; }
+    var x = a.pct / 100, o = { mode: a.mode };
+    if (a.mode === 'target') {
+      if (!(ok(a.target) && a.target > 0)) { return { err: 'input' }; }
+      o.cap = x * a.target;                           /* the largest profit one day may show */
+      o.ok = a.best <= o.cap + 1e-9;
+      o.share = a.best / a.target * 100;
+      o.over = Math.max(0, a.best - o.cap);
+      o.leftToTarget = Math.max(0, a.target - a.total);
+      o.minDays = o.cap > 0 ? Math.ceil(o.leftToTarget / o.cap - 1e-9) : null;
+      return o;
+    }
+    if (a.best > 0 && a.total < a.best - 1e-9 && a.total <= 0) { o.share = null; } else { o.share = a.total > 0 ? a.best / a.total * 100 : null; }
+    o.needTotal = a.best / x;                         /* the whole profit at which the best day is exactly pct */
+    o.more = Math.max(0, o.needTotal - a.total);      /* still to earn, with no day above the best one */
+    o.ok = a.total > 0 && a.best <= x * a.total + 1e-9;
+    o.minDays = a.best > 0 ? Math.ceil(o.more / a.best - 1e-9) : 0;
+    o.dayCap = x >= 1 ? null : (o.ok ? x * a.total / (1 - x) : a.best);   /* the largest profit of one more day that does not break the rule or move it further away */
+    return o;
+  }
+
+  /* Cost of a gold trade: spread, commission, swap. swapMode 'money' = money per 1.00 lot per night, 'points' = points per night. */
+  function cost(a) {
+    if (!(ok(a.lots) && a.lots > 0 && ok(a.oz) && a.oz > 0 && ok(a.spread) && a.spread >= 0 && ok(a.commission) && a.commission >= 0 &&
+          ok(a.swap) && ok(a.nights) && a.nights >= 0 && ok(a.triple) && a.triple >= 0 && a.triple <= a.nights)) { return { err: 'input' }; }
+    var o = {};
+    o.spreadMoney = a.spread * a.oz * a.lots;
+    o.commMoney = a.commission * a.lots;
+    o.perOz = a.spread + a.commission / a.oz;         /* spread plus commission for one ounce */
+    o.entryExit = o.spreadMoney + o.commMoney;
+    var perNight = a.swapMode === 'points' ? a.swap * (ok(a.point) && a.point > 0 ? a.point : 0.01) * a.oz : a.swap;
+    o.swapNight = perNight * a.lots;                  /* minus = you pay */
+    o.swapMoney = o.swapNight * (a.nights + 2 * a.triple);
+    o.total = o.entryExit - o.swapMoney;              /* a cost is a positive number; a positive swap lowers it */
+    o.movePerOz = o.total / (a.oz * a.lots);          /* how far gold must move to pay for the trade */
+    if (ok(a.limit) && a.limit > 0) { o.withinLimit = o.perOz <= a.limit + 1e-9; }
+    if (ok(a.perYear) && a.perYear > 0) { o.year = o.total * a.perYear; }
+    return o;
+  }
+
+  /* Daily loss and overall loss of a prop account. */
+  function dailyLoss(a) {
+    if (!(ok(a.start) && a.start > 0 && ok(a.bal) && a.bal > 0 && ok(a.eq) && a.eq > 0 && ok(a.now) && a.now >= 0 &&
+          ok(a.dayPct) && a.dayPct >= 0 && a.dayPct < 100 && ok(a.allPct) && a.allPct >= 0 && a.allPct < 100)) { return { err: 'input' }; }
+    var ref = a.from === 'equity' ? a.eq : a.from === 'higher' ? Math.max(a.bal, a.eq) : a.bal;
+    var o = { ref: ref };
+    o.dayFloor = a.dayPct > 0 ? ref - a.dayPct / 100 * (a.share === 'day' ? ref : a.start) : null;
+    var peak = ok(a.peak) && a.peak > 0 ? Math.max(a.peak, a.start) : Math.max(a.start, a.bal, a.eq);
+    if (a.allPct > 0) {
+      if (a.mode === 'trail') { o.allFloor = peak - a.allPct / 100 * a.start; if (a.stop) { o.allFloor = Math.min(o.allFloor, a.start); } }
+      else if (a.mode === 'trailpct') { o.allFloor = peak * (1 - a.allPct / 100); if (a.stop) { o.allFloor = Math.min(o.allFloor, a.start); } }
+      else { o.allFloor = a.start * (1 - a.allPct / 100); }
+    } else { o.allFloor = null; }
+    o.dayLeft = o.dayFloor === null ? null : a.now - o.dayFloor;
+    o.allLeft = o.allFloor === null ? null : a.now - o.allFloor;
+    var c = [o.dayLeft, o.allLeft].filter(function (v) { return v !== null; });
+    o.left = c.length ? Math.min.apply(null, c) : null;
+    o.nearer = o.left === null ? 'none' : (o.dayLeft !== null && o.dayLeft === o.left ? 'day' : 'all');
+    o.lost = o.left !== null && o.left <= 0;
+    return o;
+  }
+
+  var api = { lot: lot, bestDay: bestDay, cost: cost, dailyLoss: dailyLoss, floorStep: floorStep, r2: r2 };
+  if (typeof document === 'undefined') { return api; }
+
+  /* ----- the page: one form with class "calc" and data-calc="name" ----- */
+  function num(f, n) { var e = f.elements[n]; if (!e) { return NaN; } var v = String(e.value).replace(/\s|\u00a0/g, '').replace(',', '.'); return v === '' ? NaN : Number(v); }
+  function val(f, n) { var e = f.elements[n]; return e ? (e.type === 'checkbox' ? e.checked : e.value) : ''; }
+  function setup(f) {
+    var loc = f.getAttribute('data-loc') || 'en-US', kind = f.getAttribute('data-calc'), res = f.querySelector('.res');
+    function money(v, d) { return v.toLocaleString(loc, { minimumFractionDigits: d === undefined ? 2 : d, maximumFractionDigits: d === undefined ? 2 : d }); }
+    function out(k, t, cls) { var e = f.querySelector('[data-out="' + k + '"]'); if (e) { e.textContent = t; e.className = cls || ''; } }
+    function msg(k) { return f.getAttribute('data-m-' + k) || ''; }
+    function why(t) { var e = f.querySelector('.why'); if (e) { e.textContent = t; } }
+    function oz() { var s = val(f, 'acct'); return s === 'custom' ? num(f, 'oz') : Number(s); }
+    function run() {
+      var o, bad = false, dash = '—';
+      if (kind === 'lot') {
+        var c = f.querySelector('[data-show="custom"]'); if (c) { c.hidden = val(f, 'acct') !== 'custom'; }
+        o = api.lot({ balance: num(f, 'balance'), riskPct: num(f, 'risk'), stop: num(f, 'stop'), oz: oz(), minLot: num(f, 'minlot'), step: num(f, 'step'), price: num(f, 'price'), leverage: num(f, 'lev') });
+        if (o.err) { out('lots', dash); out('loss', dash); out('riskmoney', dash); out('raw', dash); out('margin', dash); why(msg('ask')); }
+        else {
+          out('lots', money(o.lots, 2)); out('riskmoney', money(o.riskMoney)); out('raw', money(o.raw, 3));
+          out('loss', money(o.loss) + ' (' + money(o.lossPct, 2) + '%)', o.tooSmall ? 'warn' : '');
+          out('margin', o.margin === undefined ? dash : money(o.margin) + ' (' + money(o.marginPct, 1) + '%)');
+          bad = o.tooSmall; why(o.tooSmall ? msg('small') : msg('fine'));
+        }
+      } else if (kind === 'bestday') {
+        var mode = val(f, 'mode'), t = f.querySelector('[data-show="target"]'); if (t) { t.hidden = mode !== 'target'; }
+        o = api.bestDay({ mode: mode, best: num(f, 'bday'), total: num(f, 'total'), pct: num(f, 'pct'), target: num(f, 'target') });
+        if (o.err) { out('more', dash); out('share', dash); out('need', dash); out('days', dash); out('cap', dash); why(msg('ask')); }
+        else if (mode === 'target') {
+          out('more', money(o.over)); out('share', money(o.share, 1) + '%'); out('need', money(o.cap)); out('days', o.minDays === null ? dash : String(o.minDays)); out('cap', money(o.cap));
+          bad = !o.ok; why(o.ok ? msg('tok') : msg('tbad'));
+        } else {
+          out('more', money(o.more)); out('share', o.share === null ? dash : money(o.share, 1) + '%'); out('need', money(o.needTotal)); out('days', String(o.minDays));
+          out('cap', o.dayCap === null ? dash : money(o.dayCap));
+          bad = !o.ok; why(o.ok ? msg('ok') : (num(f, 'total') <= 0 ? msg('neg') : msg('bad')));
+        }
+      } else if (kind === 'cost') {
+        var cz = f.querySelector('[data-show="custom"]'); if (cz) { cz.hidden = val(f, 'acct') !== 'custom'; }
+        var sm = val(f, 'swapmode'), pp = f.querySelector('[data-show="points"]'); if (pp) { pp.hidden = sm !== 'points'; }
+        o = api.cost({ lots: num(f, 'lots'), oz: oz(), spread: num(f, 'spread'), commission: num(f, 'comm'), swap: num(f, 'swap'), swapMode: sm, point: num(f, 'point'), nights: num(f, 'nights'), triple: num(f, 'triple'), limit: num(f, 'limit'), perYear: num(f, 'peryear') });
+        if (o.err) { ['total', 'entry', 'peroz', 'swapm', 'move', 'year'].forEach(function (k) { out(k, dash); }); why(msg('ask')); }
+        else {
+          out('total', money(o.total)); out('entry', money(o.entryExit)); out('peroz', money(o.perOz, 3), o.withinLimit === false ? 'warn' : '');
+          out('swapm', money(o.swapMoney)); out('move', money(o.movePerOz, 2)); out('year', o.year === undefined ? dash : money(o.year));
+          bad = o.withinLimit === false; why(o.withinLimit === undefined ? '' : (o.withinLimit ? msg('in') : msg('over')));
+        }
+      } else if (kind === 'daily') {
+        o = api.dailyLoss({ start: num(f, 'start'), bal: num(f, 'bal'), eq: num(f, 'eq'), now: num(f, 'now'), peak: num(f, 'peak'), dayPct: num(f, 'daypct'), share: val(f, 'share'), from: val(f, 'from'), allPct: num(f, 'allpct'), mode: val(f, 'mode'), stop: val(f, 'stop') });
+        if (o.err) { ['left', 'ref', 'dayfloor', 'allfloor', 'dayleft', 'allleft'].forEach(function (k) { out(k, dash); }); why(msg('ask')); }
+        else {
+          var off = msg('off');
+          out('left', o.left === null ? off : money(Math.max(0, o.left))); out('ref', money(o.ref));
+          out('dayfloor', o.dayFloor === null ? off : money(o.dayFloor)); out('allfloor', o.allFloor === null ? off : money(o.allFloor));
+          out('dayleft', o.dayLeft === null ? off : money(o.dayLeft)); out('allleft', o.allLeft === null ? off : money(o.allLeft));
+          bad = o.lost; why(o.lost ? msg('lost') : o.nearer === 'day' ? msg('day') : o.nearer === 'all' ? msg('all') : msg('none'));
+        }
+      }
+      if (res) { res.className = 'res' + (bad ? ' bad' : ''); }
+    }
+    f.addEventListener('input', run); f.addEventListener('change', run); f.addEventListener('submit', function (e) { e.preventDefault(); });
+    run();
+  }
+  var forms = document.querySelectorAll('form.calc[data-calc]');
+  for (var i = 0; i < forms.length; i++) { setup(forms[i]); }
+  return api;
+})();
+if (typeof module !== 'undefined') { module.exports = GSCalc; }
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114985504" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+</body>
+</html>
