@@ -518,12 +518,12 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 <table class="gt stack">
   <thead><tr><th scope="col">Setting</th><th scope="col">How it stops trades</th><th scope="col">What to do</th></tr></thead>
   <tbody>
-    <tr><th scope="row">The Pause button</th><td>stops new trades until you resume</td><td>look at the dashboard and resume</td></tr>
-    <tr><th scope="row">Daily or weekly loss limit</th><td>at the limit no new trades are opened until the next day or week</td><td>wait, or review a limit that is too tight for your account</td></tr>
-    <tr><th scope="row">Your own maximum lot or risk per trade</th><td>a trade that does not fit into the limit is not opened</td><td>review the limit, or use an account where a 0.01 lot is smaller</td></tr>
-    <tr><th scope="row">Maximum number of open positions (strict mode)</th><td>new entries wait while the number is reached</td><td>check the number against the rules of your firm</td></tr>
-    <tr><th scope="row">Total drawdown limit (strict mode)</th><td>after the limit there are no entries until you reset it</td><td>see the guide on prop accounts</td></tr>
-    <tr><th scope="row">Settings file not loaded after an update (strict mode)</th><td>the EA opens no new trades and asks you first</td><td>load your settings file and confirm</td></tr>
+    <tr><th scope="row">The Pause button</th><td data-th="How it stops trades">stops new trades until you resume</td><td data-th="What to do">look at the dashboard and resume</td></tr>
+    <tr><th scope="row">Daily or weekly loss limit</th><td data-th="How it stops trades">at the limit no new trades are opened until the next day or week</td><td data-th="What to do">wait, or review a limit that is too tight for your account</td></tr>
+    <tr><th scope="row">Your own maximum lot or risk per trade</th><td data-th="How it stops trades">a trade that does not fit into the limit is not opened</td><td data-th="What to do">review the limit, or use an account where a 0.01 lot is smaller</td></tr>
+    <tr><th scope="row">Maximum number of open positions (strict mode)</th><td data-th="How it stops trades">new entries wait while the number is reached</td><td data-th="What to do">check the number against the rules of your firm</td></tr>
+    <tr><th scope="row">Total drawdown limit (strict mode)</th><td data-th="How it stops trades">after the limit there are no entries until you reset it</td><td data-th="What to do">see the guide on prop accounts</td></tr>
+    <tr><th scope="row">Settings file not loaded after an update (strict mode)</th><td data-th="How it stops trades">the EA opens no new trades and asks you first</td><td data-th="What to do">load your settings file and confirm</td></tr>
   </tbody>
 </table>
 <p>While no trade is open, the dashboard of Golden Sniper XAU also shows when and why the last entry was skipped. The limits of a prop account are explained in <a href="../gold-ea-prop-firm-rules/">gold EA on a prop firm account</a>, and the account sizes in <a href="../gold-ea-deposit-leverage-broker/">minimum deposit, leverage and broker</a>.</p></div></section>

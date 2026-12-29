@@ -494,7 +494,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 <div class="eyebrow">Инструмент · Проп-счета</div><h1>Калькулятор дневного убытка проп-счёта</h1><p class="lead">Этот калькулятор дневного убытка проп-счёта отвечает на один вопрос: сколько счёт ещё может потерять сегодня? Впишите правило своей фирмы так, как оно записано в договоре, и увидите границу дня, границу счёта и деньги до ближней из них.</p><p class="meta">Обновлено 30.12.2026 · Автор: Pavel Polikarpov (krechet233)</p></div></section>
 <section class="art"><div class="wrap"><h2 id="calc">Впишите свои числа</h2>
 <p>Берите их из кабинета фирмы, а не по памяти. Если в момент сброса была открыта сделка, баланс и эквити на начало дня — два разных числа.</p>
-<form class="calc" data-calc="daily" data-loc="ru-RU" data-m-ask="Впишите числа счёта." data-m-off="предела нет" data-m-lost="Эквити на границе или ниже: по этим правилам счёт потерян." data-m-day="Ближе граница дня." data-m-all="Ближе граница счёта: дневной предел здесь уже не поможет." data-m-none="Пределы не заданы."><label>Начальный баланс счёта<input name="start" inputmode="decimal" value="100000"></label><label>Баланс на начало дня<input name="bal" inputmode="decimal" value="100000"></label><label>Эквити на начало дня, с открытыми сделками<input name="eq" inputmode="decimal" value="102000"></label><label>Эквити сейчас<input name="now" inputmode="decimal" value="98500"></label><label>Дневной предел убытка, % (0 = нет)<input name="daypct" inputmode="decimal" value="5"></label><label>Дневной процент берут от<select name="share"><option value="start">начального баланса</option><option value="day">значения начала дня</option></select></label><label>Дневной убыток считают от<select name="from"><option value="balance">баланса</option><option value="equity">эквити</option><option value="higher">большего из двух</option></select></label><label>Общий предел убытка, % (0 = нет)<input name="allpct" inputmode="decimal" value="10"></label><label>Общая граница<select name="mode"><option value="static">стоит на месте (постоянная)</option><option value="trail">идёт за пиком на постоянную сумму</option><option value="trailpct">идёт за пиком, % от пика</option></select></label><label>Наибольший баланс или эквити за всё время (для подтягиваемой границы)<input name="peak" inputmode="decimal" value=""></label><label class="chk full"><input type="checkbox" name="stop">Подтягиваемая граница останавливается на начальном балансе</label><div class="res" aria-live="polite"><div class="big"><span>Ещё можно потерять сегодня</span><b data-out="left">—</b></div><div><span>Значение начала дня</span><b data-out="ref">—</b></div><div><span>Граница дня</span><b data-out="dayfloor">—</b></div><div><span>Граница счёта</span><b data-out="allfloor">—</b></div><div><span>Осталось до границы дня</span><b data-out="dayleft">—</b></div><div><span>Осталось до границы счёта</span><b data-out="allleft">—</b></div><p class="why"></p></div></form>
+<form class="calc ym-hide-content ym-disable-keys" data-calc="daily" data-loc="ru-RU" data-m-ask="Впишите числа счёта." data-m-off="предела нет" data-m-lost="Эквити на границе или ниже: по этим правилам счёт потерян." data-m-day="Ближе граница дня." data-m-all="Ближе граница счёта: дневной предел здесь уже не поможет." data-m-none="Пределы не заданы."><label>Начальный баланс счёта<input name="start" inputmode="decimal" value="100000"></label><label>Баланс на начало дня<input name="bal" inputmode="decimal" value="100000"></label><label>Эквити на начало дня, с открытыми сделками<input name="eq" inputmode="decimal" value="102000"></label><label>Эквити сейчас<input name="now" inputmode="decimal" value="98500"></label><label>Дневной предел убытка, % (0 = нет)<input name="daypct" inputmode="decimal" value="5"></label><label>Дневной процент берут от<select name="share"><option value="start">начального баланса</option><option value="day">значения начала дня</option></select></label><label>Дневной убыток считают от<select name="from"><option value="balance">баланса</option><option value="equity">эквити</option><option value="higher">большего из двух</option></select></label><label>Общий предел убытка, % (0 = нет)<input name="allpct" inputmode="decimal" value="10"></label><label>Общая граница<select name="mode"><option value="static">стоит на месте (постоянная)</option><option value="trail">идёт за пиком на постоянную сумму</option><option value="trailpct">идёт за пиком, % от пика</option></select></label><label>Наибольший баланс или эквити за всё время (для подтягиваемой границы)<input name="peak" inputmode="decimal" value=""></label><label class="chk full"><input type="checkbox" name="stop">Подтягиваемая граница останавливается на начальном балансе</label><div class="res" aria-live="polite"><div class="big"><span>Ещё можно потерять сегодня</span><b data-out="left">—</b></div><div><span>Значение начала дня</span><b data-out="ref">—</b></div><div><span>Граница дня</span><b data-out="dayfloor">—</b></div><div><span>Граница счёта</span><b data-out="allfloor">—</b></div><div><span>Осталось до границы дня</span><b data-out="dayleft">—</b></div><div><span>Осталось до границы счёта</span><b data-out="allleft">—</b></div><p class="why"></p></div></form><noscript><p><b>Калькулятору нужен JavaScript.</b> Включите его в браузере, и числа появятся.</p></noscript>
 <p class="note">Калькулятор только считает по числам, которые вы ввели, и показывает один момент. Фирмы формулируют эти правила по-разному и меняют их, они зависят от программы и этапа: решает ваш договор.</p></div></section>
 <section class="art"><div class="wrap"><h2>Четыре вопроса, от которых зависит число</h2>
 <ul class="checks one wide-list">
@@ -514,7 +514,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
   </tbody>
 </table></div></section>
 <section class="art"><div class="wrap"><h2>Подтягиваемая граница: ещё один пример</h2>
-<p>Начальный баланс 100 000 USD, общий предел 6% идёт за пиком. Эквити однажды доходило до 108 000, значит, граница счёта — 108 000 − 6 000 = 102 000, выше начального баланса. Счёт с прибылью 4% может быть в 3% от закрытия. Выберите в калькуляторе «идёт за пиком» и впишите наибольшее значение.</p></div></section>
+<p>Начальный баланс 100 000 USD, общий предел 6% идёт за пиком. Эквити однажды доходило до 108 000, значит, граница счёта — 108 000 − 6 000 = 102 000, выше начального баланса. Счёт с прибылью 4%, то есть 104 000, находится в 2 000 USD, примерно в 2%, от закрытия. Выберите в калькуляторе «идёт за пиком» и впишите наибольшее значение.</p></div></section>
 <section class="art"><div class="wrap"><h2>Как держать запас</h2>
 <ul class="checks one wide-list">
   <li><b>Свои пределы ставьте ниже пределов фирмы.</b> Стоп может проскользнуть, а спред в момент сброса растёт.</li>
@@ -601,7 +601,7 @@ var GSCalc = (function () {
     var ref = a.from === 'equity' ? a.eq : a.from === 'higher' ? Math.max(a.bal, a.eq) : a.bal;
     var o = { ref: ref };
     o.dayFloor = a.dayPct > 0 ? ref - a.dayPct / 100 * (a.share === 'day' ? ref : a.start) : null;
-    var peak = ok(a.peak) && a.peak > 0 ? Math.max(a.peak, a.start) : Math.max(a.start, a.bal, a.eq);
+    var peak = ok(a.peak) && a.peak > 0 ? Math.max(a.peak, a.start) : Math.max(a.start, a.bal, a.eq, a.now);   /* no peak typed in: the equity now can be the peak */
     if (a.allPct > 0) {
       if (a.mode === 'trail') { o.allFloor = peak - a.allPct / 100 * a.start; if (a.stop) { o.allFloor = Math.min(o.allFloor, a.start); } }
       else if (a.mode === 'trailpct') { o.allFloor = peak * (1 - a.allPct / 100); if (a.stop) { o.allFloor = Math.min(o.allFloor, a.start); } }
@@ -617,10 +617,22 @@ var GSCalc = (function () {
   }
 
   var api = { lot: lot, bestDay: bestDay, cost: cost, dailyLoss: dailyLoss, floorStep: floorStep, r2: r2 };
-  if (typeof document === 'undefined') { return api; }
 
   /* ----- the page: one form with class "calc" and data-calc="name" ----- */
-  function num(f, n) { var e = f.elements[n]; if (!e) { return NaN; } var v = String(e.value).replace(/\s|\u00a0/g, '').replace(',', '.'); return v === '' ? NaN : Number(v); }
+  /* A typed number: spaces are dropped, a comma is a decimal sign. "10,000" on the English page and "1,250,000" anywhere are thousands; "1.250,50" and "1,250.50" are read by the last sign. */
+  function parse(s, enThousands) {
+    var v = String(s).replace(/[\s\u00a0\u202f\u2009']/g, '').replace(/[\u2212\u2013]/g, '-');
+    if (v === '') { return NaN; }
+    var c = v.lastIndexOf(','), d = v.lastIndexOf('.');
+    if (c >= 0 && d >= 0) { v = c > d ? v.replace(/\./g, '').replace(',', '.') : v.replace(/,/g, ''); }
+    else if (c >= 0) {
+      if (/^-?[1-9]\d{0,2}(,\d{3}){2,}$/.test(v) || (enThousands && /^-?[1-9]\d{0,2},\d{3}$/.test(v))) { v = v.replace(/,/g, ''); }
+      else { v = v.replace(',', '.'); }
+    }
+    return /^-?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v) ? Number(v) : NaN;
+  }
+  function decimals(s) { var v = String(s).replace(/\s/g, '').replace(',', '.'), i = v.indexOf('.'); if (i < 0) { return 0; } v = v.replace(/0+$/, ''); return Math.max(0, Math.min(6, v.length - i - 1)); }
+  function num(f, n) { var e = f.elements[n]; if (!e) { return NaN; } return parse(e.value, (f.getAttribute('data-loc') || 'en-US').indexOf('en') === 0); }
   function val(f, n) { var e = f.elements[n]; return e ? (e.type === 'checkbox' ? e.checked : e.value) : ''; }
   function setup(f) {
     var loc = f.getAttribute('data-loc') || 'en-US', kind = f.getAttribute('data-calc'), res = f.querySelector('.res');
@@ -636,13 +648,15 @@ var GSCalc = (function () {
         o = api.lot({ balance: num(f, 'balance'), riskPct: num(f, 'risk'), stop: num(f, 'stop'), oz: oz(), minLot: num(f, 'minlot'), step: num(f, 'step'), price: num(f, 'price'), leverage: num(f, 'lev') });
         if (o.err) { out('lots', dash); out('loss', dash); out('riskmoney', dash); out('raw', dash); out('margin', dash); why(msg('ask')); }
         else {
-          out('lots', money(o.lots, 2)); out('riskmoney', money(o.riskMoney)); out('raw', money(o.raw, 3));
+          var dl = Math.max(2, decimals(f.elements.step.value), decimals(f.elements.minlot.value));   /* a lot step of 0.001 needs three decimals: never round the lot up for the eye */
+          out('lots', money(o.lots, dl)); out('riskmoney', money(o.riskMoney)); out('raw', money(o.raw, dl + 1));
           out('loss', money(o.loss) + ' (' + money(o.lossPct, 2) + '%)', o.tooSmall ? 'warn' : '');
           out('margin', o.margin === undefined ? dash : money(o.margin) + ' (' + money(o.marginPct, 1) + '%)');
           bad = o.tooSmall; why(o.tooSmall ? msg('small') : msg('fine'));
         }
       } else if (kind === 'bestday') {
         var mode = val(f, 'mode'), t = f.querySelector('[data-show="target"]'); if (t) { t.hidden = mode !== 'target'; }
+        var ls = f.querySelectorAll('.res span[data-l1]'); for (var li = 0; li < ls.length; li++) { ls[li].textContent = ls[li].getAttribute(mode === 'target' ? 'data-l2' : 'data-l1'); }
         o = api.bestDay({ mode: mode, best: num(f, 'bday'), total: num(f, 'total'), pct: num(f, 'pct'), target: num(f, 'target') });
         if (o.err) { out('more', dash); out('share', dash); out('need', dash); out('days', dash); out('cap', dash); why(msg('ask')); }
         else if (mode === 'target') {
@@ -679,6 +693,8 @@ var GSCalc = (function () {
     f.addEventListener('input', run); f.addEventListener('change', run); f.addEventListener('submit', function (e) { e.preventDefault(); });
     run();
   }
+  api.parse = parse; api.decimals = decimals;
+  if (typeof document === 'undefined') { return api; }
   var forms = document.querySelectorAll('form.calc[data-calc]');
   for (var i = 0; i < forms.length; i++) { setup(forms[i]); }
   return api;

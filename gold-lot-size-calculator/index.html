@@ -494,7 +494,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 <div class="eyebrow">Tool · Position size</div><h1>Gold lot size calculator for XAUUSD</h1><p class="lead">This gold lot size calculator turns three numbers into a lot: your balance, the share of it you are ready to lose in one trade, and the distance to the stop loss in US dollars per ounce. It rounds down to the lot step of your broker and warns you when even the smallest lot is too big for the account.</p><p class="meta">Updated 30 Dec 2026 · Author: Pavel Polikarpov (krechet233)</p></div></section>
 <section class="art"><div class="wrap"><h2 id="calc">Type in your numbers</h2>
 <p>The stop is the distance between the entry price and the stop loss, in dollars of the gold price: an entry at 4,000 and a stop at 3,980 is a stop of 20.</p>
-<form class="calc" data-calc="lot" data-loc="en-US" data-m-ask="Fill in the balance, the risk and the stop." data-m-fine="The lot is rounded down to the lot step, so the loss at the stop is not above the risk you set." data-m-small="The smallest lot of the broker is larger than your risk allows. The numbers show the smallest lot: its loss at the stop is above the risk you set. Take a wider account, a tighter stop, or a cent account."><label>Account balance, USD<input name="balance" inputmode="decimal" value="10000"></label><label>Risk per trade, % of the balance<input name="risk" inputmode="decimal" value="1"></label><label>Stop loss distance, USD per ounce<input name="stop" inputmode="decimal" value="20"></label><label class="full">Account type<select name="acct"><option value="100">Standard: 0.01 lot earns 1 USD when gold moves 1 USD</option><option value="1">Cent or micro: 0.01 lot earns 1 cent</option><option value="custom">Other contract: I will type the ounces</option></select></label><label data-show="custom" hidden>Ounces in 1.00 lot, counted in USD<input name="oz" inputmode="decimal" value="100"></label><label>Smallest lot of the broker<input name="minlot" inputmode="decimal" value="0.01"></label><label>Lot step<input name="step" inputmode="decimal" value="0.01"></label><label>Gold price, USD (for the margin; may be left empty)<input name="price" inputmode="decimal" value=""></label><label>Leverage, 1 to …<input name="lev" inputmode="decimal" value="100"></label><div class="res" aria-live="polite"><div class="big"><span>Lot to enter</span><b data-out="lots">—</b></div><div><span>Loss at the stop with this lot, USD</span><b data-out="loss">—</b></div><div><span>Risk you set, USD</span><b data-out="riskmoney">—</b></div><div><span>Exact lot before rounding</span><b data-out="raw">—</b></div><div><span>Margin for this lot, USD</span><b data-out="margin">—</b></div><p class="why"></p></div></form>
+<form class="calc ym-hide-content ym-disable-keys" data-calc="lot" data-loc="en-US" data-m-ask="Fill in the balance, the risk and the stop." data-m-fine="The lot is rounded down to the lot step, so the loss at the stop is not above the risk you set." data-m-small="The smallest lot of the broker is larger than your risk allows. The numbers show the smallest lot: its loss at the stop is above the risk you set. Take a wider account, a tighter stop, or a cent account."><label>Account balance, USD<input name="balance" inputmode="decimal" value="10000"></label><label>Risk per trade, % of the balance<input name="risk" inputmode="decimal" value="1"></label><label>Stop loss distance, USD per ounce<input name="stop" inputmode="decimal" value="20"></label><label class="full">Account type<select name="acct"><option value="100">Standard: 0.01 lot earns 1 USD when gold moves 1 USD</option><option value="1">Cent or micro: 0.01 lot earns 1 cent</option><option value="custom">Other contract: I will type the ounces</option></select></label><label data-show="custom" hidden>Ounces in 1.00 lot, counted in USD<input name="oz" inputmode="decimal" value="100"></label><label>Smallest lot of the broker<input name="minlot" inputmode="decimal" value="0.01"></label><label>Lot step<input name="step" inputmode="decimal" value="0.01"></label><label>Gold price, USD (for the margin; may be left empty)<input name="price" inputmode="decimal" value=""></label><label>Leverage, 1 to …<input name="lev" inputmode="decimal" value="100"></label><div class="res" aria-live="polite"><div class="big"><span>Lot to enter</span><b data-out="lots">—</b></div><div><span>Loss at the stop with this lot, USD</span><b data-out="loss">—</b></div><div><span>Risk you set, USD</span><b data-out="riskmoney">—</b></div><div><span>Exact lot before rounding</span><b data-out="raw">—</b></div><div><span>Margin for this lot, USD</span><b data-out="margin">—</b></div><p class="why"></p></div></form><noscript><p><b>The calculator needs JavaScript.</b> Switch it on in the browser, and the numbers appear.</p></noscript>
 <p class="note">The calculator does arithmetic with the numbers you type in. It knows nothing about your broker: check the contract size, the smallest lot and the lot step in the specification of the symbol (right click on the symbol in Market Watch → Specification).</p></div></section>
 <section class="art"><div class="wrap"><h2>The formula</h2>
 <p><b>Lot = risk in money ÷ (stop in USD per ounce × ounces in one lot).</b> On a standard account one lot of gold is 100 ounces, so a 1.00 lot gains or loses 100 USD when gold moves by 1 USD, and a 0.01 lot gains or loses 1 USD.</p>
@@ -599,7 +599,7 @@ var GSCalc = (function () {
     var ref = a.from === 'equity' ? a.eq : a.from === 'higher' ? Math.max(a.bal, a.eq) : a.bal;
     var o = { ref: ref };
     o.dayFloor = a.dayPct > 0 ? ref - a.dayPct / 100 * (a.share === 'day' ? ref : a.start) : null;
-    var peak = ok(a.peak) && a.peak > 0 ? Math.max(a.peak, a.start) : Math.max(a.start, a.bal, a.eq);
+    var peak = ok(a.peak) && a.peak > 0 ? Math.max(a.peak, a.start) : Math.max(a.start, a.bal, a.eq, a.now);   /* no peak typed in: the equity now can be the peak */
     if (a.allPct > 0) {
       if (a.mode === 'trail') { o.allFloor = peak - a.allPct / 100 * a.start; if (a.stop) { o.allFloor = Math.min(o.allFloor, a.start); } }
       else if (a.mode === 'trailpct') { o.allFloor = peak * (1 - a.allPct / 100); if (a.stop) { o.allFloor = Math.min(o.allFloor, a.start); } }
@@ -615,10 +615,22 @@ var GSCalc = (function () {
   }
 
   var api = { lot: lot, bestDay: bestDay, cost: cost, dailyLoss: dailyLoss, floorStep: floorStep, r2: r2 };
-  if (typeof document === 'undefined') { return api; }
 
   /* ----- the page: one form with class "calc" and data-calc="name" ----- */
-  function num(f, n) { var e = f.elements[n]; if (!e) { return NaN; } var v = String(e.value).replace(/\s|\u00a0/g, '').replace(',', '.'); return v === '' ? NaN : Number(v); }
+  /* A typed number: spaces are dropped, a comma is a decimal sign. "10,000" on the English page and "1,250,000" anywhere are thousands; "1.250,50" and "1,250.50" are read by the last sign. */
+  function parse(s, enThousands) {
+    var v = String(s).replace(/[\s\u00a0\u202f\u2009']/g, '').replace(/[\u2212\u2013]/g, '-');
+    if (v === '') { return NaN; }
+    var c = v.lastIndexOf(','), d = v.lastIndexOf('.');
+    if (c >= 0 && d >= 0) { v = c > d ? v.replace(/\./g, '').replace(',', '.') : v.replace(/,/g, ''); }
+    else if (c >= 0) {
+      if (/^-?[1-9]\d{0,2}(,\d{3}){2,}$/.test(v) || (enThousands && /^-?[1-9]\d{0,2},\d{3}$/.test(v))) { v = v.replace(/,/g, ''); }
+      else { v = v.replace(',', '.'); }
+    }
+    return /^-?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v) ? Number(v) : NaN;
+  }
+  function decimals(s) { var v = String(s).replace(/\s/g, '').replace(',', '.'), i = v.indexOf('.'); if (i < 0) { return 0; } v = v.replace(/0+$/, ''); return Math.max(0, Math.min(6, v.length - i - 1)); }
+  function num(f, n) { var e = f.elements[n]; if (!e) { return NaN; } return parse(e.value, (f.getAttribute('data-loc') || 'en-US').indexOf('en') === 0); }
   function val(f, n) { var e = f.elements[n]; return e ? (e.type === 'checkbox' ? e.checked : e.value) : ''; }
   function setup(f) {
     var loc = f.getAttribute('data-loc') || 'en-US', kind = f.getAttribute('data-calc'), res = f.querySelector('.res');
@@ -634,13 +646,15 @@ var GSCalc = (function () {
         o = api.lot({ balance: num(f, 'balance'), riskPct: num(f, 'risk'), stop: num(f, 'stop'), oz: oz(), minLot: num(f, 'minlot'), step: num(f, 'step'), price: num(f, 'price'), leverage: num(f, 'lev') });
         if (o.err) { out('lots', dash); out('loss', dash); out('riskmoney', dash); out('raw', dash); out('margin', dash); why(msg('ask')); }
         else {
-          out('lots', money(o.lots, 2)); out('riskmoney', money(o.riskMoney)); out('raw', money(o.raw, 3));
+          var dl = Math.max(2, decimals(f.elements.step.value), decimals(f.elements.minlot.value));   /* a lot step of 0.001 needs three decimals: never round the lot up for the eye */
+          out('lots', money(o.lots, dl)); out('riskmoney', money(o.riskMoney)); out('raw', money(o.raw, dl + 1));
           out('loss', money(o.loss) + ' (' + money(o.lossPct, 2) + '%)', o.tooSmall ? 'warn' : '');
           out('margin', o.margin === undefined ? dash : money(o.margin) + ' (' + money(o.marginPct, 1) + '%)');
           bad = o.tooSmall; why(o.tooSmall ? msg('small') : msg('fine'));
         }
       } else if (kind === 'bestday') {
         var mode = val(f, 'mode'), t = f.querySelector('[data-show="target"]'); if (t) { t.hidden = mode !== 'target'; }
+        var ls = f.querySelectorAll('.res span[data-l1]'); for (var li = 0; li < ls.length; li++) { ls[li].textContent = ls[li].getAttribute(mode === 'target' ? 'data-l2' : 'data-l1'); }
         o = api.bestDay({ mode: mode, best: num(f, 'bday'), total: num(f, 'total'), pct: num(f, 'pct'), target: num(f, 'target') });
         if (o.err) { out('more', dash); out('share', dash); out('need', dash); out('days', dash); out('cap', dash); why(msg('ask')); }
         else if (mode === 'target') {
@@ -677,6 +691,8 @@ var GSCalc = (function () {
     f.addEventListener('input', run); f.addEventListener('change', run); f.addEventListener('submit', function (e) { e.preventDefault(); });
     run();
   }
+  api.parse = parse; api.decimals = decimals;
+  if (typeof document === 'undefined') { return api; }
   var forms = document.querySelectorAll('form.calc[data-calc]');
   for (var i = 0; i < forms.length; i++) { setup(forms[i]); }
   return api;

@@ -496,13 +496,13 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 <table class="gt stack">
   <thead><tr><th scope="col">Check</th><th scope="col">Where to look</th><th scope="col">Warning sign</th></tr></thead>
   <tbody>
-    <tr><th scope="row">1. A stop loss on every trade</th><td>the list of trades in the tester report</td><td>the lot grows after a loss; a pile of trades in one direction with no stops</td></tr>
-    <tr><th scope="row">2. A test you can repeat</th><td>the product page: dates, deposit, modelling mode</td><td>a picture of a curve with no settings; no demo</td></tr>
-    <tr><th scope="row">3. Years, not months</th><td>the tested period</td><td>only a short recent period</td></tr>
-    <tr><th scope="row">4. Weak periods are shown</th><td>results by period</td><td>not one weak month in the whole history</td></tr>
-    <tr><th scope="row">5. Drawdown on your deposit</th><td>equity drawdown for your account size</td><td>only the balance drawdown, or only one large deposit</td></tr>
-    <tr><th scope="row">6. Worse conditions</th><td>tests on other quotes, your own test at your broker</td><td>the result exists for one broker and one setting only</td></tr>
-    <tr><th scope="row">7. The cost of running it</th><td>spread, commission, swap, account type</td><td>nothing is said about the account and the costs</td></tr>
+    <tr><th scope="row">1. A stop loss on every trade</th><td data-th="Where to look">the list of trades in the tester report</td><td data-th="Warning sign">the lot grows after a loss; a pile of trades in one direction with no stops</td></tr>
+    <tr><th scope="row">2. A test you can repeat</th><td data-th="Where to look">the product page: dates, deposit, modelling mode</td><td data-th="Warning sign">a picture of a curve with no settings; no demo</td></tr>
+    <tr><th scope="row">3. Years, not months</th><td data-th="Where to look">the tested period</td><td data-th="Warning sign">only a short recent period</td></tr>
+    <tr><th scope="row">4. Weak periods are shown</th><td data-th="Where to look">results by period</td><td data-th="Warning sign">not one weak month in the whole history</td></tr>
+    <tr><th scope="row">5. Drawdown on your deposit</th><td data-th="Where to look">equity drawdown for your account size</td><td data-th="Warning sign">only the balance drawdown, or only one large deposit</td></tr>
+    <tr><th scope="row">6. Worse conditions</th><td data-th="Where to look">tests on other quotes, your own test at your broker</td><td data-th="Warning sign">the result exists for one broker and one setting only</td></tr>
+    <tr><th scope="row">7. The cost of running it</th><td data-th="Where to look">spread, commission, swap, account type</td><td data-th="Warning sign">nothing is said about the account and the costs</td></tr>
   </tbody>
 </table></div></section>
 <section class="art"><div class="wrap"><h2>Checks 1–2: what the robot does, and can you see it</h2>
@@ -515,7 +515,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 <section class="art"><div class="wrap"><h2>Checks 3–4: how much history, and does it show weak periods</h2>
 <h3>3. Does the history cover years in which gold fell and stood still?</h3>
 <p>Gold can rise for many months in a row. A robot that only buys looks brilliant on such a period and proves nothing. Ask for the years when gold moved little or fell, and look at them separately.</p>
-<p><b>Ours:</b> nine yearly tests, 2018–2026, and 28 separate 4-month tests from 09.2017 to 12.2026. The weak part is visible: in 2017–2019 the profit was small, and about 57% of the tester profit comes from 2025 and 2026. Years before 2017 are not shown: we have no results for them.</p>
+<p><b>Ours:</b> nine yearly tests, 2018–2026, and 28 separate 4-month tests from 09.2017 to 12.2026. The weak part is visible: in 2017–2019 the profit was small, and about 57% of the profit of the 28 tests comes from 2025 and 2026. Years before 2017 are not shown: we have no results for them.</p>
 <h3>4. Are the weak periods shown?</h3>
 <p>Every strategy that takes real risk has losing weeks and months. A history without them usually means that losses are being postponed, not avoided, or that the period was chosen with care.</p>
 <p><b>Ours:</b> half of the 28 tests made less than 1,700 USD each, and 1 ended with a loss. In the yearly tests 2018 ended with +871 USD and 2022 with +2,012 USD. All years are in <a href="../gold-ea-backtest-results/">backtest results of the gold EA</a>.</p></div></section>

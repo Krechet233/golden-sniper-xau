@@ -496,10 +496,10 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 <table class="gt stack">
   <thead><tr><th scope="col">Mode</th><th scope="col">What the tester does</th><th scope="col">Good for</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Every tick based on real ticks</th><td>Uses the ticks the broker recorded, with the spread that changed inside the minute. Where a minute has no recorded ticks, the tester makes them up as in “Every tick”.</td><td>the last check before you trust a result</td></tr>
-    <tr><th scope="row">Every tick</th><td>Builds a path of ticks inside each minute from the minute bar. The prices in between are a guess; the spread is one value for the whole minute.</td><td>a detailed test when real ticks are missing</td></tr>
-    <tr><th scope="row">1 minute OHLC</th><td>Gives the EA only 4 prices of every minute: open, high, low and close. The prices are real; only the time of their arrival is made up.</td><td>fast tests and first impressions</td></tr>
-    <tr><th scope="row">Open prices only</th><td>Calls the EA once per bar of the chosen timeframe. The EA cannot read timeframes below it.</td><td>only EAs that act strictly at the open of a bar</td></tr>
+    <tr><th scope="row">Every tick based on real ticks</th><td data-th="What the tester does">Uses the ticks the broker recorded, with the spread that changed inside the minute. Where a minute has no recorded ticks, the tester makes them up as in “Every tick”.</td><td data-th="Good for">the last check before you trust a result</td></tr>
+    <tr><th scope="row">Every tick</th><td data-th="What the tester does">Builds a path of ticks inside each minute from the minute bar. The prices in between are a guess; the spread is one value for the whole minute.</td><td data-th="Good for">a detailed test when real ticks are missing</td></tr>
+    <tr><th scope="row">1 minute OHLC</th><td data-th="What the tester does">Gives the EA only 4 prices of every minute: open, high, low and close. The prices are real; only the time of their arrival is made up.</td><td data-th="Good for">fast tests and first impressions</td></tr>
+    <tr><th scope="row">Open prices only</th><td data-th="What the tester does">Calls the EA once per bar of the chosen timeframe. The EA cannot read timeframes below it.</td><td data-th="Good for">only EAs that act strictly at the open of a bar</td></tr>
   </tbody>
 </table>
 <p class="note">Source: the help of MetaTrader 5, section “Real and Generated Ticks”.</p></div></section>

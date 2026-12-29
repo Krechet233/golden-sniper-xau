@@ -494,7 +494,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 <div class="eyebrow">Tool · Prop accounts</div><h1>Prop firm daily loss calculator</h1><p class="lead">This prop firm daily loss calculator answers one question: how much can the account still lose today? Type in the rule of your firm the way its contract states it, and see the floor of the day, the floor of the account and the money left to the nearer one.</p><p class="meta">Updated 30 Dec 2026 · Author: Pavel Polikarpov (krechet233)</p></div></section>
 <section class="art"><div class="wrap"><h2 id="calc">Type in your numbers</h2>
 <p>Take them from the dashboard of the firm, not from memory. If a trade was open at the reset, the balance and the equity at the start of the day are two different numbers.</p>
-<form class="calc" data-calc="daily" data-loc="en-US" data-m-ask="Fill in the numbers of the account." data-m-off="no limit" data-m-lost="The equity is at or below a floor: by these rules the account is lost." data-m-day="The floor of the day is nearer." data-m-all="The floor of the account is nearer: the daily limit does not help here." data-m-none="No limit is set."><label>Starting balance of the account<input name="start" inputmode="decimal" value="100000"></label><label>Balance at the start of the day<input name="bal" inputmode="decimal" value="100000"></label><label>Equity at the start of the day, open trades included<input name="eq" inputmode="decimal" value="102000"></label><label>Equity now<input name="now" inputmode="decimal" value="98500"></label><label>Daily loss limit, % (0 = none)<input name="daypct" inputmode="decimal" value="5"></label><label>The daily % is a share of<select name="share"><option value="start">the starting balance</option><option value="day">the value of the day</option></select></label><label>The daily loss is counted from<select name="from"><option value="balance">the balance</option><option value="equity">the equity</option><option value="higher">the higher of the two</option></select></label><label>Overall loss limit, % (0 = none)<input name="allpct" inputmode="decimal" value="10"></label><label>The overall floor<select name="mode"><option value="static">stands still (static)</option><option value="trail">follows the peak by a fixed amount</option><option value="trailpct">follows the peak, % of the peak</option></select></label><label>Highest balance or equity so far (for a trailing floor)<input name="peak" inputmode="decimal" value=""></label><label class="chk full"><input type="checkbox" name="stop">The trailing floor stops at the starting balance</label><div class="res" aria-live="polite"><div class="big"><span>Can still be lost today</span><b data-out="left">—</b></div><div><span>Value of the day</span><b data-out="ref">—</b></div><div><span>Floor of the day</span><b data-out="dayfloor">—</b></div><div><span>Floor of the account</span><b data-out="allfloor">—</b></div><div><span>Left to the floor of the day</span><b data-out="dayleft">—</b></div><div><span>Left to the floor of the account</span><b data-out="allleft">—</b></div><p class="why"></p></div></form>
+<form class="calc ym-hide-content ym-disable-keys" data-calc="daily" data-loc="en-US" data-m-ask="Fill in the numbers of the account." data-m-off="no limit" data-m-lost="The equity is at or below a floor: by these rules the account is lost." data-m-day="The floor of the day is nearer." data-m-all="The floor of the account is nearer: the daily limit does not help here." data-m-none="No limit is set."><label>Starting balance of the account<input name="start" inputmode="decimal" value="100000"></label><label>Balance at the start of the day<input name="bal" inputmode="decimal" value="100000"></label><label>Equity at the start of the day, open trades included<input name="eq" inputmode="decimal" value="102000"></label><label>Equity now<input name="now" inputmode="decimal" value="98500"></label><label>Daily loss limit, % (0 = none)<input name="daypct" inputmode="decimal" value="5"></label><label>The daily % is a share of<select name="share"><option value="start">the starting balance</option><option value="day">the value of the day</option></select></label><label>The daily loss is counted from<select name="from"><option value="balance">the balance</option><option value="equity">the equity</option><option value="higher">the higher of the two</option></select></label><label>Overall loss limit, % (0 = none)<input name="allpct" inputmode="decimal" value="10"></label><label>The overall floor<select name="mode"><option value="static">stands still (static)</option><option value="trail">follows the peak by a fixed amount</option><option value="trailpct">follows the peak, % of the peak</option></select></label><label>Highest balance or equity so far (for a trailing floor)<input name="peak" inputmode="decimal" value=""></label><label class="chk full"><input type="checkbox" name="stop">The trailing floor stops at the starting balance</label><div class="res" aria-live="polite"><div class="big"><span>Can still be lost today</span><b data-out="left">—</b></div><div><span>Value of the day</span><b data-out="ref">—</b></div><div><span>Floor of the day</span><b data-out="dayfloor">—</b></div><div><span>Floor of the account</span><b data-out="allfloor">—</b></div><div><span>Left to the floor of the day</span><b data-out="dayleft">—</b></div><div><span>Left to the floor of the account</span><b data-out="allleft">—</b></div><p class="why"></p></div></form><noscript><p><b>The calculator needs JavaScript.</b> Switch it on in the browser, and the numbers appear.</p></noscript>
 <p class="note">The calculator does arithmetic with the numbers you type in and shows one moment. Firms word these rules differently and change them, and they depend on the program and the stage: your contract decides.</p></div></section>
 <section class="art"><div class="wrap"><h2>Four questions behind the number</h2>
 <ul class="checks one wide-list">
@@ -514,7 +514,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
   </tbody>
 </table></div></section>
 <section class="art"><div class="wrap"><h2>A trailing floor: one more example</h2>
-<p>A starting balance of 100,000 USD and an overall limit of 6% that follows the peak. The equity once reached 108,000, so the floor of the account is 108,000 − 6,000 = 102,000, above the starting balance. An account that is 4% in profit can be 3% away from closing. Choose “follows the peak” in the calculator and type in the highest value.</p></div></section>
+<p>A starting balance of 100,000 USD and an overall limit of 6% that follows the peak. The equity once reached 108,000, so the floor of the account is 108,000 − 6,000 = 102,000, above the starting balance. An account that is 4% in profit, at 104,000, is 2,000 USD or about 2% away from closing. Choose “follows the peak” in the calculator and type in the highest value.</p></div></section>
 <section class="art"><div class="wrap"><h2>How to keep a reserve</h2>
 <ul class="checks one wide-list">
   <li><b>Set your own limits below the limits of the firm.</b> A stop can slip, and the spread grows at the reset.</li>
@@ -601,7 +601,7 @@ var GSCalc = (function () {
     var ref = a.from === 'equity' ? a.eq : a.from === 'higher' ? Math.max(a.bal, a.eq) : a.bal;
     var o = { ref: ref };
     o.dayFloor = a.dayPct > 0 ? ref - a.dayPct / 100 * (a.share === 'day' ? ref : a.start) : null;
-    var peak = ok(a.peak) && a.peak > 0 ? Math.max(a.peak, a.start) : Math.max(a.start, a.bal, a.eq);
+    var peak = ok(a.peak) && a.peak > 0 ? Math.max(a.peak, a.start) : Math.max(a.start, a.bal, a.eq, a.now);   /* no peak typed in: the equity now can be the peak */
     if (a.allPct > 0) {
       if (a.mode === 'trail') { o.allFloor = peak - a.allPct / 100 * a.start; if (a.stop) { o.allFloor = Math.min(o.allFloor, a.start); } }
       else if (a.mode === 'trailpct') { o.allFloor = peak * (1 - a.allPct / 100); if (a.stop) { o.allFloor = Math.min(o.allFloor, a.start); } }
@@ -617,10 +617,22 @@ var GSCalc = (function () {
   }
 
   var api = { lot: lot, bestDay: bestDay, cost: cost, dailyLoss: dailyLoss, floorStep: floorStep, r2: r2 };
-  if (typeof document === 'undefined') { return api; }
 
   /* ----- the page: one form with class "calc" and data-calc="name" ----- */
-  function num(f, n) { var e = f.elements[n]; if (!e) { return NaN; } var v = String(e.value).replace(/\s|\u00a0/g, '').replace(',', '.'); return v === '' ? NaN : Number(v); }
+  /* A typed number: spaces are dropped, a comma is a decimal sign. "10,000" on the English page and "1,250,000" anywhere are thousands; "1.250,50" and "1,250.50" are read by the last sign. */
+  function parse(s, enThousands) {
+    var v = String(s).replace(/[\s\u00a0\u202f\u2009']/g, '').replace(/[\u2212\u2013]/g, '-');
+    if (v === '') { return NaN; }
+    var c = v.lastIndexOf(','), d = v.lastIndexOf('.');
+    if (c >= 0 && d >= 0) { v = c > d ? v.replace(/\./g, '').replace(',', '.') : v.replace(/,/g, ''); }
+    else if (c >= 0) {
+      if (/^-?[1-9]\d{0,2}(,\d{3}){2,}$/.test(v) || (enThousands && /^-?[1-9]\d{0,2},\d{3}$/.test(v))) { v = v.replace(/,/g, ''); }
+      else { v = v.replace(',', '.'); }
+    }
+    return /^-?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v) ? Number(v) : NaN;
+  }
+  function decimals(s) { var v = String(s).replace(/\s/g, '').replace(',', '.'), i = v.indexOf('.'); if (i < 0) { return 0; } v = v.replace(/0+$/, ''); return Math.max(0, Math.min(6, v.length - i - 1)); }
+  function num(f, n) { var e = f.elements[n]; if (!e) { return NaN; } return parse(e.value, (f.getAttribute('data-loc') || 'en-US').indexOf('en') === 0); }
   function val(f, n) { var e = f.elements[n]; return e ? (e.type === 'checkbox' ? e.checked : e.value) : ''; }
   function setup(f) {
     var loc = f.getAttribute('data-loc') || 'en-US', kind = f.getAttribute('data-calc'), res = f.querySelector('.res');
@@ -636,13 +648,15 @@ var GSCalc = (function () {
         o = api.lot({ balance: num(f, 'balance'), riskPct: num(f, 'risk'), stop: num(f, 'stop'), oz: oz(), minLot: num(f, 'minlot'), step: num(f, 'step'), price: num(f, 'price'), leverage: num(f, 'lev') });
         if (o.err) { out('lots', dash); out('loss', dash); out('riskmoney', dash); out('raw', dash); out('margin', dash); why(msg('ask')); }
         else {
-          out('lots', money(o.lots, 2)); out('riskmoney', money(o.riskMoney)); out('raw', money(o.raw, 3));
+          var dl = Math.max(2, decimals(f.elements.step.value), decimals(f.elements.minlot.value));   /* a lot step of 0.001 needs three decimals: never round the lot up for the eye */
+          out('lots', money(o.lots, dl)); out('riskmoney', money(o.riskMoney)); out('raw', money(o.raw, dl + 1));
           out('loss', money(o.loss) + ' (' + money(o.lossPct, 2) + '%)', o.tooSmall ? 'warn' : '');
           out('margin', o.margin === undefined ? dash : money(o.margin) + ' (' + money(o.marginPct, 1) + '%)');
           bad = o.tooSmall; why(o.tooSmall ? msg('small') : msg('fine'));
         }
       } else if (kind === 'bestday') {
         var mode = val(f, 'mode'), t = f.querySelector('[data-show="target"]'); if (t) { t.hidden = mode !== 'target'; }
+        var ls = f.querySelectorAll('.res span[data-l1]'); for (var li = 0; li < ls.length; li++) { ls[li].textContent = ls[li].getAttribute(mode === 'target' ? 'data-l2' : 'data-l1'); }
         o = api.bestDay({ mode: mode, best: num(f, 'bday'), total: num(f, 'total'), pct: num(f, 'pct'), target: num(f, 'target') });
         if (o.err) { out('more', dash); out('share', dash); out('need', dash); out('days', dash); out('cap', dash); why(msg('ask')); }
         else if (mode === 'target') {
@@ -679,6 +693,8 @@ var GSCalc = (function () {
     f.addEventListener('input', run); f.addEventListener('change', run); f.addEventListener('submit', function (e) { e.preventDefault(); });
     run();
   }
+  api.parse = parse; api.decimals = decimals;
+  if (typeof document === 'undefined') { return api; }
   var forms = document.querySelectorAll('form.calc[data-calc]');
   for (var i = 0; i < forms.length; i++) { setup(forms[i]); }
   return api;

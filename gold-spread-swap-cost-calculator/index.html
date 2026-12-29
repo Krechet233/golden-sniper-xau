@@ -494,15 +494,15 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 <div class="eyebrow">Tool · Trading costs</div><h1>Gold spread and swap calculator: what a XAUUSD trade costs</h1><p class="lead">The spread of gold is quoted in dollars per ounce, the commission per lot, the swap per night, and none of them tells you what a trade costs. This calculator puts the three into money for your lot and shows how far gold has to move before the trade pays for itself.</p><p class="meta">Updated 30 Dec 2026 · Author: Pavel Polikarpov (krechet233)</p></div></section>
 <section class="art"><div class="wrap"><h2 id="calc">Type in your numbers</h2>
 <p>Take the spread from Market Watch in a quiet hour, and the commission and the swap from the specification of the symbol (right click on the symbol → Specification) or from the site of the broker.</p>
-<form class="calc" data-calc="cost" data-loc="en-US" data-m-ask="Fill in the lot, the spread and the nights." data-m-in="Spread plus commission is within your limit." data-m-over="Spread plus commission is above your limit: look for a cheaper account type."><label>Lot of the trade<input name="lots" inputmode="decimal" value="0.05"></label><label class="full">Account type<select name="acct"><option value="100">Standard: 1.00 lot is 100 ounces</option><option value="1">Cent or micro: 0.01 lot earns 1 cent per 1 USD</option><option value="custom">Other contract: I will type the ounces</option></select></label><label data-show="custom" hidden>Ounces in 1.00 lot, counted in USD<input name="oz" inputmode="decimal" value="100"></label><label>Spread, USD per ounce<input name="spread" inputmode="decimal" value="0.15"></label><label>Commission for 1.00 lot, entry and exit together, USD<input name="comm" inputmode="decimal" value="7"></label><label>How the broker shows the swap<select name="swapmode"><option value="money">Money for 1.00 lot per night</option><option value="points">Points per night</option></select></label><label>Swap per night (minus = you pay)<input name="swap" inputmode="decimal" value="-40"></label><label data-show="points" hidden>Size of one point, USD<input name="point" inputmode="decimal" value="0.01"></label><label>Nights the trade is held<input name="nights" inputmode="numeric" value="3"></label><label>Of them nights with a triple swap<input name="triple" inputmode="numeric" value="1"></label><label>Your limit for spread plus commission, USD per ounce<input name="limit" inputmode="decimal" value="0.30"></label><label>Such trades a year (may be left empty)<input name="peryear" inputmode="decimal" value=""></label><div class="res" aria-live="polite"><div class="big"><span>Whole cost of the trade</span><b data-out="total">—</b></div><div><span>Spread plus commission</span><b data-out="entry">—</b></div><div><span>Spread plus commission per ounce</span><b data-out="peroz">—</b></div><div><span>Swap for all nights</span><b data-out="swapm">—</b></div><div><span>Gold must move, USD per ounce, to cover it</span><b data-out="move">—</b></div><div><span>Cost of a year</span><b data-out="year">—</b></div><p class="why"></p></div></form>
+<form class="calc ym-hide-content ym-disable-keys" data-calc="cost" data-loc="en-US" data-m-ask="Fill in the lot, the spread and the nights." data-m-in="Spread plus commission is within your limit." data-m-over="Spread plus commission is above your limit: look for a cheaper account type."><label>Lot of the trade<input name="lots" inputmode="decimal" value="0.05"></label><label class="full">Account type<select name="acct"><option value="100">Standard: 1.00 lot is 100 ounces</option><option value="1">Cent or micro: 0.01 lot earns 1 cent per 1 USD</option><option value="custom">Other contract: I will type the ounces</option></select></label><label data-show="custom" hidden>Ounces in 1.00 lot, counted in USD<input name="oz" inputmode="decimal" value="100"></label><label>Spread, USD per ounce<input name="spread" inputmode="decimal" value="0.15"></label><label>Commission for 1.00 lot, entry and exit together, USD<input name="comm" inputmode="decimal" value="7"></label><label>How the broker shows the swap<select name="swapmode"><option value="money">Money for 1.00 lot per night</option><option value="points">Points per night</option></select></label><label>Swap per night (minus = you pay)<input name="swap" inputmode="decimal" value="-40"></label><label data-show="points" hidden>Size of one point, USD<input name="point" inputmode="decimal" value="0.01"></label><label>Nights the trade is held<input name="nights" inputmode="numeric" value="3"></label><label>Of them nights with a triple swap<input name="triple" inputmode="numeric" value="1"></label><label>Your limit for spread plus commission, USD per ounce<input name="limit" inputmode="decimal" value="0.30"></label><label>Such trades a year (may be left empty)<input name="peryear" inputmode="decimal" value=""></label><div class="res" aria-live="polite"><div class="big"><span>Whole cost of the trade</span><b data-out="total">—</b></div><div><span>Spread plus commission</span><b data-out="entry">—</b></div><div><span>Spread plus commission per ounce</span><b data-out="peroz">—</b></div><div><span>Swap for all nights</span><b data-out="swapm">—</b></div><div><span>Gold must move, USD per ounce, to cover it</span><b data-out="move">—</b></div><div><span>Cost of a year</span><b data-out="year">—</b></div><p class="why"></p></div></form><noscript><p><b>The calculator needs JavaScript.</b> Switch it on in the browser, and the numbers appear.</p></noscript>
 <p class="note">The calculator does arithmetic with the numbers you type in. Spread and swap change: brokers widen the spread around news and at the start of the trading day and revise swaps from time to time.</p></div></section>
 <section class="art"><div class="wrap"><h2>How each cost is counted</h2>
 <table class="gt stack">
   <thead><tr><th scope="col">Cost</th><th scope="col">How it is quoted</th><th scope="col">In money for a 0.05 lot on a standard account</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Spread</th><td>USD per ounce: the gap between the buy and the sell price. Example: 0.15</td><td>0.15 × 100 ounces × 0.05 = 0.75 USD, paid once</td></tr>
-    <tr><th scope="row">Commission</th><td>USD per 1.00 lot, entry and exit together. Example: 7</td><td>7 × 0.05 = 0.35 USD, paid once</td></tr>
-    <tr><th scope="row">Swap</th><td>money or points per 1.00 lot for every night. Example: −40 USD</td><td>40 × 0.05 = 2 USD a night; on the triple swap night three times that</td></tr>
+    <tr><th scope="row">Spread</th><td data-th="How it is quoted">USD per ounce: the gap between the buy and the sell price. Example: 0.15</td><td data-th="In money for a 0.05 lot on a standard account">0.15 × 100 ounces × 0.05 = 0.75 USD, paid once</td></tr>
+    <tr><th scope="row">Commission</th><td data-th="How it is quoted">USD per 1.00 lot, entry and exit together. Example: 7</td><td data-th="In money for a 0.05 lot on a standard account">7 × 0.05 = 0.35 USD, paid once</td></tr>
+    <tr><th scope="row">Swap</th><td data-th="How it is quoted">money or points per 1.00 lot for every night. Example: −40 USD</td><td data-th="In money for a 0.05 lot on a standard account">40 × 0.05 = 2 USD a night; on the triple swap night three times that</td></tr>
   </tbody>
 </table>
 <p><b>The example in full.</b> The trade is held for 3 nights, one of them with a triple swap: that is 5 swaps, 10 USD. With the spread and the commission the trade costs 0.75 + 0.35 + 10 = 11.10 USD. For a 0.05 lot, 5 ounces, gold has to move 2.22 USD in your direction before the trade is at zero.</p></div></section>
@@ -598,7 +598,7 @@ var GSCalc = (function () {
     var ref = a.from === 'equity' ? a.eq : a.from === 'higher' ? Math.max(a.bal, a.eq) : a.bal;
     var o = { ref: ref };
     o.dayFloor = a.dayPct > 0 ? ref - a.dayPct / 100 * (a.share === 'day' ? ref : a.start) : null;
-    var peak = ok(a.peak) && a.peak > 0 ? Math.max(a.peak, a.start) : Math.max(a.start, a.bal, a.eq);
+    var peak = ok(a.peak) && a.peak > 0 ? Math.max(a.peak, a.start) : Math.max(a.start, a.bal, a.eq, a.now);   /* no peak typed in: the equity now can be the peak */
     if (a.allPct > 0) {
       if (a.mode === 'trail') { o.allFloor = peak - a.allPct / 100 * a.start; if (a.stop) { o.allFloor = Math.min(o.allFloor, a.start); } }
       else if (a.mode === 'trailpct') { o.allFloor = peak * (1 - a.allPct / 100); if (a.stop) { o.allFloor = Math.min(o.allFloor, a.start); } }
@@ -614,10 +614,22 @@ var GSCalc = (function () {
   }
 
   var api = { lot: lot, bestDay: bestDay, cost: cost, dailyLoss: dailyLoss, floorStep: floorStep, r2: r2 };
-  if (typeof document === 'undefined') { return api; }
 
   /* ----- the page: one form with class "calc" and data-calc="name" ----- */
-  function num(f, n) { var e = f.elements[n]; if (!e) { return NaN; } var v = String(e.value).replace(/\s|\u00a0/g, '').replace(',', '.'); return v === '' ? NaN : Number(v); }
+  /* A typed number: spaces are dropped, a comma is a decimal sign. "10,000" on the English page and "1,250,000" anywhere are thousands; "1.250,50" and "1,250.50" are read by the last sign. */
+  function parse(s, enThousands) {
+    var v = String(s).replace(/[\s\u00a0\u202f\u2009']/g, '').replace(/[\u2212\u2013]/g, '-');
+    if (v === '') { return NaN; }
+    var c = v.lastIndexOf(','), d = v.lastIndexOf('.');
+    if (c >= 0 && d >= 0) { v = c > d ? v.replace(/\./g, '').replace(',', '.') : v.replace(/,/g, ''); }
+    else if (c >= 0) {
+      if (/^-?[1-9]\d{0,2}(,\d{3}){2,}$/.test(v) || (enThousands && /^-?[1-9]\d{0,2},\d{3}$/.test(v))) { v = v.replace(/,/g, ''); }
+      else { v = v.replace(',', '.'); }
+    }
+    return /^-?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v) ? Number(v) : NaN;
+  }
+  function decimals(s) { var v = String(s).replace(/\s/g, '').replace(',', '.'), i = v.indexOf('.'); if (i < 0) { return 0; } v = v.replace(/0+$/, ''); return Math.max(0, Math.min(6, v.length - i - 1)); }
+  function num(f, n) { var e = f.elements[n]; if (!e) { return NaN; } return parse(e.value, (f.getAttribute('data-loc') || 'en-US').indexOf('en') === 0); }
   function val(f, n) { var e = f.elements[n]; return e ? (e.type === 'checkbox' ? e.checked : e.value) : ''; }
   function setup(f) {
     var loc = f.getAttribute('data-loc') || 'en-US', kind = f.getAttribute('data-calc'), res = f.querySelector('.res');
@@ -633,13 +645,15 @@ var GSCalc = (function () {
         o = api.lot({ balance: num(f, 'balance'), riskPct: num(f, 'risk'), stop: num(f, 'stop'), oz: oz(), minLot: num(f, 'minlot'), step: num(f, 'step'), price: num(f, 'price'), leverage: num(f, 'lev') });
         if (o.err) { out('lots', dash); out('loss', dash); out('riskmoney', dash); out('raw', dash); out('margin', dash); why(msg('ask')); }
         else {
-          out('lots', money(o.lots, 2)); out('riskmoney', money(o.riskMoney)); out('raw', money(o.raw, 3));
+          var dl = Math.max(2, decimals(f.elements.step.value), decimals(f.elements.minlot.value));   /* a lot step of 0.001 needs three decimals: never round the lot up for the eye */
+          out('lots', money(o.lots, dl)); out('riskmoney', money(o.riskMoney)); out('raw', money(o.raw, dl + 1));
           out('loss', money(o.loss) + ' (' + money(o.lossPct, 2) + '%)', o.tooSmall ? 'warn' : '');
           out('margin', o.margin === undefined ? dash : money(o.margin) + ' (' + money(o.marginPct, 1) + '%)');
           bad = o.tooSmall; why(o.tooSmall ? msg('small') : msg('fine'));
         }
       } else if (kind === 'bestday') {
         var mode = val(f, 'mode'), t = f.querySelector('[data-show="target"]'); if (t) { t.hidden = mode !== 'target'; }
+        var ls = f.querySelectorAll('.res span[data-l1]'); for (var li = 0; li < ls.length; li++) { ls[li].textContent = ls[li].getAttribute(mode === 'target' ? 'data-l2' : 'data-l1'); }
         o = api.bestDay({ mode: mode, best: num(f, 'bday'), total: num(f, 'total'), pct: num(f, 'pct'), target: num(f, 'target') });
         if (o.err) { out('more', dash); out('share', dash); out('need', dash); out('days', dash); out('cap', dash); why(msg('ask')); }
         else if (mode === 'target') {
@@ -676,6 +690,8 @@ var GSCalc = (function () {
     f.addEventListener('input', run); f.addEventListener('change', run); f.addEventListener('submit', function (e) { e.preventDefault(); });
     run();
   }
+  api.parse = parse; api.decimals = decimals;
+  if (typeof document === 'undefined') { return api; }
   var forms = document.querySelectorAll('form.calc[data-calc]');
   for (var i = 0; i < forms.length; i++) { setup(forms[i]); }
   return api;
