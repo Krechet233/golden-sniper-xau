@@ -1,0 +1,14 @@
+{
+ "zero": {
+  "title": "MT5 Strategietester zeigt keine Trades: sieben Gründe, warum der EA im Backtest nicht handelt",
+  "tags": "gold, xauusd, expert advisor, MT5, backtest, strategietester"
+ },
+ "index": {
+  "title": "US100, US500, US30, JP225 kaufen, wenn New York nahe am Tagestief schließt: 722 Trades in 9 Jahren",
+  "tags": "nasdaq, backtest, kostenloser ea, aktienindizes, us500, us30, us100"
+ },
+ "crypto": {
+  "title": "Ausbruchsstrategie für Bitcoin und Ethereum im Backtest: 818 Trades, zwei von drei im Minus, am Ende im Plus",
+  "tags": "ausbruch, bitcoin, btcusd, backtest, kostenloser ea, ethusd, ethereum"
+ }
+}

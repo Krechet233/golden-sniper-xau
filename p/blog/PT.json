@@ -1,0 +1,14 @@
+{
+ "zero": {
+  "title": "Testador de Estratégia do MT5 não abre operações: sete motivos, começando pelo mais comum",
+  "tags": "ouro, xauusd, expert advisor, MT5, backtest, Testador de Estratégia"
+ },
+ "index": {
+  "title": "Comprar índices (US100, US500, US30, JP225) que fecham perto da mínima do dia: 722 operações em 9 anos",
+  "tags": "Nasdaq, backtest, robô grátis, índices, US500, us30, us100"
+ },
+ "crypto": {
+  "title": "Estratégia de rompimento diário em Bitcoin e Ethereum: 818 operações, 2 de cada 3 com prejuízo",
+  "tags": "rompimento, bitcoin, btcusd, backtest, robô grátis, ethusd, ethereum"
+ }
+}

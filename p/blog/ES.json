@@ -1,0 +1,14 @@
+{
+ "zero": {
+  "title": "El Probador de Estrategias de MT5 no abre operaciones: siete causas, empezando por la más frecuente",
+  "tags": "oro, xauusd, asesor experto, MT5, backtest, probador de estrategias"
+ },
+ "index": {
+  "title": "Comprar índices (US100, US500, US30, JP225) cuando cierran cerca del mínimo del día: 722 operaciones en 9 años",
+  "tags": "Nasdaq, backtest, ea gratis, índices bursátiles, US500, us30, us100"
+ },
+ "crypto": {
+  "title": "Estrategia de ruptura diaria en Bitcoin y Ethereum: 818 operaciones, dos de cada tres con pérdida",
+  "tags": "ruptura, bitcoin, btcusd, backtest, ea gratis, ethusd, ethereum"
+ }
+}
