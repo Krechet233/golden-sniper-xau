@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゴールドのスプレッド・スワップ計算｜XAUUSDの取引コスト</title>
+<meta name="description" content="ゴールドのスプレッドとスワップを金額で計算。XAUUSDの取引1回がご自身のロットでいくらかかるかが分かります。1オンスあたりのスプレッド、ロットあたりの手数料、1泊ごとのスワップ、3倍デーに対応。">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="canonical" href="https://krechet233.github.io/golden-sniper-xau/ja/gold-spread-swap-keisan/">
+<link rel="alternate" hreflang="en" href="https://krechet233.github.io/golden-sniper-xau/gold-spread-swap-cost-calculator/">
+<link rel="alternate" hreflang="ru" href="https://krechet233.github.io/golden-sniper-xau/ru/gold-spread-swap-cost-calculator/">
+<link rel="alternate" hreflang="es" href="https://krechet233.github.io/golden-sniper-xau/es/calculadora-spread-swap-oro/">
+<link rel="alternate" hreflang="pt" href="https://krechet233.github.io/golden-sniper-xau/pt/calculadora-spread-swap-ouro/">
+<link rel="alternate" hreflang="de" href="https://krechet233.github.io/golden-sniper-xau/de/spread-swap-rechner-gold/">
+<link rel="alternate" hreflang="ja" href="https://krechet233.github.io/golden-sniper-xau/ja/gold-spread-swap-keisan/">
+<link rel="alternate" hreflang="x-default" href="https://krechet233.github.io/golden-sniper-xau/gold-spread-swap-cost-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Golden Sniper XAU">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:url" content="https://krechet233.github.io/golden-sniper-xau/ja/gold-spread-swap-keisan/">
+<meta property="og:title" content="ゴールドのスプレッド・スワップ計算｜XAUUSDの取引コスト">
+<meta property="og:description" content="ゴールドのスプレッドとスワップを金額で計算。XAUUSDの取引1回がご自身のロットでいくらかかるかが分かります。1オンスあたりのスプレッド、ロットあたりの手数料、1泊ごとのスワップ、3倍デーに対応。">
+<meta property="og:image" content="https://krechet233.github.io/golden-sniper-xau/assets/og-image-376.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Golden Sniper XAU。MT5用のゴールド専用EA。グリッドなし、マーチンゲールなし、すべての取引にストップロス。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ゴールドのスプレッド・スワップ計算｜XAUUSDの取引コスト">
+<meta name="twitter:description" content="ゴールドのスプレッドとスワップを金額で計算。XAUUSDの取引1回がご自身のロットでいくらかかるかが分かります。1オンスあたりのスプレッド、ロットあたりの手数料、1泊ごとのスワップ、3倍デーに対応。">
+<meta name="twitter:image" content="https://krechet233.github.io/golden-sniper-xau/assets/og-image-376.png">
+<meta name="theme-color" content="#0b0e13">
+<style>
+:root{
+  --bg:#0b0e13; --bg2:#10151c; --card:#141a22; --card2:#18202a; --line:#242e3a;
+  --text:#eaeef3; --muted:#9aa8b6; --gold:#d8b04a; --gold2:#f0d27a; --green:#3ec98a; --red:#e0626a;
+  --radius:16px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+section{padding:76px 0}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.4vw,2.35rem);margin-bottom:12px}
+h3{font-size:1.1rem;margin-bottom:6px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:62ch;margin:0 0 6px}
+.gold-text{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#a98521);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,14,19,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--text)}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand:hover{text-decoration:none}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.92rem}
+.nav ul a{color:var(--muted)}
+.nav ul a:hover{color:var(--text);text-decoration:none}
+.lang{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--gold2)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:.97rem;border:1px solid var(--line);color:var(--text);background:var(--card);transition:.15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px);border-color:#3a4757}
+.btn.primary{background:linear-gradient(180deg,#f0d27a,#c9a032);color:#16120a;border-color:transparent;box-shadow:0 8px 28px rgba(216,176,74,.22)}
+.btn.primary:hover{box-shadow:0 10px 34px rgba(216,176,74,.34)}
+.hero{padding:64px 0 54px;background:
+  radial-gradient(900px 480px at 82% -10%,rgba(216,176,74,.16),transparent 60%),
+  radial-gradient(700px 400px at -10% 30%,rgba(62,201,138,.06),transparent 60%)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(380px,.8fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem);font-weight:900}
+.hero .tagline{font-size:clamp(1.12rem,2vw,1.4rem);margin:18px 0 0;max-width:34ch}
+.hero .sub{color:var(--muted);margin:12px 0 0;max-width:52ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pill{border:1px solid var(--line);background:rgba(20,26,34,.8);border-radius:999px;padding:6px 13px;font-size:.84rem;color:var(--text)}
+.pill b{color:var(--gold2);font-weight:700}
+.shot{position:relative}
+.shot .frame{border:1px solid rgba(216,176,74,.5);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(216,176,74,.05)}
+.shot .frame img{width:100%;height:auto}
+.shot .cap{font-size:.78rem;color:var(--muted);margin-top:10px;text-align:center}
+.hero .shot .frame{max-width:420px;margin:0 auto}
+.strip{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.strip .row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat b{display:block;font-size:1.35rem;color:var(--gold2)}
+.stat span{color:var(--muted);font-size:.88rem}
+.namecheck{display:flex;gap:16px;align-items:flex-start;border:1px solid rgba(216,176,74,.4);background:linear-gradient(180deg,rgba(216,176,74,.08),rgba(216,176,74,.02));border-radius:var(--radius);padding:20px 22px}
+.namecheck .ic{flex:0 0 38px;height:38px;border-radius:10px;background:rgba(216,176,74,.16);color:var(--gold2);display:grid;place-items:center;font-weight:900}
+.namecheck p{margin:4px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .ico{width:40px;height:40px;border-radius:10px;background:rgba(216,176,74,.12);border:1px solid rgba(216,176,74,.3);display:grid;place-items:center;color:var(--gold2);font-weight:800;margin-bottom:14px}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.card.new{border-color:rgba(62,201,138,.4)}
+.badge{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#07140d;background:var(--green);border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.dash{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dash .grid{display:grid;grid-template-columns:minmax(380px,430px) 1fr;gap:40px;align-items:start;margin-top:26px}
+.dash .panel .frame{max-width:430px;margin:0 auto}
+.dash .panel img{border-radius:12px;width:100%;height:auto}
+.dash .side .checks{grid-template-columns:1fr;margin-top:0}
+.dash .wide{margin-top:34px}
+.dash .wide .frame{max-width:1000px;margin:0 auto}
+.dash .wide a.zoom{display:block;cursor:zoom-in;position:relative}
+.dash .wide a.zoom:after{content:"Click to enlarge";position:absolute;right:12px;bottom:12px;background:rgba(7,20,13,.85);color:var(--gold2);border:1px solid rgba(216,176,74,.5);border-radius:999px;padding:4px 12px;font-size:.78rem}
+html[data-lang=ru] .dash .wide a.zoom:after{content:"Нажмите, чтобы увеличить"}
+.dtabs{display:inline-flex;gap:0;margin-top:18px;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.dtabs button{background:transparent;color:var(--muted);border:0;padding:7px 18px;font:inherit;font-size:.86rem;cursor:pointer}
+.dtabs button[aria-pressed=true]{background:rgba(216,176,74,.16);color:var(--gold2);font-weight:700}
+html[data-lang=en] .l-ru,html[data-lang=ru] .l-en{display:none!important}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,6,5,.94);display:none;overflow:auto;cursor:zoom-out;padding:18px}
+.lb.on{display:block}
+.lb img{max-width:none;width:min(2000px,100%);margin:0 auto;border-radius:6px}
+.lb .x{position:fixed;right:18px;top:12px;color:#fff;font-size:2rem;line-height:1}
+.checks{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 36px}
+.checks li{display:flex;gap:10px;color:var(--muted);font-size:.96rem}
+.checks li:before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px}
+.bt-note{border-left:3px solid var(--gold);padding:10px 16px;background:rgba(216,176,74,.06);color:var(--text);border-radius:0 10px 10px 0;margin:22px 0 0;font-size:.95rem}
+.tbl{width:100%;border-collapse:collapse;margin-top:24px;font-size:.96rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--card2)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.num{font-variant-numeric:tabular-nums;font-weight:700}
+.pos{color:var(--green)}
+.scroll{overflow-x:auto}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.bar-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.bar-card h3{font-size:.95rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.bar-row{margin:12px 0}
+.bar-row .lab{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:6px}
+.bar-row .lab span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.track{height:12px;border-radius:999px;background:#0e131a;border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;border-radius:999px}
+.fill.g{background:linear-gradient(90deg,#2a9f6c,var(--green))}
+.fill.y{background:linear-gradient(90deg,#a98521,var(--gold2))}
+.bar-card .foot{font-size:.78rem;color:var(--muted);margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#f0d27a,#c9a032);color:#16120a;font-weight:900;display:grid;place-items:center}
+.step p{color:var(--muted);margin:0;font-size:.96rem}
+.price{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px}
+.price div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.price b{display:block;font-size:1.25rem;color:var(--gold2)}
+.price span{color:var(--muted);font-size:.84rem}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.tool .free{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.1em;color:var(--gold2);border:1px solid rgba(216,176,74,.45);border-radius:6px;padding:2px 7px;margin-bottom:10px}
+.tool p{color:var(--muted);margin:6px 0 12px;font-size:.96rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 18px}
+summary{cursor:pointer;padding:16px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold2);font-size:1.3rem;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin:0 0 16px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.counter{display:block;margin-top:12px;width:max-content;line-height:0}
+.counter img{height:20px;width:auto;display:block;opacity:.92}
+.counter:hover{text-decoration:none}
+.counter:hover img{opacity:1}
+.ru{background:var(--bg2);border-top:1px solid var(--line)}
+.ru .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.ru p{color:var(--muted)}
+.ru .card p{color:var(--muted)}
+.risk{border:1px solid rgba(224,98,106,.4);background:rgba(224,98,106,.06);border-radius:var(--radius);padding:20px 22px;color:var(--text);font-size:.95rem}
+.risk b{color:#ff9aa1}
+footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--muted);font-size:.86rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+@media (max-width:900px){
+  section{padding:56px 0}
+  .hero .grid,.dash .grid{grid-template-columns:1fr}
+  .dash .panel .frame{max-width:430px}
+  .cards,.steps,.tools,.bars,.ru .cols,.checks{grid-template-columns:1fr}
+  .strip .row{grid-template-columns:1fr 1fr}
+  .nav ul{display:none}
+  .hero{padding-top:38px}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .btn{width:100%;justify-content:center}
+  .tbl th,.tbl td{padding:10px 6px;font-size:.8rem}
+  .tbl th{letter-spacing:0;font-size:.68rem}
+  .namecheck{flex-direction:column}
+}
+.btn.big{padding:15px 26px;font-size:1.08rem}
+.buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.buy-card{display:flex;flex-direction:column}
+.buy-card .btns{margin-top:auto;padding-top:18px}
+@media (max-width:900px){.buy-grid{grid-template-columns:1fr}}
+section{scroll-margin-top:76px}
+section.tight{padding:40px 0}
+#top{position:absolute;top:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#16120a;padding:8px 14px;border-radius:0 0 8px 0;font-weight:700;z-index:200}
+.skip:focus{left:0}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px;border-radius:6px}
+.nav nav{display:flex;flex:1;justify-content:center;min-width:0}
+.nav .lang{order:3;white-space:nowrap}
+.nav .lang:hover{text-decoration:none;border-color:var(--gold)}
+.hero .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero .shot .frame{max-width:none}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.2rem)}
+.h3{font-size:1.1rem;margin-bottom:6px;letter-spacing:-.01em}
+.namecheck .ic{width:38px}
+.namecheck p+p{margin-top:10px}
+.namecheck p b{color:var(--text)}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card h3 .badge{margin-left:6px}
+.checks.one{grid-template-columns:1fr;margin-top:16px}
+.checks.wide-list{max-width:92ch;margin-top:22px}
+.checks li b{color:var(--text)}
+.checks li{display:block;position:relative;padding-left:20px}
+.checks li:before{position:absolute;left:0;top:0;width:8px}
+.note{color:var(--muted);font-size:.92rem;margin:14px 0 0;max-width:92ch}
+.sub-h{margin:34px 0 0;font-size:1.15rem}
+.tbl caption{caption-side:top;text-align:left;color:var(--muted);font-size:.86rem;padding:12px 16px;background:var(--card2);border-bottom:1px solid var(--line)}
+.tbl th[scope=row]{font-size:.96rem;letter-spacing:0;text-transform:none;color:var(--text);background:transparent;font-weight:700}
+.tbl tr.hl th,.tbl tr.hl td{background:rgba(216,176,74,.08)}
+.tbl td.num,.tbl th[scope=row]{white-space:nowrap}
+.tbl tbody tr:last-child th{border-bottom:0}
+.neg{color:var(--red)}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.figs.single{grid-template-columns:1fr;max-width:1000px}
+.fig{margin:0}
+.fig a.zoom{display:block;cursor:zoom-in;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d1117}
+.fig a.zoom:hover{border-color:rgba(216,176,74,.5)}
+.fig img{width:100%;height:auto}
+.fig video{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#0d1117}
+.fig figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
+.hero .frame a.zoom{display:block;cursor:zoom-in}
+.buy-card{max-width:760px;margin-top:22px}
+.buy-card p{margin:0 0 4px}
+.steps{margin-top:36px}
+.lb{-webkit-overflow-scrolling:touch}
+.lb .x{cursor:pointer;background:none;border:0;padding:4px 10px}
+footer a{color:var(--gold2)}
+@media (max-width:1120px){
+  .nav .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:0;gap:0 12px}
+  .nav .lang{order:2}
+  .nav nav{order:3;flex:0 0 100%;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -22px;padding:0 22px}
+  .nav nav::-webkit-scrollbar{display:none}
+  .nav ul{display:flex;gap:20px;white-space:nowrap;padding:10px 0 11px}
+  .nav ul a{display:block;padding:4px 0}
+  section{scroll-margin-top:104px}
+}
+@media (max-width:900px){
+  .hero .grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .figs{grid-template-columns:1fr}
+  section.tight{padding:30px 0}
+}
+@media (max-width:480px){
+  .nav nav{margin:0 -16px;padding:0 16px}
+  .hero h1{font-size:2.3rem}
+  .namecheck{padding:16px}
+  .pill{font-size:.8rem}
+  .lb{padding:8px}
+  .lb img{width:auto;max-width:none;height:auto;min-width:900px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+  .btn:hover{transform:none}
+}
+@media print{
+  .nav,.lb,.btns,.counter{display:none!important}
+  body{background:#fff;color:#000}
+  details>p{display:block}
+}
+.olist{margin:22px 0 0;padding-left:24px;color:var(--muted);max-width:92ch}
+.olist li{margin:10px 0;padding-left:4px}
+.olist li::marker{color:var(--gold2);font-weight:800}
+.olist li b{color:var(--text)}
+.sticky-buy{display:none}
+@media (max-width:700px){
+  .sticky-buy{display:flex;position:fixed;left:12px;right:12px;bottom:10px;z-index:30;justify-content:center;padding:13px;border-radius:12px;font-weight:800;background:linear-gradient(180deg,#f0d27a,#c9a032);color:#16120a;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+  .sticky-buy:hover{text-decoration:none}
+  .sticky-buy.off{opacity:0;visibility:hidden}
+  body{padding-bottom:72px}
+}
+@media print{.sticky-buy{display:none!important}}
+.buy-card .note{margin-top:16px}
+html{color-scheme:dark}
+.nav ul{white-space:nowrap;gap:20px}
+.nav .wrap{gap:0 18px}
+.brand{white-space:nowrap}
+.btn{text-align:center}
+.stat b{line-height:1.25;margin-bottom:4px}
+.badge,.tool .free{font-size:.75rem;letter-spacing:.06em}
+.card.new h3{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.card.new h3 .badge{margin-left:0}
+.dash+.dash{border-top:0}
+#faq h2{margin-bottom:20px}
+#update{padding-bottom:18px}
+.tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.checks a,.card p a,.step p a,.namecheck p a,details p a,.lead a,.note a,footer a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+footer a.counter{text-decoration:none;padding:4px 0}
+.hero .shot .frame.panel{max-width:430px}
+.frame.panel img{width:100%;height:auto}
+.nb{white-space:nowrap}
+.fig a.zoom{position:relative}
+.fig a.zoom:after{content:"+";content:"+" / "";position:absolute;right:8px;bottom:8px;width:26px;height:26px;border-radius:50%;background:rgba(11,14,19,.82);border:1px solid rgba(216,176,74,.6);color:var(--gold2);font:700 17px/24px system-ui,Arial,sans-serif;text-align:center}
+.scroll:focus-visible{outline:2px solid var(--gold2);outline-offset:2px;border-radius:var(--radius)}
+.frame a.zoom:focus-visible{outline-offset:-3px}
+.lb .x{width:48px;height:48px;padding:0;right:12px;top:8px;background:rgba(3,6,5,.7);border-radius:50%}
+@media (max-width:1120px){
+  .tbl th[scope=row]{white-space:normal}
+  .nav .wrap{gap:0 12px}
+  .nav nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+  .nav ul{padding-right:34px}
+}
+@media (max-width:900px){
+  .tools{grid-template-columns:1fr}
+  .tbl th,.tbl td{padding:12px 11px}
+  .tbl.per th:first-child{width:36%}
+}
+@media (max-width:700px){
+  .nav .wrap{padding-top:8px}
+  .nav ul{padding-top:5px;padding-bottom:7px}
+  section{scroll-margin-top:92px}
+  .stat b{font-size:1.15rem}
+  .tbl caption{padding:10px;font-size:.82rem}
+  .tbl th,.tbl td,.tbl th[scope=row]{padding:10px 3px;font-size:.8rem}
+  .tbl thead th{font-size:.75rem;letter-spacing:0;text-transform:none;line-height:1.25;vertical-align:bottom}
+  .tbl tr>:first-child{padding-left:10px}
+  .tbl tr>:last-child{padding-right:8px}
+  .tbl td.num{letter-spacing:-.01em}
+  .tbl:not(.per){table-layout:fixed}
+  .scroll{margin:0 -10px}
+  .tbl:not(.per) th:nth-child(1){width:18%}
+  .tbl:not(.per) th:nth-child(2){width:20.5%}
+  .tbl:not(.per) th:nth-child(3){width:14%}
+  .tbl:not(.per) th:nth-child(4){width:10%}
+  .tbl:not(.per) th:nth-child(5){width:18.5%}
+  .tbl.per,.tbl.per thead,.tbl.per tbody{display:block}
+  .tbl.per tr{display:grid;grid-template-columns:1.25fr .95fr .75fr 1.2fr 1.15fr;border-bottom:1px solid var(--line)}
+  .tbl.per tbody tr:last-child{border-bottom:0}
+  .tbl.per tr>*{border-bottom:0;padding:2px 3px 10px;background:transparent}
+  .tbl.per thead tr{background:var(--card2)}
+  .tbl.per thead th{display:flex;align-items:flex-end}
+  .tbl.per tr>:first-child{grid-column:1/-1;width:auto;padding:10px 10px 2px}
+  .tbl.per tr>:nth-child(2){padding-left:10px}
+}
+@media (max-width:480px){
+  .price{flex-direction:column;gap:8px}
+  .price div{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px}
+}
+@media (max-width:389px){
+  .nav .lang span{display:none}
+  .eyebrow{letter-spacing:.1em}
+  .tbl th,.tbl td,.tbl th[scope=row]{padding-left:2px;padding-right:2px;font-size:.76rem}
+  .tbl thead th{font-size:.72rem}
+  .tbl tr>:first-child{padding-left:8px}
+  .tbl tr>:last-child{padding-right:5px}
+}
+@media (max-height:480px) and (max-width:1120px){.nav{position:static}section{scroll-margin-top:12px}}
+@media print{
+  :root{--bg:#fff;--bg2:#fff;--card:#fff;--card2:#fff;--line:#bbb;--text:#000;--muted:#333;--gold:#6b5000;--gold2:#6b5000;--green:#0a5c34}
+  html{color-scheme:light}
+  .gold-text{background:none;color:#000}
+  .fig a.zoom:after{display:none}
+  .risk b{color:#900}
+  .pill,.hero,.namecheck,.risk{background:none}
+  .fig,.card,.step,.tool,.price div,details,tr{break-inside:avoid}
+  h2,h3,.eyebrow{break-after:avoid}
+  .badge{background:none;color:var(--green);border:1px solid}
+  summary:after{display:none}
+  details::details-content{content-visibility:visible;display:block}
+}
+.ghero{padding:34px 0 38px;background:radial-gradient(900px 420px at 82% -10%,rgba(216,176,74,.14),transparent 60%)}
+.ghero h1{font-size:clamp(1.85rem,4.4vw,3rem);font-weight:900;max-width:24ch;line-height:1.1}
+.ghero .lead{font-size:1.1rem;max-width:72ch;color:var(--text);margin:18px 0 0}
+.ghero .meta{color:var(--muted);font-size:.84rem;margin:14px 0 0}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;list-style:none;margin:0 0 20px;padding:0;font-size:.84rem;color:var(--muted)}
+.crumbs li+li:before{content:"›";content:"›" / "";margin-right:8px;color:#5a6878}
+.crumbs a{color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.nav ul a[aria-current]{color:var(--gold2)}
+section.art{padding:44px 0}
+.art h2{font-size:clamp(1.4rem,2.6vw,1.85rem);max-width:30ch}
+.art h3{margin-top:28px;font-size:1.1rem;line-height:1.3;max-width:70ch}
+.art p{margin:14px 0 0;color:#c3ced9;max-width:76ch}
+.art p b,.art li b,.art td b{color:var(--text)}
+.art p a,.art li a,.art td a,.cta a,.morelist a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.art .olist,.art .checks.wide-list{max-width:80ch;color:#c3ced9}
+.art .checks li{color:#c3ced9}
+.art .checks.one{margin-top:18px}
+.art .note{margin-top:16px}
+.art details p{color:#c3ced9}
+.art h2+details{margin-top:20px}
+.gt{width:100%;border-collapse:collapse;margin-top:22px;font-size:.94rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.gt th,.gt td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.gt thead th{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--card2);vertical-align:bottom}
+.gt tbody th{color:var(--text);font-weight:700}
+.gt td{color:#c3ced9}
+.gt tbody tr:last-child th,.gt tbody tr:last-child td{border-bottom:0}
+.gt .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gt thead th.num{white-space:normal}
+.gt td.num{color:var(--text);font-weight:700}
+.gt.seg td.net{color:var(--green)}
+.gt tr.loss th,.gt tr.loss td{background:rgba(224,98,106,.13)}
+.gt.seg tr.loss td.net,.gt td.neg{color:var(--red)}
+.gt tr.sum th,.gt tr.sum td{background:rgba(216,176,74,.09);color:var(--text);font-weight:700}
+.gt .tag{display:inline-block;margin-left:8px;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#ffb3b8;border:1px solid rgba(224,98,106,.6);border-radius:6px;padding:0 6px;vertical-align:middle}
+.gt caption{caption-side:top;text-align:left;color:var(--muted);font-size:.86rem;padding:12px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chart{margin:24px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px 12px}
+.chart{max-width:900px}
+.chart svg{width:100%;height:auto;display:block}
+.chart figcaption{font-size:.84rem;color:var(--muted);margin-top:8px}
+.art.more{border-top:1px solid var(--line)}
+.cta{border:1px solid rgba(216,176,74,.4);background:linear-gradient(180deg,rgba(216,176,74,.08),rgba(216,176,74,.02));border-radius:var(--radius);padding:20px 22px;color:var(--text);max-width:860px}
+.more-h{margin-top:30px}
+.morelist{margin:10px 0 28px;padding-left:20px;color:var(--muted);max-width:80ch}
+.morelist li{margin:6px 0}
+@media (max-width:700px){
+  section.art{padding:34px 0}
+  .ghero{padding:24px 0 30px}
+  .gt.stack{display:block;border-radius:12px}
+  .gt.stack thead{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .gt.stack tbody,.gt.stack tr,.gt.stack th,.gt.stack td{display:block}
+  .gt.stack tr{border-bottom:1px solid var(--line);padding:10px 0}
+  .gt.stack tbody tr:last-child{border-bottom:0}
+  .gt.stack th,.gt.stack td{border:0;padding:3px 14px}
+  .gt.stack td[data-th]:before{content:attr(data-th);display:block;color:var(--muted);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;margin-top:6px}
+  .gt:not(.stack){font-size:.82rem}
+  .gt:not(.stack) th,.gt:not(.stack) td{padding:9px 6px}
+  .gt:not(.stack) thead th{font-size:.7rem;letter-spacing:0;text-transform:none}
+  .gt:not(.stack) tr>:first-child{padding-left:10px}
+  .gt:not(.stack) tr>:last-child{padding-right:10px}
+  .gt .tag{margin-left:4px;font-size:.66rem;padding:0 4px}
+  .cta{padding:16px}
+}
+@media (max-width:560px){
+  .gt .opt{display:none}
+  .gt:not(.stack) thead th{hyphens:auto;overflow-wrap:anywhere}
+}
+@media (max-width:389px){
+  .gt:not(.stack){font-size:.76rem}
+  .gt:not(.stack) th,.gt:not(.stack) td{padding:8px 4px}
+}
+@media print{.crumbs,.morelist,.more-h{display:none}}
+.phone-note{display:none}
+@media (max-width:560px){.phone-note{display:block}}
+@media (max-width:700px){.chart svg text{font-size:21px}.chart svg text.y17{display:none}.chart{padding:12px 8px 10px}}
+.calc{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 18px}
+.calc label{display:flex;flex-direction:column;justify-content:flex-end;font-size:.84rem;color:var(--muted)}
+.calc .full{grid-column:1/-1}
+.calc input,.calc select{display:block;width:100%;margin-top:6px;padding:11px 12px;font:inherit;font-size:1rem;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:10px;min-height:46px}
+.calc input:focus,.calc select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.calc .chk{flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;color:var(--text);font-size:.94rem}
+.calc .chk input{flex:0 0 22px;width:22px;height:22px;min-height:0;margin:0;accent-color:var(--gold)}
+.calc .res{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.calc .res .big{grid-column:1/-1}
+.calc .res b{display:block;font-size:1.25rem;color:var(--text);font-variant-numeric:tabular-nums;margin-top:3px}
+.calc .res .big b{font-size:clamp(1.7rem,5vw,2.5rem);color:var(--green);line-height:1.15}
+.calc .res.bad .big b{color:var(--red)}
+.calc .res span{font-size:.84rem;color:var(--muted)}
+.calc .res .why{grid-column:1/-1;color:#c3ced9;font-size:.94rem;margin:0}
+.gt td .n{display:block;color:var(--muted);font-size:.84rem}
+@media (min-width:1000px){.nav ul{gap:16px}.nav ul a{font-size:.88rem;white-space:nowrap}}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lead.wide{max-width:92ch}
+.chart{margin:24px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px 12px;max-width:900px}
+.chart.yrs{max-width:640px}
+.gt td.pos,.tbl td.pos{color:var(--green)}
+.step p{margin:0}
+.glist{margin-top:14px}
+a.gcard{display:block;color:var(--text)}
+a.gcard:hover{text-decoration:none;border-color:rgba(216,176,74,.5)}
+a.gcard h3{color:var(--gold2);font-size:1.02rem;line-height:1.3}
+a.gcard p{color:var(--muted);margin:6px 0 0;font-size:.92rem}
+#guides .sub-h{margin-top:28px}
+.calc .hint{grid-column:1/-1;margin:0;color:var(--muted);font-size:.86rem}
+.calc .res b.warn{color:var(--red)}
+.calc input:invalid{border-color:var(--red)}
+.eabox{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:18px 20px;max-width:860px;color:#c3ced9;font-size:.95rem}
+.eabox b{color:var(--text)}
+@media (max-width:900px){.cards.two{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .tbl.d5{table-layout:auto}
+  .tbl.d5 th:nth-child(n){width:auto}
+  .chart.yrs svg text{font-size:23px}
+}
+.calc [hidden]{display:none!important}
+@media (max-width:560px){.gt:not(.stack) thead th{hyphens:manual;overflow-wrap:normal;word-break:normal}}
+</style>
+<style>
+.nav .langs{order:3;position:relative;font-size:.82rem;background:none;border:0;border-radius:0;margin:0;padding:0}
+.nav .langs summary{display:block;list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--gold2);font-weight:400;white-space:nowrap;user-select:none}
+.nav .langs summary:after,.nav .langs[open] summary:after{content:"";display:inline-block;margin-left:7px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:middle;font-size:0;line-height:0}
+.nav .langs[open] summary,.nav .langs summary:hover{border-color:var(--gold)}
+.nav .langs ul{display:block;position:absolute;right:0;top:calc(100% + 8px);z-index:30;margin:0;padding:6px;list-style:none;min-width:158px;font-size:.95rem;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.nav .langs ul a,.nav .langs li span{display:block;padding:9px 12px;border-radius:8px;color:var(--text)}
+.nav .langs ul a:hover{background:var(--card2);color:var(--text);text-decoration:none}
+.nav .langs li[aria-current] span{color:var(--gold2);font-weight:700}
+@media (max-width:1120px){.nav .langs{order:2}}
+</style>
+<style>
+.calc .res .readas{grid-column:1/-1;margin:0;padding:10px 12px;border:1px solid var(--gold);border-radius:10px;color:var(--gold2);font-size:.94rem}
+html[lang=ja] body{font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif;line-break:strict}
+html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3{letter-spacing:0;line-height:1.3}
+html[lang=ja] .eyebrow{letter-spacing:.08em}
+html[lang=de] h1,html[lang=de] h2,html[lang=de] .calc label{hyphens:auto;overflow-wrap:break-word}
+html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] summary,html[lang=ja] .gcard h3{word-break:auto-phrase}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ゴールドのスプレッドとスワップの計算ツール：XAUUSDの取引コスト","description":"ゴールドのスプレッドとスワップを金額で計算。XAUUSDの取引1回がご自身のロットでいくらかかるかが分かります。1オンスあたりのスプレッド、ロットあたりの手数料、1泊ごとのスワップ、3倍デーに対応。","inLanguage":"ja","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Person","name":"Pavel Polikarpov","alternateName":"krechet233","url":"https://www.mql5.com/ja/users/krechet233/seller"},"publisher":{"@type":"Organization","name":"Golden Sniper XAU","url":"https://krechet233.github.io/golden-sniper-xau/"},"image":"https://krechet233.github.io/golden-sniper-xau/assets/og-image-376.png","mainEntityOfPage":"https://krechet233.github.io/golden-sniper-xau/ja/gold-spread-swap-keisan/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Golden Sniper XAU","item":"https://krechet233.github.io/golden-sniper-xau/ja/"},{"@type":"ListItem","position":2,"name":"ゴールドのスプレッドとスワップの計算ツール：XAUUSDの取引コストを金額で","item":"https://krechet233.github.io/golden-sniper-xau/ja/gold-spread-swap-keisan/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"ゴールドのスプレッドは、どのくらいが普通ですか？","acceptedAnswer":{"@type":"Answer","text":"ブローカー、口座タイプ、時間帯によって違います。口座は1オンスあたりのスプレッドと手数料の合計で比べ、ご自身が取引する時間帯の平均値を見てください。"}},{"@type":"Question","name":"ゴールド1ロットのスプレッドはいくらですか？","acceptedAnswer":{"@type":"Answer","text":"スプレッドに100オンスを掛けます。スプレッドが 0.20 USD なら、スタンダード口座の1.00ロットで 20 USD、0.01ロットで 0.20 USD です。"}},{"@type":"Question","name":"ゴールドのスワップ3倍デーはいつですか？","acceptedAnswer":{"@type":"Answer","text":"水曜から木曜にかけての持ち越しが多いですが、ブローカーによって違います。MetaTraderの銘柄の仕様に、スワップ3倍の曜日が書いてあります。"}},{"@type":"Question","name":"Golden Sniper XAUに必要な取引コストは？","acceptedAnswer":{"@type":"Answer","text":"EAの説明にある条件は一つです。スプレッドと手数料の合計を、オンスあたり 0.30 USD 以下にすることです。数日間保有する取引もあるため、スワップ（ポジションを一晩持ち越すたびにかかる費用）も確認してください。上のフォームには、この上限を例として入れてあります。取引はまとまって発生し、過去データでのテストでは年間約275回です。"}}]}</script>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114985504,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href*='/market/product/207995']");if(a){ym(114985504,"reachGoal","market_click");}},true);</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="nav"><div class="wrap"><a class="brand" href="../"><img src="../../assets/logo-64.png" alt="Golden Sniper XAU" width="32" height="32"><span>GOLDEN SNIPER <span class="gold-text">XAU</span></span></a><details class="langs"><summary aria-label="言語: 日本語"><span aria-hidden="true">JA</span></summary><ul><li><a href="../../gold-spread-swap-cost-calculator/" hreflang="en" lang="en">English</a></li><li><a href="../../ru/gold-spread-swap-cost-calculator/" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../es/calculadora-spread-swap-oro/" hreflang="es" lang="es">Español</a></li><li><a href="../../pt/calculadora-spread-swap-ouro/" hreflang="pt" lang="pt">Português</a></li><li><a href="../../de/spread-swap-rechner-gold/" hreflang="de" lang="de">Deutsch</a></li><li aria-current="true"><span lang="ja">日本語</span></li></ul></details><nav aria-label="セクション"><ul><li><a href="../">EAについて</a></li><li><a href="../#years">テスト結果</a></li><li><a href="../#demo">無料デモ</a></li><li><a href="../#calc">計算ツール</a></li><li><a href="../#buy">購入・レンタル</a></li></ul></nav></div></header>
+<main id="main">
+<section class="ghero"><div class="wrap"><nav class="crumbs-nav" aria-label="パンくずリスト"><ol class="crumbs"><li><a href="../">Golden Sniper XAU</a></li><li><a href="../#calc">計算ツール</a></li><li aria-current="page">スプレッドとスワップ</li></ol></nav>
+<div class="eyebrow">ツール · 取引コスト</div><h1>ゴールドのスプレッドとスワップの計算ツール：XAUUSDの取引コスト</h1><p class="lead">ゴールドのスプレッドは1オンスあたりのドル、手数料は1ロットあたり、スワップは1泊あたりで表示されます。どれを見ても、取引1回のコストは分かりません。このツールは三つをご自身のロットでの金額に直し、コストを回収するにはゴールドがどれだけ動く必要があるかを示します。</p><p class="meta">更新日 2026年12月30日 · 作者: Pavel Polikarpov (krechet233)</p></div></section>
+<section class="art"><div class="wrap"><h2 id="calc">数字を入力してください</h2>
+<p>スプレッドは、相場が落ち着いた時間帯に「気配値表示」で確認します。手数料とスワップは、銘柄の仕様（銘柄を右クリック →「仕様」）またはブローカーのサイトで確認してください。</p>
+<form class="calc ym-hide-content ym-disable-keys" data-num="ja" data-m-read="「{0}」を {1} と読みました（{2} ではありません）。" data-calc="cost" data-loc="ja-JP" data-m-ask="ロット、スプレッド、持ち越す日数を入力してください。" data-m-in="スプレッドと手数料の合計は、上限の範囲内です。" data-m-over="スプレッドと手数料の合計が上限を超えています。もっとコストの低い口座タイプを探してください。"><label>取引のロット<input name="lots" inputmode="decimal" value="0.05"></label><label class="full">口座の種類<select name="acct"><option value="100">スタンダード：1.00ロットは100オンス</option><option value="1">セント／マイクロ：1 USDの値動きで0.01ロットが1セント</option><option value="custom">その他の契約：オンス数を自分で入力</option></select></label><label data-show="custom" hidden>1.00ロットのオンス数（USD換算）<input name="oz" inputmode="decimal" value="100"></label><label>スプレッド（1オンスあたりUSD）<input name="spread" inputmode="decimal" value="0.15"></label><label>1.00ロットの手数料、往復の合計（USD）<input name="comm" inputmode="decimal" value="7"></label><label>ブローカーのスワップの表示方法<select name="swapmode"><option value="money">1.00ロット・1泊あたりの金額</option><option value="points">1泊あたりのポイント</option></select></label><label>1泊あたりのスワップ（マイナス＝支払い）<input name="swap" inputmode="decimal" value="-40"></label><label data-show="points" hidden>1ポイントの大きさ（USD）<input name="point" inputmode="decimal" value="0.01"></label><label>ポジションを持ち越す日数（泊）<input name="nights" inputmode="numeric" value="3"></label><label>そのうちスワップ3倍の日<input name="triple" inputmode="numeric" value="1"></label><label>スプレッドと手数料の合計の上限（1オンスあたりUSD）<input name="limit" inputmode="decimal" value="0.30"></label><label>同じような取引の年間回数（空欄でも可）<input name="peryear" inputmode="decimal" value=""></label><div class="res" aria-live="polite"><div class="big"><span>取引1回のコスト合計</span><b data-out="total">—</b></div><div><span>スプレッドと手数料</span><b data-out="entry">—</b></div><div><span>1オンスあたりのスプレッドと手数料</span><b data-out="peroz">—</b></div><div><span>全日数分のスワップ</span><b data-out="swapm">—</b></div><div><span>コストを回収するのに必要な値動き（1オンスあたりUSD）</span><b data-out="move">—</b></div><div><span>1年間のコスト</span><b data-out="year">—</b></div><p class="why"></p></div></form><noscript><p><b>この計算ツールにはJavaScriptが必要です。</b>ブラウザで有効にすると、数字が表示されます。</p></noscript>
+<p class="note numnote"><b>数字の入力について。</b>半角でも全角でも入力できます。10000、10,000、10 000 はどれも1万として読みます。小数点はピリオドで入力してください（0.5）。本文の数字は、MetaTraderと同じ書き方（10 000、0.05）にそろえています。</p>
+<p class="note">このツールは、入力された数字で計算するだけです。スプレッドとスワップは変わります。ブローカーは指標発表の前後や取引日の始まりにスプレッドを広げ、スワップもときどき見直します。</p></div></section>
+<section class="art"><div class="wrap"><h2>それぞれのコストの計算方法</h2>
+<table class="gt stack">
+  <thead><tr><th scope="col">コスト</th><th scope="col">表示のされ方</th><th scope="col">スタンダード口座・0.05ロットでの金額</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">スプレッド</th><td data-th="表示のされ方">1オンスあたりのUSD。買値と売値の差です。例：0.15</td><td data-th="スタンダード口座・0.05ロットでの金額">0.15 × 100オンス × 0.05 = 0.75 USD（1回だけ）</td></tr>
+    <tr><th scope="row">手数料</th><td data-th="表示のされ方">1.00ロットあたりのUSD、往復の合計。例：7</td><td data-th="スタンダード口座・0.05ロットでの金額">7 × 0.05 = 0.35 USD（1回だけ）</td></tr>
+    <tr><th scope="row">スワップ</th><td data-th="表示のされ方">1.00ロット・1泊あたりの金額またはポイント。例：−40 USD</td><td data-th="スタンダード口座・0.05ロットでの金額">40 × 0.05 = 1泊あたり 2 USD。スワップ3倍の日はその3倍</td></tr>
+  </tbody>
+</table>
+<p><b>例を最後まで計算すると。</b>ポジションを3泊持ち越し、そのうち1泊がスワップ3倍の日だとします。スワップは5回分で 10 USD です。スプレッドと手数料を加えると、コストは 0.75 + 0.35 + 10 = 11.10 USD になります。0.05ロットは5オンスなので、損益がゼロになるには、ゴールドが有利な方向に 2.22 USD 動く必要があります。</p></div></section>
+<section class="art"><div class="wrap"><h2>1オンスあたりのスプレッドと手数料</h2>
+<p>二つの口座タイプを比べるには、どちらも一つの数字に直します。<b>スプレッド ＋ 手数料 ÷ 1ロットのオンス数</b>です。スプレッド 0.15 USD、手数料が1ロットあたり 7 USD なら、0.15 + 7 ÷ 100 = 1オンスあたり 0.22 USD です。手数料なしでスプレッド 0.25 USD の口座は1オンスあたり 0.25 USD で、「手数料無料」と書いてあっても、こちらのほうが高くなります。</p>
+<p>見るべきなのは「最小 0」ではなく、平均スプレッドです。1日のうちで最も狭いスプレッドを見ても、ご自身の取引が入る時間帯に支払う額はほとんど分かりません。</p></div></section>
+<section class="art"><div class="wrap"><h2>スワップ：ポジションを持ち越すコスト</h2>
+<ul class="checks one wide-list">
+  <li><b>買いと売りでスワップは違います。</b>ゴールドでは、買いのスワップは支払いになるのが普通です。売りのスワップは、より小さい支払いか、わずかな受け取りになることがあります。両方を確認してください。</li>
+  <li><b>週に1日、スワップが3倍になります。</b>週末分をまとめて付けるためです。ゴールドでは水曜から木曜にかけての持ち越しが多く、銘柄の仕様に曜日が書いてあります。</li>
+  <li><b>ポイント表示のスワップ。</b>仕様がポイントで書かれている場合は、1ポイントの大きさと1ロットのオンス数を掛けます。−45.2 ポイント × 0.01 × 100 = 1ロット・1泊あたり −45.20 USD です。</li>
+  <li><b>スワップフリー口座</b>にはスワップがありませんが、数泊を過ぎると別の保有手数料がかかるブローカーが多くあります。口座を開く前に確認してください。</li>
+</ul></div></section>
+<section class="art"><div class="wrap"><h2>戦略によって重さが違う理由</h2>
+<p>1オンスあたり 50 USD を狙う取引なら、0.22 USD のコストはわずかです。1オンスあたり 2 USD を狙うスキャルピングでは、毎回、結果の1割を超えます。スワップは逆です。その日のうちに決済する取引ではゼロで、1週間持つ取引では積み上がります。</p>
+<p>そのため、口座を選ぶ前に、どの戦略やEAについても二つのことを確認してください。ふだんの取引はどのくらいの値幅を狙うのか、そして何泊持つのかです。ロットの決め方は<a href="../gold-lot-keisan/">ゴールドのロット計算ツール</a>をご覧ください。</p></div></section>
+<section class="art"><div class="wrap"><h2>よくある質問</h2><details><summary>ゴールドのスプレッドは、どのくらいが普通ですか？</summary><p>ブローカー、口座タイプ、時間帯によって違います。口座は1オンスあたりのスプレッドと手数料の合計で比べ、ご自身が取引する時間帯の平均値を見てください。</p></details><details><summary>ゴールド1ロットのスプレッドはいくらですか？</summary><p>スプレッドに100オンスを掛けます。スプレッドが 0.20 USD なら、スタンダード口座の1.00ロットで 20 USD、0.01ロットで 0.20 USD です。</p></details><details><summary>ゴールドのスワップ3倍デーはいつですか？</summary><p>水曜から木曜にかけての持ち越しが多いですが、ブローカーによって違います。MetaTraderの銘柄の仕様に、スワップ3倍の曜日が書いてあります。</p></details><details><summary>Golden Sniper XAUに必要な取引コストは？</summary><p>EAの説明にある条件は一つです。スプレッドと手数料の合計を、オンスあたり 0.30 USD 以下にすることです。数日間保有する取引もあるため、スワップ（ポジションを一晩持ち越すたびにかかる費用）も確認してください。上のフォームには、この上限を例として入れてあります。取引はまとまって発生し、過去データでのテストでは年間約275回です。</p></details></div></section>
+<section class="art more"><div class="wrap"><div class="eabox"><b>Golden Sniper XAUについて。</b>このページの作者は、MT5用のゴールド専用EA「Golden Sniper XAU 3.76」を開発しています。グリッドなし、マーチンゲールなしで、すべての取引にストップロスを設定します。掲載している数字は過去データでのテスター結果であり、将来の結果を約束するものではありません。機能、確認の方法、リスクは<a href="../">EAのページ</a>をご覧ください。</div><h2 class="h3 more-h">ほかの計算ツール</h2><ul class="morelist"><li><a href="../gold-lot-keisan/">ゴールド（XAUUSD）のロット計算ツール：スタンダード口座とセント口座</a></li><li><a href="../ikkansei-rule-best-day-keisan/">一貫性ルール（ベストデイルール）の計算ツール</a></li><li><a href="../prop-firm-ichinichi-sonshitsu-keisan/">プロップファーム口座の1日の損失上限 計算ツール</a></li></ul><div class="risk"><b>リスクに関する注意。</b>レバレッジをかけたゴールド取引では、お金を失うことがあります。過去データでのテスター結果は、将来の結果を約束するものではありません。実際の運用結果は、通常テスターより低くなります。失ってもかまわない資金だけを使ってください。このページの内容は投資助言ではありません。</div></div></section>
+</main>
+<footer><div class="wrap row"><div><b>Golden Sniper XAU</b> · バージョン 3.76 · MT5用ゴールド（XAUUSD）EA<br>作者：Pavel Polikarpov (krechet233) · MQL5マーケット 製品番号 207995 · <a href="../../gold-spread-swap-cost-calculator/" hreflang="en" lang="en">English version</a>
+<a class="counter" href="https://hits.sh/krechet233.github.io/golden-sniper-xau/" rel="noopener" title="アクセス統計"><img src="https://hits.sh/krechet233.github.io/golden-sniper-xau.svg?view=today-total&amp;style=flat-square&amp;label=visits&amp;color=d8b04a&amp;labelColor=141a22" alt="サイトのアクセスカウンター" height="20" loading="lazy" onerror="this.parentNode.style.display='none'"></a></div><div>更新日 2026年12月30日 · インジケーター「Golden Sniper Mt5」（製品番号 114137）とは別の製品です<br>アクセス数は Yandex Metrika と hits.sh で集計しています。</div></div></footer>
+<script>
+/* How a typed number is read on the pages in Spanish, Portuguese, German and Japanese. The formulas are in calc.js and are the same on every page.
+   Style "eu" (es, pt, de): a comma or a point is a decimal sign: 0,5 and 0.5 are one half. One to three digits, a sign and exactly three digits are thousands
+   whichever sign is typed: 10.000 and 10,000 are ten thousand, 1.250.000 is 1 250 000, 1.250,50 and 1,250.50 are 1250.5. The form says how it read such a number.
+   Style "ja": the same reading as on the English page, after full-width digits and signs are turned into plain ones. */
+var GSNum = (function () {
+  'use strict';
+  function ascii(s) {
+    return String(s).replace(/[\uFF10-\uFF19]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .replace(/[\uFF0E\u3002]/g, '.').replace(/[\uFF0C\u3001]/g, ',').replace(/[\uFF0D\u30FC\u2212\u2013\u2015]/g, '-')
+      .replace(/[\s\u00a0\u202f\u2009\u3000'\u2019]/g, '');
+  }
+  function group1(v) { return /^-?[1-9]\d{0,2}[.,]\d{3}$/.test(v); }          /* 10.000 or 10,000: one sign, three digits after it */
+  function eu(s) {
+    var v = ascii(s), neg = false;
+    if (v.charAt(0) === '-') { neg = true; v = v.slice(1); }
+    if (v === '' || !/^[\d.,]+$/.test(v)) { return /^(\d+\.?\d*|\.\d+)e[+-]?\d+$/i.test(v) ? (neg ? -Number(v) : Number(v)) : NaN; }
+    var c = v.split(',').length - 1, d = v.split('.').length - 1, m;
+    if (c && d) {
+      var dec = v.lastIndexOf(',') > v.lastIndexOf('.') ? ',' : '.', grp = dec === ',' ? '.' : ',';
+      if (v.split(dec).length !== 2) { return NaN; }
+      m = v.split(dec);
+      if (!/^\d{1,3}([.,]\d{3})+$/.test(m[0]) || m[0].indexOf(dec) >= 0) { return NaN; }
+      v = m[0].split(grp).join('') + '.' + m[1];
+    } else if (c > 1 || d > 1) {
+      if (!/^[1-9]\d{0,2}([.,]\d{3}){2,}$/.test(v)) { return NaN; }
+      v = v.replace(/[.,]/g, '');
+    } else if (c === 1 || d === 1) {
+      v = group1(v) ? v.replace(/[.,]/, '') : v.replace(',', '.');
+    }
+    if (!/^(\d+\.?\d*|\.\d+)$/.test(v)) { return NaN; }
+    return neg ? -Number(v) : Number(v);
+  }
+  function read(s, style, enParse) { return style === 'ja' ? enParse(ascii(s), true) : eu(s); }
+  function plain(n) { var p = String(Math.abs(n)).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+$)/g, '\u00a0'); return (n < 0 ? '\u2212' : '') + p.join('.'); }
+  /* the note under the result: every field where 10.000 or 10,000 was read as thousands */
+  function notes(f) {
+    var t = f.getAttribute('data-m-read'), out = [], i, e, v;
+    if (!t || f.getAttribute('data-num') === 'ja') { return ''; }
+    for (i = 0; i < f.elements.length; i++) {
+      e = f.elements[i]; if (e.tagName !== 'INPUT' || e.type === 'checkbox') { continue; }
+      v = ascii(e.value);
+      if (group1(v)) { out.push(t.replace('{0}', e.value.replace(/^\s+|\s+$/g, '')).replace('{1}', plain(eu(v))).replace('{2}', plain(Number(v.replace(',', '.'))))); }
+    }
+    return out.join(' ');
+  }
+  var api = { ascii: ascii, eu: eu, read: read, notes: notes, plain: plain };
+  if (typeof document === 'undefined') { return api; }
+  /* the result is printed the way the reader's own country writes numbers, when the browser names a country of this language (es-MX, pt-PT, de-CH) */
+  var fs = document.querySelectorAll('form.calc[data-calc]'), nl = (typeof navigator !== 'undefined' && navigator.language) || '', i, loc;
+  for (i = 0; i < fs.length; i++) {
+    loc = fs[i].getAttribute('data-loc') || '';
+    if (nl.length > 3 && nl.toLowerCase().indexOf(loc.slice(0, 2).toLowerCase() + '-') === 0) { try { (0).toLocaleString(nl); fs[i].setAttribute('data-loc', nl); } catch (x) {} }
+  }
+  return api;
+})();
+/* Calculators of the site. Plain JavaScript, no libraries, nothing is sent anywhere. */
+var GSCalc = (function () {
+  'use strict';
+  function ok(x) { return typeof x === 'number' && isFinite(x); }
+  function floorStep(v, step) { return Math.floor(v / step + 1e-9) * step; }
+  function r2(v) { return Math.round(v * 100) / 100; }
+
+  /* Lot for gold. oz = ounces behind 1.00 lot in the money of the account (100 on a standard account, 1 on a cent or micro account). */
+  function lot(a) {
+    if (!(ok(a.balance) && a.balance > 0 && ok(a.riskPct) && a.riskPct > 0 && a.riskPct <= 100 && ok(a.stop) && a.stop > 0 && ok(a.oz) && a.oz > 0 &&
+          ok(a.minLot) && a.minLot > 0 && ok(a.step) && a.step > 0)) { return { err: 'input' }; }
+    var riskMoney = a.balance * a.riskPct / 100;
+    var perLot = a.stop * a.oz;                       /* loss of 1.00 lot at the stop */
+    var raw = riskMoney / perLot;
+    var lots = floorStep(raw, a.step);
+    lots = Math.round(lots * 1e6) / 1e6;
+    var tooSmall = lots < a.minLot - 1e-9;
+    var used = tooSmall ? a.minLot : lots;
+    var loss = used * perLot;
+    var o = { riskMoney: riskMoney, raw: raw, lots: used, tooSmall: tooSmall, loss: loss, lossPct: loss / a.balance * 100, perMin: a.minLot * perLot };
+    if (ok(a.price) && a.price > 0 && ok(a.leverage) && a.leverage > 0) { o.margin = used * a.oz * a.price / a.leverage; o.marginPct = o.margin / a.balance * 100; }
+    return o;
+  }
+
+  /* Best day rule. mode 'total': best day <= pct of the whole profit. mode 'target': best day <= pct of the profit target. */
+  function bestDay(a) {
+    if (!(ok(a.best) && a.best >= 0 && ok(a.total) && ok(a.pct) && a.pct > 0 && a.pct <= 100)) { return { err: 'input' }; }
+    var x = a.pct / 100, o = { mode: a.mode };
+    if (a.mode === 'target') {
+      if (!(ok(a.target) && a.target > 0)) { return { err: 'input' }; }
+      o.cap = x * a.target;                           /* the largest profit one day may show */
+      o.ok = a.best <= o.cap + 1e-9;
+      o.share = a.best / a.target * 100;
+      o.over = Math.max(0, a.best - o.cap);
+      o.leftToTarget = Math.max(0, a.target - a.total);
+      o.minDays = o.cap > 0 ? Math.ceil(o.leftToTarget / o.cap - 1e-9) : null;
+      return o;
+    }
+    if (a.best > 0 && a.total < a.best - 1e-9 && a.total <= 0) { o.share = null; } else { o.share = a.total > 0 ? a.best / a.total * 100 : null; }
+    o.needTotal = a.best / x;                         /* the whole profit at which the best day is exactly pct */
+    o.more = Math.max(0, o.needTotal - a.total);      /* still to earn, with no day above the best one */
+    o.ok = a.total > 0 && a.best <= x * a.total + 1e-9;
+    o.minDays = a.best > 0 ? Math.ceil(o.more / a.best - 1e-9) : 0;
+    o.dayCap = x >= 1 ? null : (o.ok ? x * a.total / (1 - x) : a.best);   /* the largest profit of one more day that does not break the rule or move it further away */
+    return o;
+  }
+
+  /* Cost of a gold trade: spread, commission, swap. swapMode 'money' = money per 1.00 lot per night, 'points' = points per night. */
+  function cost(a) {
+    if (!(ok(a.lots) && a.lots > 0 && ok(a.oz) && a.oz > 0 && ok(a.spread) && a.spread >= 0 && ok(a.commission) && a.commission >= 0 &&
+          ok(a.swap) && ok(a.nights) && a.nights >= 0 && ok(a.triple) && a.triple >= 0 && a.triple <= a.nights)) { return { err: 'input' }; }
+    var o = {};
+    o.spreadMoney = a.spread * a.oz * a.lots;
+    o.commMoney = a.commission * a.lots;
+    o.perOz = a.spread + a.commission / a.oz;         /* spread plus commission for one ounce */
+    o.entryExit = o.spreadMoney + o.commMoney;
+    var perNight = a.swapMode === 'points' ? a.swap * (ok(a.point) && a.point > 0 ? a.point : 0.01) * a.oz : a.swap;
+    o.swapNight = perNight * a.lots;                  /* minus = you pay */
+    o.swapMoney = o.swapNight * (a.nights + 2 * a.triple);
+    o.total = o.entryExit - o.swapMoney;              /* a cost is a positive number; a positive swap lowers it */
+    o.movePerOz = o.total / (a.oz * a.lots);          /* how far gold must move to pay for the trade */
+    if (ok(a.limit) && a.limit > 0) { o.withinLimit = o.perOz <= a.limit + 1e-9; }
+    if (ok(a.perYear) && a.perYear > 0) { o.year = o.total * a.perYear; }
+    return o;
+  }
+
+  /* Daily loss and overall loss of a prop account. */
+  function dailyLoss(a) {
+    if (!(ok(a.start) && a.start > 0 && ok(a.bal) && a.bal > 0 && ok(a.eq) && a.eq > 0 && ok(a.now) && a.now >= 0 &&
+          ok(a.dayPct) && a.dayPct >= 0 && a.dayPct < 100 && ok(a.allPct) && a.allPct >= 0 && a.allPct < 100)) { return { err: 'input' }; }
+    var ref = a.from === 'equity' ? a.eq : a.from === 'higher' ? Math.max(a.bal, a.eq) : a.bal;
+    var o = { ref: ref };
+    o.dayFloor = a.dayPct > 0 ? ref - a.dayPct / 100 * (a.share === 'day' ? ref : a.start) : null;
+    var peak = ok(a.peak) && a.peak > 0 ? Math.max(a.peak, a.start) : Math.max(a.start, a.bal, a.eq, a.now);   /* no peak typed in: the equity now can be the peak */
+    if (a.allPct > 0) {
+      if (a.mode === 'trail') { o.allFloor = peak - a.allPct / 100 * a.start; if (a.stop) { o.allFloor = Math.min(o.allFloor, a.start); } }
+      else if (a.mode === 'trailpct') { o.allFloor = peak * (1 - a.allPct / 100); if (a.stop) { o.allFloor = Math.min(o.allFloor, a.start); } }
+      else { o.allFloor = a.start * (1 - a.allPct / 100); }
+    } else { o.allFloor = null; }
+    o.dayLeft = o.dayFloor === null ? null : a.now - o.dayFloor;
+    o.allLeft = o.allFloor === null ? null : a.now - o.allFloor;
+    var c = [o.dayLeft, o.allLeft].filter(function (v) { return v !== null; });
+    o.left = c.length ? Math.min.apply(null, c) : null;
+    o.nearer = o.left === null ? 'none' : (o.dayLeft !== null && o.dayLeft === o.left ? 'day' : 'all');
+    o.lost = o.left !== null && o.left <= 0;
+    return o;
+  }
+
+  var api = { lot: lot, bestDay: bestDay, cost: cost, dailyLoss: dailyLoss, floorStep: floorStep, r2: r2 };
+
+  /* ----- the page: one form with class "calc" and data-calc="name" ----- */
+  /* A typed number: spaces are dropped, a comma is a decimal sign. "10,000" on the English page and "1,250,000" anywhere are thousands; "1.250,50" and "1,250.50" are read by the last sign. */
+  function parse(s, enThousands) {
+    var v = String(s).replace(/[\s\u00a0\u202f\u2009']/g, '').replace(/[\u2212\u2013]/g, '-');
+    if (v === '') { return NaN; }
+    var c = v.lastIndexOf(','), d = v.lastIndexOf('.');
+    if (c >= 0 && d >= 0) { v = c > d ? v.replace(/\./g, '').replace(',', '.') : v.replace(/,/g, ''); }
+    else if (c >= 0) {
+      if (/^-?[1-9]\d{0,2}(,\d{3}){2,}$/.test(v) || (enThousands && /^-?[1-9]\d{0,2},\d{3}$/.test(v))) { v = v.replace(/,/g, ''); }
+      else { v = v.replace(',', '.'); }
+    }
+    return /^-?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v) ? Number(v) : NaN;
+  }
+  function decimals(s) { var v = GSNum.ascii(s).replace(',', '.'), i = v.indexOf('.'); if (i < 0) { return 0; } v = v.replace(/0+$/, ''); return Math.max(0, Math.min(6, v.length - i - 1)); }
+  function num(f, n) { var e = f.elements[n]; if (!e) { return NaN; } return GSNum.read(e.value, f.getAttribute('data-num'), parse); }
+  function val(f, n) { var e = f.elements[n]; return e ? (e.type === 'checkbox' ? e.checked : e.value) : ''; }
+  function setup(f) {
+    var loc = f.getAttribute('data-loc') || 'en-US', kind = f.getAttribute('data-calc'), res = f.querySelector('.res');
+    function money(v, d) { return v.toLocaleString(loc, { minimumFractionDigits: d === undefined ? 2 : d, maximumFractionDigits: d === undefined ? 2 : d }); }
+    function out(k, t, cls) { var e = f.querySelector('[data-out="' + k + '"]'); if (e) { e.textContent = t; e.className = cls || ''; } }
+    function msg(k) { return f.getAttribute('data-m-' + k) || ''; }
+    function why(t) { var e = f.querySelector('.why'); if (e) { e.textContent = t; } }
+    function oz() { var s = val(f, 'acct'); return s === 'custom' ? num(f, 'oz') : Number(s); }
+    function run() {
+      var o, bad = false, dash = '—';
+      if (kind === 'lot') {
+        var c = f.querySelector('[data-show="custom"]'); if (c) { c.hidden = val(f, 'acct') !== 'custom'; }
+        o = api.lot({ balance: num(f, 'balance'), riskPct: num(f, 'risk'), stop: num(f, 'stop'), oz: oz(), minLot: num(f, 'minlot'), step: num(f, 'step'), price: num(f, 'price'), leverage: num(f, 'lev') });
+        if (o.err) { out('lots', dash); out('loss', dash); out('riskmoney', dash); out('raw', dash); out('margin', dash); why(msg('ask')); }
+        else {
+          var dl = Math.max(2, decimals(f.elements.step.value), decimals(f.elements.minlot.value));   /* a lot step of 0.001 needs three decimals: never round the lot up for the eye */
+          out('lots', money(o.lots, dl)); out('riskmoney', money(o.riskMoney)); out('raw', money(o.raw, dl + 1));
+          out('loss', money(o.loss) + ' (' + money(o.lossPct, 2) + '%)', o.tooSmall ? 'warn' : '');
+          out('margin', o.margin === undefined ? dash : money(o.margin) + ' (' + money(o.marginPct, 1) + '%)');
+          bad = o.tooSmall; why(o.tooSmall ? msg('small') : msg('fine'));
+        }
+      } else if (kind === 'bestday') {
+        var mode = val(f, 'mode'), t = f.querySelector('[data-show="target"]'); if (t) { t.hidden = mode !== 'target'; }
+        var ls = f.querySelectorAll('.res span[data-l1]'); for (var li = 0; li < ls.length; li++) { ls[li].textContent = ls[li].getAttribute(mode === 'target' ? 'data-l2' : 'data-l1'); }
+        o = api.bestDay({ mode: mode, best: num(f, 'bday'), total: num(f, 'total'), pct: num(f, 'pct'), target: num(f, 'target') });
+        if (o.err) { out('more', dash); out('share', dash); out('need', dash); out('days', dash); out('cap', dash); why(msg('ask')); }
+        else if (mode === 'target') {
+          out('more', money(o.over)); out('share', money(o.share, 1) + '%'); out('need', money(o.cap)); out('days', o.minDays === null ? dash : String(o.minDays)); out('cap', money(o.cap));
+          bad = !o.ok; why(o.ok ? msg('tok') : msg('tbad'));
+        } else {
+          out('more', money(o.more)); out('share', o.share === null ? dash : money(o.share, 1) + '%'); out('need', money(o.needTotal)); out('days', String(o.minDays));
+          out('cap', o.dayCap === null ? dash : money(o.dayCap));
+          bad = !o.ok; why(o.ok ? msg('ok') : (num(f, 'total') <= 0 ? msg('neg') : msg('bad')));
+        }
+      } else if (kind === 'cost') {
+        var cz = f.querySelector('[data-show="custom"]'); if (cz) { cz.hidden = val(f, 'acct') !== 'custom'; }
+        var sm = val(f, 'swapmode'), pp = f.querySelector('[data-show="points"]'); if (pp) { pp.hidden = sm !== 'points'; }
+        o = api.cost({ lots: num(f, 'lots'), oz: oz(), spread: num(f, 'spread'), commission: num(f, 'comm'), swap: num(f, 'swap'), swapMode: sm, point: num(f, 'point'), nights: num(f, 'nights'), triple: num(f, 'triple'), limit: num(f, 'limit'), perYear: num(f, 'peryear') });
+        if (o.err) { ['total', 'entry', 'peroz', 'swapm', 'move', 'year'].forEach(function (k) { out(k, dash); }); why(msg('ask')); }
+        else {
+          out('total', money(o.total)); out('entry', money(o.entryExit)); out('peroz', money(o.perOz, 3), o.withinLimit === false ? 'warn' : '');
+          out('swapm', money(o.swapMoney)); out('move', money(o.movePerOz, 2)); out('year', o.year === undefined ? dash : money(o.year));
+          bad = o.withinLimit === false; why(o.withinLimit === undefined ? '' : (o.withinLimit ? msg('in') : msg('over')));
+        }
+      } else if (kind === 'daily') {
+        o = api.dailyLoss({ start: num(f, 'start'), bal: num(f, 'bal'), eq: num(f, 'eq'), now: num(f, 'now'), peak: num(f, 'peak'), dayPct: num(f, 'daypct'), share: val(f, 'share'), from: val(f, 'from'), allPct: num(f, 'allpct'), mode: val(f, 'mode'), stop: val(f, 'stop') });
+        if (o.err) { ['left', 'ref', 'dayfloor', 'allfloor', 'dayleft', 'allleft'].forEach(function (k) { out(k, dash); }); why(msg('ask')); }
+        else {
+          var off = msg('off');
+          out('left', o.left === null ? off : money(Math.max(0, o.left))); out('ref', money(o.ref));
+          out('dayfloor', o.dayFloor === null ? off : money(o.dayFloor)); out('allfloor', o.allFloor === null ? off : money(o.allFloor));
+          out('dayleft', o.dayLeft === null ? off : money(o.dayLeft)); out('allleft', o.allLeft === null ? off : money(o.allLeft));
+          bad = o.lost; why(o.lost ? msg('lost') : o.nearer === 'day' ? msg('day') : o.nearer === 'all' ? msg('all') : msg('none'));
+        }
+      }
+      if (res) { res.className = 'res' + (bad ? ' bad' : ''); }
+    }
+    f.addEventListener('input', run); f.addEventListener('change', run); f.addEventListener('submit', function (e) { e.preventDefault(); });
+    run();
+  }
+  api.parse = parse; api.decimals = decimals;
+  if (typeof document === 'undefined') { return api; }
+  var forms = document.querySelectorAll('form.calc[data-calc]');
+  for (var i = 0; i < forms.length; i++) { setup(forms[i]); }
+  return api;
+})();
+if (typeof module !== 'undefined') { module.exports = GSCalc; }
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') { return; }
+  var fs = document.querySelectorAll('form.calc[data-calc]');
+  function wire(f) {
+    var res = f.querySelector('.res'), p = document.createElement('p'); p.className = 'readas'; p.hidden = true; if (res) { res.appendChild(p); }
+    function show() { var t = GSNum.notes(f); p.textContent = t; p.hidden = !t; }
+    f.addEventListener('input', show); f.addEventListener('change', show); show();
+  }
+  for (var i = 0; i < fs.length; i++) { wire(fs[i]); }
+})();
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114985504" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+</body>
+</html>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Sniper XAU: robô de ouro para MT5 com stop loss</title>
+<meta name="description" content="Golden Sniper XAU 3.76: robô para ouro (XAUUSD) no MT5. Stop loss em cada operação, sem grid e sem martingale. Testes por ano desde 2018, drawdown, riscos.">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="canonical" href="https://krechet233.github.io/golden-sniper-xau/pt/">
+<link rel="alternate" hreflang="en" href="https://krechet233.github.io/golden-sniper-xau/">
+<link rel="alternate" hreflang="ru" href="https://krechet233.github.io/golden-sniper-xau/ru/">
+<link rel="alternate" hreflang="es" href="https://krechet233.github.io/golden-sniper-xau/es/">
+<link rel="alternate" hreflang="pt" href="https://krechet233.github.io/golden-sniper-xau/pt/">
+<link rel="alternate" hreflang="de" href="https://krechet233.github.io/golden-sniper-xau/de/">
+<link rel="alternate" hreflang="ja" href="https://krechet233.github.io/golden-sniper-xau/ja/">
+<link rel="alternate" hreflang="x-default" href="https://krechet233.github.io/golden-sniper-xau/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="GkGVlupw5xRDSeHdCXt2VljLNlEgAF3JwBHw0sksedA">
+<meta name="yandex-verification" content="5253c084f110e14f">
+<link rel="preload" as="image" type="image/webp" href="../assets/gs376-panel_en.webp" fetchpriority="high">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golden Sniper XAU">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:url" content="https://krechet233.github.io/golden-sniper-xau/pt/">
+<meta property="og:title" content="Golden Sniper XAU: robô de ouro para MT5 com stop loss">
+<meta property="og:description" content="Stop loss em cada operação. Sem grid e sem martingale. Versão 3.76. Resultados do testador em dados históricos e os riscos, em números.">
+<meta property="og:image" content="https://krechet233.github.io/golden-sniper-xau/assets/og-image-376.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Golden Sniper XAU, um Expert Advisor de MT5 para ouro. Stop loss em cada operação, sem grid e sem martingale.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Golden Sniper XAU: robô de ouro para MT5 com stop loss">
+<meta name="twitter:description" content="Stop loss em cada operação. Sem grid e sem martingale. Versão 3.76. Resultados do testador em dados históricos e os riscos, em números.">
+<meta name="twitter:image" content="https://krechet233.github.io/golden-sniper-xau/assets/og-image-376.png">
+<meta name="theme-color" content="#0b0e13">
+<style>
+:root{
+  --bg:#0b0e13; --bg2:#10151c; --card:#141a22; --card2:#18202a; --line:#242e3a;
+  --text:#eaeef3; --muted:#9aa8b6; --gold:#d8b04a; --gold2:#f0d27a; --green:#3ec98a; --red:#e0626a;
+  --radius:16px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+section{padding:76px 0}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.4vw,2.35rem);margin-bottom:12px}
+h3{font-size:1.1rem;margin-bottom:6px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:62ch;margin:0 0 6px}
+.gold-text{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#a98521);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,14,19,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--text)}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand:hover{text-decoration:none}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.92rem}
+.nav ul a{color:var(--muted)}
+.nav ul a:hover{color:var(--text);text-decoration:none}
+.lang{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--gold2)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:.97rem;border:1px solid var(--line);color:var(--text);background:var(--card);transition:.15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px);border-color:#3a4757}
+.btn.primary{background:linear-gradient(180deg,#f0d27a,#c9a032);color:#16120a;border-color:transparent;box-shadow:0 8px 28px rgba(216,176,74,.22)}
+.btn.primary:hover{box-shadow:0 10px 34px rgba(216,176,74,.34)}
+.hero{padding:64px 0 54px;background:
+  radial-gradient(900px 480px at 82% -10%,rgba(216,176,74,.16),transparent 60%),
+  radial-gradient(700px 400px at -10% 30%,rgba(62,201,138,.06),transparent 60%)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(380px,.8fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem);font-weight:900}
+.hero .tagline{font-size:clamp(1.12rem,2vw,1.4rem);margin:18px 0 0;max-width:34ch}
+.hero .sub{color:var(--muted);margin:12px 0 0;max-width:52ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pill{border:1px solid var(--line);background:rgba(20,26,34,.8);border-radius:999px;padding:6px 13px;font-size:.84rem;color:var(--text)}
+.pill b{color:var(--gold2);font-weight:700}
+.shot{position:relative}
+.shot .frame{border:1px solid rgba(216,176,74,.5);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(216,176,74,.05)}
+.shot .frame img{width:100%;height:auto}
+.shot .cap{font-size:.78rem;color:var(--muted);margin-top:10px;text-align:center}
+.hero .shot .frame{max-width:420px;margin:0 auto}
+.strip{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.strip .row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat b{display:block;font-size:1.35rem;color:var(--gold2)}
+.stat span{color:var(--muted);font-size:.88rem}
+.namecheck{display:flex;gap:16px;align-items:flex-start;border:1px solid rgba(216,176,74,.4);background:linear-gradient(180deg,rgba(216,176,74,.08),rgba(216,176,74,.02));border-radius:var(--radius);padding:20px 22px}
+.namecheck .ic{flex:0 0 38px;height:38px;border-radius:10px;background:rgba(216,176,74,.16);color:var(--gold2);display:grid;place-items:center;font-weight:900}
+.namecheck p{margin:4px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .ico{width:40px;height:40px;border-radius:10px;background:rgba(216,176,74,.12);border:1px solid rgba(216,176,74,.3);display:grid;place-items:center;color:var(--gold2);font-weight:800;margin-bottom:14px}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.card.new{border-color:rgba(62,201,138,.4)}
+.badge{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#07140d;background:var(--green);border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.dash{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dash .grid{display:grid;grid-template-columns:minmax(380px,430px) 1fr;gap:40px;align-items:start;margin-top:26px}
+.dash .panel .frame{max-width:430px;margin:0 auto}
+.dash .panel img{border-radius:12px;width:100%;height:auto}
+.dash .side .checks{grid-template-columns:1fr;margin-top:0}
+.dash .wide{margin-top:34px}
+.dash .wide .frame{max-width:1000px;margin:0 auto}
+.dash .wide a.zoom{display:block;cursor:zoom-in;position:relative}
+.dash .wide a.zoom:after{content:"Click to enlarge";position:absolute;right:12px;bottom:12px;background:rgba(7,20,13,.85);color:var(--gold2);border:1px solid rgba(216,176,74,.5);border-radius:999px;padding:4px 12px;font-size:.78rem}
+html[data-lang=ru] .dash .wide a.zoom:after{content:"Нажмите, чтобы увеличить"}
+.dtabs{display:inline-flex;gap:0;margin-top:18px;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.dtabs button{background:transparent;color:var(--muted);border:0;padding:7px 18px;font:inherit;font-size:.86rem;cursor:pointer}
+.dtabs button[aria-pressed=true]{background:rgba(216,176,74,.16);color:var(--gold2);font-weight:700}
+html[data-lang=en] .l-ru,html[data-lang=ru] .l-en{display:none!important}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,6,5,.94);display:none;overflow:auto;cursor:zoom-out;padding:18px}
+.lb.on{display:block}
+.lb img{max-width:none;width:min(2000px,100%);margin:0 auto;border-radius:6px}
+.lb .x{position:fixed;right:18px;top:12px;color:#fff;font-size:2rem;line-height:1}
+.checks{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 36px}
+.checks li{display:flex;gap:10px;color:var(--muted);font-size:.96rem}
+.checks li:before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px}
+.bt-note{border-left:3px solid var(--gold);padding:10px 16px;background:rgba(216,176,74,.06);color:var(--text);border-radius:0 10px 10px 0;margin:22px 0 0;font-size:.95rem}
+.tbl{width:100%;border-collapse:collapse;margin-top:24px;font-size:.96rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--card2)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.num{font-variant-numeric:tabular-nums;font-weight:700}
+.pos{color:var(--green)}
+.scroll{overflow-x:auto}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.bar-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.bar-card h3{font-size:.95rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.bar-row{margin:12px 0}
+.bar-row .lab{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:6px}
+.bar-row .lab span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.track{height:12px;border-radius:999px;background:#0e131a;border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;border-radius:999px}
+.fill.g{background:linear-gradient(90deg,#2a9f6c,var(--green))}
+.fill.y{background:linear-gradient(90deg,#a98521,var(--gold2))}
+.bar-card .foot{font-size:.78rem;color:var(--muted);margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#f0d27a,#c9a032);color:#16120a;font-weight:900;display:grid;place-items:center}
+.step p{color:var(--muted);margin:0;font-size:.96rem}
+.price{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px}
+.price div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.price b{display:block;font-size:1.25rem;color:var(--gold2)}
+.price span{color:var(--muted);font-size:.84rem}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.tool .free{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.1em;color:var(--gold2);border:1px solid rgba(216,176,74,.45);border-radius:6px;padding:2px 7px;margin-bottom:10px}
+.tool p{color:var(--muted);margin:6px 0 12px;font-size:.96rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 18px}
+summary{cursor:pointer;padding:16px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold2);font-size:1.3rem;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin:0 0 16px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.counter{display:block;margin-top:12px;width:max-content;line-height:0}
+.counter img{height:20px;width:auto;display:block;opacity:.92}
+.counter:hover{text-decoration:none}
+.counter:hover img{opacity:1}
+.ru{background:var(--bg2);border-top:1px solid var(--line)}
+.ru .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.ru p{color:var(--muted)}
+.ru .card p{color:var(--muted)}
+.risk{border:1px solid rgba(224,98,106,.4);background:rgba(224,98,106,.06);border-radius:var(--radius);padding:20px 22px;color:var(--text);font-size:.95rem}
+.risk b{color:#ff9aa1}
+footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--muted);font-size:.86rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+@media (max-width:900px){
+  section{padding:56px 0}
+  .hero .grid,.dash .grid{grid-template-columns:1fr}
+  .dash .panel .frame{max-width:430px}
+  .cards,.steps,.tools,.bars,.ru .cols,.checks{grid-template-columns:1fr}
+  .strip .row{grid-template-columns:1fr 1fr}
+  .nav ul{display:none}
+  .hero{padding-top:38px}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .btn{width:100%;justify-content:center}
+  .tbl th,.tbl td{padding:10px 6px;font-size:.8rem}
+  .tbl th{letter-spacing:0;font-size:.68rem}
+  .namecheck{flex-direction:column}
+}
+.btn.big{padding:15px 26px;font-size:1.08rem}
+.buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.buy-card{display:flex;flex-direction:column}
+.buy-card .btns{margin-top:auto;padding-top:18px}
+@media (max-width:900px){.buy-grid{grid-template-columns:1fr}}
+section{scroll-margin-top:76px}
+section.tight{padding:40px 0}
+#top{position:absolute;top:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#16120a;padding:8px 14px;border-radius:0 0 8px 0;font-weight:700;z-index:200}
+.skip:focus{left:0}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px;border-radius:6px}
+.nav nav{display:flex;flex:1;justify-content:center;min-width:0}
+.nav .lang{order:3;white-space:nowrap}
+.nav .lang:hover{text-decoration:none;border-color:var(--gold)}
+.hero .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero .shot .frame{max-width:none}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.2rem)}
+.h3{font-size:1.1rem;margin-bottom:6px;letter-spacing:-.01em}
+.namecheck .ic{width:38px}
+.namecheck p+p{margin-top:10px}
+.namecheck p b{color:var(--text)}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card h3 .badge{margin-left:6px}
+.checks.one{grid-template-columns:1fr;margin-top:16px}
+.checks.wide-list{max-width:92ch;margin-top:22px}
+.checks li b{color:var(--text)}
+.checks li{display:block;position:relative;padding-left:20px}
+.checks li:before{position:absolute;left:0;top:0;width:8px}
+.note{color:var(--muted);font-size:.92rem;margin:14px 0 0;max-width:92ch}
+.sub-h{margin:34px 0 0;font-size:1.15rem}
+.tbl caption{caption-side:top;text-align:left;color:var(--muted);font-size:.86rem;padding:12px 16px;background:var(--card2);border-bottom:1px solid var(--line)}
+.tbl th[scope=row]{font-size:.96rem;letter-spacing:0;text-transform:none;color:var(--text);background:transparent;font-weight:700}
+.tbl tr.hl th,.tbl tr.hl td{background:rgba(216,176,74,.08)}
+.tbl td.num,.tbl th[scope=row]{white-space:nowrap}
+.tbl tbody tr:last-child th{border-bottom:0}
+.neg{color:var(--red)}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.figs.single{grid-template-columns:1fr;max-width:1000px}
+.fig{margin:0}
+.fig a.zoom{display:block;cursor:zoom-in;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d1117}
+.fig a.zoom:hover{border-color:rgba(216,176,74,.5)}
+.fig img{width:100%;height:auto}
+.fig video{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#0d1117}
+.fig figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
+.hero .frame a.zoom{display:block;cursor:zoom-in}
+.buy-card{max-width:760px;margin-top:22px}
+.buy-card p{margin:0 0 4px}
+.steps{margin-top:36px}
+.lb{-webkit-overflow-scrolling:touch}
+.lb .x{cursor:pointer;background:none;border:0;padding:4px 10px}
+footer a{color:var(--gold2)}
+@media (max-width:1120px){
+  .nav .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:0;gap:0 12px}
+  .nav .lang{order:2}
+  .nav nav{order:3;flex:0 0 100%;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -22px;padding:0 22px}
+  .nav nav::-webkit-scrollbar{display:none}
+  .nav ul{display:flex;gap:20px;white-space:nowrap;padding:10px 0 11px}
+  .nav ul a{display:block;padding:4px 0}
+  section{scroll-margin-top:104px}
+}
+@media (max-width:900px){
+  .hero .grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .figs{grid-template-columns:1fr}
+  section.tight{padding:30px 0}
+}
+@media (max-width:480px){
+  .nav nav{margin:0 -16px;padding:0 16px}
+  .hero h1{font-size:2.3rem}
+  .namecheck{padding:16px}
+  .pill{font-size:.8rem}
+  .lb{padding:8px}
+  .lb img{width:auto;max-width:none;height:auto;min-width:900px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+  .btn:hover{transform:none}
+}
+@media print{
+  .nav,.lb,.btns,.counter{display:none!important}
+  body{background:#fff;color:#000}
+  details>p{display:block}
+}
+.olist{margin:22px 0 0;padding-left:24px;color:var(--muted);max-width:92ch}
+.olist li{margin:10px 0;padding-left:4px}
+.olist li::marker{color:var(--gold2);font-weight:800}
+.olist li b{color:var(--text)}
+.sticky-buy{display:none}
+@media (max-width:700px){
+  .sticky-buy{display:flex;position:fixed;left:12px;right:12px;bottom:10px;z-index:30;justify-content:center;padding:13px;border-radius:12px;font-weight:800;background:linear-gradient(180deg,#f0d27a,#c9a032);color:#16120a;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+  .sticky-buy:hover{text-decoration:none}
+  .sticky-buy.off{opacity:0;visibility:hidden}
+  body{padding-bottom:72px}
+}
+@media print{.sticky-buy{display:none!important}}
+.buy-card .note{margin-top:16px}
+html{color-scheme:dark}
+.nav ul{white-space:nowrap;gap:20px}
+.nav .wrap{gap:0 18px}
+.brand{white-space:nowrap}
+.btn{text-align:center}
+.stat b{line-height:1.25;margin-bottom:4px}
+.badge,.tool .free{font-size:.75rem;letter-spacing:.06em}
+.card.new h3{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.card.new h3 .badge{margin-left:0}
+.dash+.dash{border-top:0}
+#faq h2{margin-bottom:20px}
+#update{padding-bottom:18px}
+.tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.checks a,.card p a,.step p a,.namecheck p a,details p a,.lead a,.note a,footer a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+footer a.counter{text-decoration:none;padding:4px 0}
+.hero .shot .frame.panel{max-width:430px}
+.frame.panel img{width:100%;height:auto}
+.nb{white-space:nowrap}
+.fig a.zoom{position:relative}
+.fig a.zoom:after{content:"+";content:"+" / "";position:absolute;right:8px;bottom:8px;width:26px;height:26px;border-radius:50%;background:rgba(11,14,19,.82);border:1px solid rgba(216,176,74,.6);color:var(--gold2);font:700 17px/24px system-ui,Arial,sans-serif;text-align:center}
+.scroll:focus-visible{outline:2px solid var(--gold2);outline-offset:2px;border-radius:var(--radius)}
+.frame a.zoom:focus-visible{outline-offset:-3px}
+.lb .x{width:48px;height:48px;padding:0;right:12px;top:8px;background:rgba(3,6,5,.7);border-radius:50%}
+@media (max-width:1120px){
+  .tbl th[scope=row]{white-space:normal}
+  .nav .wrap{gap:0 12px}
+  .nav nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+  .nav ul{padding-right:34px}
+}
+@media (max-width:900px){
+  .tools{grid-template-columns:1fr}
+  .tbl th,.tbl td{padding:12px 11px}
+  .tbl.per th:first-child{width:36%}
+}
+@media (max-width:700px){
+  .nav .wrap{padding-top:8px}
+  .nav ul{padding-top:5px;padding-bottom:7px}
+  section{scroll-margin-top:92px}
+  .stat b{font-size:1.15rem}
+  .tbl caption{padding:10px;font-size:.82rem}
+  .tbl th,.tbl td,.tbl th[scope=row]{padding:10px 3px;font-size:.8rem}
+  .tbl thead th{font-size:.75rem;letter-spacing:0;text-transform:none;line-height:1.25;vertical-align:bottom}
+  .tbl tr>:first-child{padding-left:10px}
+  .tbl tr>:last-child{padding-right:8px}
+  .tbl td.num{letter-spacing:-.01em}
+  .tbl:not(.per){table-layout:fixed}
+  .scroll{margin:0 -10px}
+  .tbl:not(.per) th:nth-child(1){width:18%}
+  .tbl:not(.per) th:nth-child(2){width:20.5%}
+  .tbl:not(.per) th:nth-child(3){width:14%}
+  .tbl:not(.per) th:nth-child(4){width:10%}
+  .tbl:not(.per) th:nth-child(5){width:18.5%}
+  .tbl.per,.tbl.per thead,.tbl.per tbody{display:block}
+  .tbl.per tr{display:grid;grid-template-columns:1.25fr .95fr .75fr 1.2fr 1.15fr;border-bottom:1px solid var(--line)}
+  .tbl.per tbody tr:last-child{border-bottom:0}
+  .tbl.per tr>*{border-bottom:0;padding:2px 3px 10px;background:transparent}
+  .tbl.per thead tr{background:var(--card2)}
+  .tbl.per thead th{display:flex;align-items:flex-end}
+  .tbl.per tr>:first-child{grid-column:1/-1;width:auto;padding:10px 10px 2px}
+  .tbl.per tr>:nth-child(2){padding-left:10px}
+}
+@media (max-width:480px){
+  .price{flex-direction:column;gap:8px}
+  .price div{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px}
+}
+@media (max-width:389px){
+  .nav .lang span{display:none}
+  .eyebrow{letter-spacing:.1em}
+  .tbl th,.tbl td,.tbl th[scope=row]{padding-left:2px;padding-right:2px;font-size:.76rem}
+  .tbl thead th{font-size:.72rem}
+  .tbl tr>:first-child{padding-left:8px}
+  .tbl tr>:last-child{padding-right:5px}
+}
+@media (max-height:480px) and (max-width:1120px){.nav{position:static}section{scroll-margin-top:12px}}
+@media print{
+  :root{--bg:#fff;--bg2:#fff;--card:#fff;--card2:#fff;--line:#bbb;--text:#000;--muted:#333;--gold:#6b5000;--gold2:#6b5000;--green:#0a5c34}
+  html{color-scheme:light}
+  .gold-text{background:none;color:#000}
+  .fig a.zoom:after{display:none}
+  .risk b{color:#900}
+  .pill,.hero,.namecheck,.risk{background:none}
+  .fig,.card,.step,.tool,.price div,details,tr{break-inside:avoid}
+  h2,h3,.eyebrow{break-after:avoid}
+  .badge{background:none;color:var(--green);border:1px solid}
+  summary:after{display:none}
+  details::details-content{content-visibility:visible;display:block}
+}
+.ghero{padding:34px 0 38px;background:radial-gradient(900px 420px at 82% -10%,rgba(216,176,74,.14),transparent 60%)}
+.ghero h1{font-size:clamp(1.85rem,4.4vw,3rem);font-weight:900;max-width:24ch;line-height:1.1}
+.ghero .lead{font-size:1.1rem;max-width:72ch;color:var(--text);margin:18px 0 0}
+.ghero .meta{color:var(--muted);font-size:.84rem;margin:14px 0 0}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;list-style:none;margin:0 0 20px;padding:0;font-size:.84rem;color:var(--muted)}
+.crumbs li+li:before{content:"›";content:"›" / "";margin-right:8px;color:#5a6878}
+.crumbs a{color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.nav ul a[aria-current]{color:var(--gold2)}
+section.art{padding:44px 0}
+.art h2{font-size:clamp(1.4rem,2.6vw,1.85rem);max-width:30ch}
+.art h3{margin-top:28px;font-size:1.1rem;line-height:1.3;max-width:70ch}
+.art p{margin:14px 0 0;color:#c3ced9;max-width:76ch}
+.art p b,.art li b,.art td b{color:var(--text)}
+.art p a,.art li a,.art td a,.cta a,.morelist a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.art .olist,.art .checks.wide-list{max-width:80ch;color:#c3ced9}
+.art .checks li{color:#c3ced9}
+.art .checks.one{margin-top:18px}
+.art .note{margin-top:16px}
+.art details p{color:#c3ced9}
+.art h2+details{margin-top:20px}
+.gt{width:100%;border-collapse:collapse;margin-top:22px;font-size:.94rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.gt th,.gt td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.gt thead th{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--card2);vertical-align:bottom}
+.gt tbody th{color:var(--text);font-weight:700}
+.gt td{color:#c3ced9}
+.gt tbody tr:last-child th,.gt tbody tr:last-child td{border-bottom:0}
+.gt .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gt thead th.num{white-space:normal}
+.gt td.num{color:var(--text);font-weight:700}
+.gt.seg td.net{color:var(--green)}
+.gt tr.loss th,.gt tr.loss td{background:rgba(224,98,106,.13)}
+.gt.seg tr.loss td.net,.gt td.neg{color:var(--red)}
+.gt tr.sum th,.gt tr.sum td{background:rgba(216,176,74,.09);color:var(--text);font-weight:700}
+.gt .tag{display:inline-block;margin-left:8px;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#ffb3b8;border:1px solid rgba(224,98,106,.6);border-radius:6px;padding:0 6px;vertical-align:middle}
+.gt caption{caption-side:top;text-align:left;color:var(--muted);font-size:.86rem;padding:12px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chart{margin:24px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px 12px}
+.chart{max-width:900px}
+.chart svg{width:100%;height:auto;display:block}
+.chart figcaption{font-size:.84rem;color:var(--muted);margin-top:8px}
+.art.more{border-top:1px solid var(--line)}
+.cta{border:1px solid rgba(216,176,74,.4);background:linear-gradient(180deg,rgba(216,176,74,.08),rgba(216,176,74,.02));border-radius:var(--radius);padding:20px 22px;color:var(--text);max-width:860px}
+.more-h{margin-top:30px}
+.morelist{margin:10px 0 28px;padding-left:20px;color:var(--muted);max-width:80ch}
+.morelist li{margin:6px 0}
+@media (max-width:700px){
+  section.art{padding:34px 0}
+  .ghero{padding:24px 0 30px}
+  .gt.stack{display:block;border-radius:12px}
+  .gt.stack thead{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .gt.stack tbody,.gt.stack tr,.gt.stack th,.gt.stack td{display:block}
+  .gt.stack tr{border-bottom:1px solid var(--line);padding:10px 0}
+  .gt.stack tbody tr:last-child{border-bottom:0}
+  .gt.stack th,.gt.stack td{border:0;padding:3px 14px}
+  .gt.stack td[data-th]:before{content:attr(data-th);display:block;color:var(--muted);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;margin-top:6px}
+  .gt:not(.stack){font-size:.82rem}
+  .gt:not(.stack) th,.gt:not(.stack) td{padding:9px 6px}
+  .gt:not(.stack) thead th{font-size:.7rem;letter-spacing:0;text-transform:none}
+  .gt:not(.stack) tr>:first-child{padding-left:10px}
+  .gt:not(.stack) tr>:last-child{padding-right:10px}
+  .gt .tag{margin-left:4px;font-size:.66rem;padding:0 4px}
+  .cta{padding:16px}
+}
+@media (max-width:560px){
+  .gt .opt{display:none}
+  .gt:not(.stack) thead th{hyphens:auto;overflow-wrap:anywhere}
+}
+@media (max-width:389px){
+  .gt:not(.stack){font-size:.76rem}
+  .gt:not(.stack) th,.gt:not(.stack) td{padding:8px 4px}
+}
+@media print{.crumbs,.morelist,.more-h{display:none}}
+.phone-note{display:none}
+@media (max-width:560px){.phone-note{display:block}}
+@media (max-width:700px){.chart svg text{font-size:21px}.chart svg text.y17{display:none}.chart{padding:12px 8px 10px}}
+.calc{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 18px}
+.calc label{display:flex;flex-direction:column;justify-content:flex-end;font-size:.84rem;color:var(--muted)}
+.calc .full{grid-column:1/-1}
+.calc input,.calc select{display:block;width:100%;margin-top:6px;padding:11px 12px;font:inherit;font-size:1rem;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:10px;min-height:46px}
+.calc input:focus,.calc select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.calc .chk{flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;color:var(--text);font-size:.94rem}
+.calc .chk input{flex:0 0 22px;width:22px;height:22px;min-height:0;margin:0;accent-color:var(--gold)}
+.calc .res{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.calc .res .big{grid-column:1/-1}
+.calc .res b{display:block;font-size:1.25rem;color:var(--text);font-variant-numeric:tabular-nums;margin-top:3px}
+.calc .res .big b{font-size:clamp(1.7rem,5vw,2.5rem);color:var(--green);line-height:1.15}
+.calc .res.bad .big b{color:var(--red)}
+.calc .res span{font-size:.84rem;color:var(--muted)}
+.calc .res .why{grid-column:1/-1;color:#c3ced9;font-size:.94rem;margin:0}
+.gt td .n{display:block;color:var(--muted);font-size:.84rem}
+@media (min-width:1000px){.nav ul{gap:16px}.nav ul a{font-size:.88rem;white-space:nowrap}}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lead.wide{max-width:92ch}
+.chart{margin:24px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px 12px;max-width:900px}
+.chart.yrs{max-width:640px}
+.gt td.pos,.tbl td.pos{color:var(--green)}
+.step p{margin:0}
+.glist{margin-top:14px}
+a.gcard{display:block;color:var(--text)}
+a.gcard:hover{text-decoration:none;border-color:rgba(216,176,74,.5)}
+a.gcard h3{color:var(--gold2);font-size:1.02rem;line-height:1.3}
+a.gcard p{color:var(--muted);margin:6px 0 0;font-size:.92rem}
+#guides .sub-h{margin-top:28px}
+.calc .hint{grid-column:1/-1;margin:0;color:var(--muted);font-size:.86rem}
+.calc .res b.warn{color:var(--red)}
+.calc input:invalid{border-color:var(--red)}
+.eabox{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:18px 20px;max-width:860px;color:#c3ced9;font-size:.95rem}
+.eabox b{color:var(--text)}
+@media (max-width:900px){.cards.two{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .tbl.d5{table-layout:auto}
+  .tbl.d5 th:nth-child(n){width:auto}
+  .chart.yrs svg text{font-size:23px}
+}
+.calc [hidden]{display:none!important}
+@media (max-width:560px){.gt:not(.stack) thead th{hyphens:manual;overflow-wrap:normal;word-break:normal}}
+</style>
+<style>
+.nav .langs{order:3;position:relative;font-size:.82rem;background:none;border:0;border-radius:0;margin:0;padding:0}
+.nav .langs summary{display:block;list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--gold2);font-weight:400;white-space:nowrap;user-select:none}
+.nav .langs summary:after,.nav .langs[open] summary:after{content:"";display:inline-block;margin-left:7px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:middle;font-size:0;line-height:0}
+.nav .langs[open] summary,.nav .langs summary:hover{border-color:var(--gold)}
+.nav .langs ul{display:block;position:absolute;right:0;top:calc(100% + 8px);z-index:30;margin:0;padding:6px;list-style:none;min-width:158px;font-size:.95rem;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.nav .langs ul a,.nav .langs li span{display:block;padding:9px 12px;border-radius:8px;color:var(--text)}
+.nav .langs ul a:hover{background:var(--card2);color:var(--text);text-decoration:none}
+.nav .langs li[aria-current] span{color:var(--gold2);font-weight:700}
+@media (max-width:1120px){.nav .langs{order:2}}
+</style>
+<style>
+.calc .res .readas{grid-column:1/-1;margin:0;padding:10px 12px;border:1px solid var(--gold);border-radius:10px;color:var(--gold2);font-size:.94rem}
+html[lang=ja] body{font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif;line-break:strict}
+html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3{letter-spacing:0;line-height:1.3}
+html[lang=ja] .eyebrow{letter-spacing:.08em}
+html[lang=de] h1,html[lang=de] h2,html[lang=de] .calc label{hyphens:auto;overflow-wrap:break-word}
+html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] summary,html[lang=ja] .gcard h3{word-break:auto-phrase}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Golden Sniper XAU","alternateName":["Golden Sniper XAU EA","GoldenSniperXAU"],"url":"https://krechet233.github.io/golden-sniper-xau/","inLanguage":["en","ru","es","pt","de","ja"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Golden Sniper XAU","alternateName":"Golden Sniper XAU Expert Advisor","softwareVersion":"3.76","applicationCategory":"FinanceApplication","applicationSubCategory":"MetaTrader 5 Expert Advisor","operatingSystem":"Windows (MetaTrader 5)","inLanguage":"pt","description":"Golden Sniper XAU é um robô para ouro (XAUUSD) no MT5: um Expert Advisor (EA) que opera de forma automática. Stop loss em cada operação, sem grid e sem martingale.","url":"https://krechet233.github.io/golden-sniper-xau/pt/","image":"https://krechet233.github.io/golden-sniper-xau/assets/og-image-376.png","author":{"@type":"Person","name":"Pavel Polikarpov","alternateName":"krechet233","url":"https://www.mql5.com/pt/users/krechet233/seller"},"offers":{"@type":"Offer","price":"100","priceCurrency":"USD","name":"Full license","url":"https://www.mql5.com/pt/market/product/207995","availability":"https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"pt","mainEntity":[{"@type":"Question","name":"Ele usa grid ou martingale?","acceptedAnswer":{"@type":"Answer","text":"É um EA sem grid e sem martingale: não há escada de ordens nem lote que cresce depois de uma perda. Muitas vezes há várias posições abertas ao mesmo tempo, no máximo 10 nos testes, cada uma com seu próprio stop loss."}},{"@type":"Question","name":"Como comprar ou alugar?","acceptedAnswer":{"@type":"Answer","text":"No MQL5 Market: aluguel por 30 USD por 3 meses ou 60 USD por 6 meses, ou licença completa por 100 USD. Teste antes a demo grátis no Testador de Estratégia."}},{"@type":"Question","name":"Onde posso tirar dúvidas?","acceptedAnswer":{"@type":"Answer","text":"Dúvidas sobre este robô para XAUUSD? Envie ao autor uma mensagem privada no MQL5, em inglês ou em russo; não é preciso comprar. A aba \"Discussão\" (\"Comments\") está aberta somente para quem comprou ou alugou o EA."}}]}</script>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114985504,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href*='/market/product/207995']");if(a){ym(114985504,"reachGoal","market_click");}},true);</script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#top"><img src="../assets/logo-64.png" alt="Golden Sniper XAU" width="32" height="32"><span>GOLDEN SNIPER <span class="gold-text">XAU</span></span></a><details class="langs"><summary aria-label="Idioma: Português"><span aria-hidden="true">PT</span></summary><ul><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="../es/" hreflang="es" lang="es">Español</a></li><li aria-current="true"><span lang="pt">Português</span></li><li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li></ul></details><nav aria-label="Seções"><ul><li><a href="#years">Resultados</a></li><li><a href="#demo">Demo grátis</a></li><li><a href="#what">O que ele faz</a></li><li><a href="#deposit">Depósito</a></li><li><a href="#risk">Riscos</a></li><li><a href="#buy">Preço</a></li><li><a href="#calc">Calculadoras</a></li><li><a href="#faq">Perguntas</a></li></ul></nav></div></header>
+<main id="main">
+<span id="top"></span>
+<section class="hero"><div class="wrap grid"><div>
+<div class="eyebrow">MetaTrader 5 · Expert Advisor · v3.76</div><h1>Golden Sniper <span class="gold-text">XAU</span></h1>
+<p class="tagline">Golden Sniper XAU é um robô para ouro (XAUUSD) no MT5: um Expert Advisor (EA) que opera de forma automática. Stop loss em cada operação, sem grid e sem martingale.</p><p class="sub">O maior drawdown nos testes anuais foi de 12.6%; ainda assim, você pode perder dinheiro.</p>
+<div class="btns"><a class="btn primary big" href="https://www.mql5.com/pt/market/product/207995" rel="noopener">Abrir no MQL5 Market</a><a class="btn" href="#years">Resultados do testador</a><a class="btn" href="#demo">Testar a demo grátis</a></div>
+<div class="pills"><span class="pill"><b>XAUUSD</b> · MT5 · hedge</span><span class="pill">a partir de <b>3 000 USD</b>, de preferência <b>10 000 USD</b></span><span class="pill">cerca de <b>275</b> operações por ano</span><span class="pill">licença <b>100 USD</b> · <b>30 USD</b> / 3 meses</span></div></div>
+<div class="shot"><div class="frame panel"><a class="zoom" href="../assets/gs376-01_dashboard_en_full.png" data-full="../assets/gs376-01_dashboard_en_full.png"><picture><source type="image/webp" srcset="../assets/gs376-panel_en.webp"><img src="../assets/gs376-panel_en.png" alt="O painel do Golden Sniper XAU no gráfico: estado do EA, resultado do dia e da semana, posições abertas, notícias e limites de perda" width="504" height="700" fetchpriority="high" decoding="async"></picture></a></div><div class="cap">O painel no gráfico (a imagem está em inglês). É um estado de exemplo, para ilustrar, e não um resultado de conta real; os valores também são exemplo. Toque ou clique na imagem para ver a versão grande, com explicações.</div></div>
+</div></section>
+<div class="strip"><div class="wrap row"><div class="stat"><b>Stop em cada operação</b><span>cada posição tem seu próprio stop loss</span></div><div class="stat"><b>Sem grid · sem martingale</b><span>o lote não cresce depois de uma perda</span></div><div class="stat"><b>Limites do dia e da semana</b><span>calculados pelo seu saldo, ou os seus</span></div><div class="stat"><b>Modo rigoroso</b><span>para mesa proprietária; vem desligado</span></div></div></div>
+<section id="years"><div class="wrap"><div class="eyebrow">Testador de Estratégia, ano a ano</div><h2>Golden Sniper XAU 3.76: nove testes anuais, <span style="white-space:nowrap">2018–2026</span></h2>
+<p class="lead">Todos os anos desde 2018 terminaram no lucro no Testador de Estratégia. Ticks reais, configurações padrão, alavancagem 1:100, cada ano recomeça com 10 000 USD:</p>
+<figure class="chart yrs"><svg viewBox="0 0 520 336" role="img" aria-label="Gráfico de barras: lucro de nove testes anuais separados do Golden Sniper XAU no Testador de Estratégia do MT5, de 2018 a 2026, cada um recomeçando com 10 000 USD. Resultados do testador em dados históricos, não uma promessa." xmlns="http://www.w3.org/2000/svg"><text x="66" y="29" text-anchor="end" font-size="16" fill="#9aa8b6">2018</text><rect x="76" y="12" width="4.8" height="22" rx="4" fill="#3ec98a"/><text x="88.8" y="29" font-size="16" font-weight="700" fill="#eaeef3">+871</text><text x="66" y="65" text-anchor="end" font-size="16" fill="#9aa8b6">2019</text><rect x="76" y="48" width="27.1" height="22" rx="4" fill="#3ec98a"/><text x="111.1" y="65" font-size="16" font-weight="700" fill="#eaeef3">+4 900</text><text x="66" y="101" text-anchor="end" font-size="16" fill="#9aa8b6">2020</text><rect x="76" y="84" width="88.5" height="22" rx="4" fill="#3ec98a"/><text x="172.5" y="101" font-size="16" font-weight="700" fill="#eaeef3">+16 001</text><text x="66" y="137" text-anchor="end" font-size="16" fill="#9aa8b6">2021</text><rect x="76" y="120" width="27.1" height="22" rx="4" fill="#3ec98a"/><text x="111.1" y="137" font-size="16" font-weight="700" fill="#eaeef3">+4 895</text><text x="66" y="173" text-anchor="end" font-size="16" fill="#9aa8b6">2022</text><rect x="76" y="156" width="11.1" height="22" rx="4" fill="#3ec98a"/><text x="95.1" y="173" font-size="16" font-weight="700" fill="#eaeef3">+2 012</text><text x="66" y="209" text-anchor="end" font-size="16" fill="#9aa8b6">2023</text><rect x="76" y="192" width="39.8" height="22" rx="4" fill="#3ec98a"/><text x="123.8" y="209" font-size="16" font-weight="700" fill="#eaeef3">+7 187</text><text x="66" y="245" text-anchor="end" font-size="16" fill="#9aa8b6">2024</text><rect x="76" y="228" width="107.2" height="22" rx="4" fill="#3ec98a"/><text x="191.2" y="245" font-size="16" font-weight="700" fill="#eaeef3">+19 370</text><text x="66" y="281" text-anchor="end" font-size="16" fill="#9aa8b6">2025</text><rect x="76" y="264" width="301.5" height="22" rx="4" fill="#3ec98a"/><text x="385.5" y="281" font-size="16" font-weight="700" fill="#eaeef3">+54 481</text><text x="66" y="317" text-anchor="end" font-size="16" fill="#9aa8b6">2026*</text><rect x="76" y="300" width="267.7" height="22" rx="4" fill="#3ec98a"/><text x="351.7" y="317" font-size="16" font-weight="700" fill="#eaeef3">+48 371</text></svg><figcaption>* 2026 até 12 de dezembro. Lucro de cada teste anual, em USD; cada ano recomeça com 10 000 USD. São nove testes separados, e não uma conta só. Resultados do testador em dados históricos, não uma promessa.</figcaption></figure>
+<div class="bt-note">Cerca de 65% desse lucro vem de 2025 e 2026. São resultados do testador em dados históricos, não uma promessa. O EA opera em levas: cerca de 275 operações por ano, cerca de 56% delas no lucro.</div>
+<p class="note">Os 28 testes de quatro meses por depósito, o nível de risco e as imagens com explicações estão na <a href="../" hreflang="en">página completa, em inglês</a>.</p>
+</div></section>
+<section id="demo" class="dash"><div class="wrap"><div class="eyebrow">Demo grátis</div><h2>Teste você mesmo: a demo grátis</h2><p class="lead">Um robô trader para MT5 deve ser testado antes de pagar. Na página do MQL5 Market, clique em "Baixar demo grátis" e abra o MetaTrader 5. A demo funciona somente no Testador de Estratégia (Strategy Tester, Ctrl+R); em um gráfico ela não opera. Ela precisa de hedge (hedging): abra no terminal uma conta do tipo hedge ou escolha hedge nas configurações de negociação do testador. Em uma conta netting só uma parte das entradas funciona.</p>
+<ol class="olist"><li>Testador: Expert Advisor Golden Sniper XAU; ativo: o ouro da sua corretora; timeframe H1; depósito de 10 000 USD; alavancagem 1:100. Deixe as configurações como estão.</li><li>Datas: 01.01.2026–12.12.2026.</li><li>Modelagem: "OHLC por 1 minuto" ("1 minute OHLC", rápido) ou "Cada tick é baseado em um tick real" ("Every tick based on real ticks", mais preciso). Não use "Somente Abertura de Preços" ("Open prices only"): nesse modo não haverá operações. A primeira execução demora mais: o testador carrega também EURUSD, USDJPY e AUDUSD. Nenhuma operação? O diário do testador ("Journal") mostra o motivo.</li><li>Compare. Nosso resultado nestas datas com ticks reais: 246 operações, lucro de +48 371 USD, drawdown de equity de 12.6%. O seu será diferente: cada corretora tem suas próprias cotações, seu spread, seu swap e seu horário do servidor. Para testar com um lote fixo de 0.01, digite 0.01 em "Maximum lot" (lote máximo): nenhuma operação será maior.</li></ol>
+<div class="btns"><a class="btn primary" href="https://www.mql5.com/pt/market/product/207995" rel="noopener">Baixar a demo no MQL5 Market</a></div></div></section>
+<section id="what"><div class="wrap"><div class="eyebrow">O que ele faz</div><h2>Um robô de ouro com stop loss em cada operação</h2><ul class="checks one wide-list"><li>Este EA de ouro opera rompimentos de níveis de preço importantes, entradas a favor da tendência e reversões. Compras e vendas seguem regras diferentes. Não é um scalper de ouro, está mais perto do swing trading: algumas operações duram vários dias.</li><li>É um EA sem grid e sem martingale: não há escada de ordens nem lote que cresce depois de uma perda. Muitas vezes há várias posições abertas ao mesmo tempo, no máximo 10 nos testes, cada uma com seu próprio stop loss. Uma compra e uma venda podem ficar abertas ao mesmo tempo, porque compras e vendas seguem regras diferentes; no modo rigoroso isso é proibido por padrão. A gestão de risco é automática: o teto do lote, o risco por operação e os limites de perda diária e semanal são calculados a partir do seu saldo e da volatilidade do ouro ("0 = automatic", ou seja, automático). Um filtro de notícias segura parte das entradas perto de notícias importantes dos EUA.</li></ul></div></section>
+<section id="deposit" class="dash"><div class="wrap"><div class="eyebrow">Conta e depósito</div><h2>Conta e depósito</h2><ul class="checks one wide-list"><li>Conta: hedge (hedging). Depósito: a partir de 3 000 USD, de preferência a partir de 10 000 USD; abaixo de 1 500 USD, só uma conta cent. Conta de mesa proprietária: o modo rigoroso vem desligado.</li><li>Este Gold EA precisa do MT5 e de uma conta hedge (hedging): ouro XAUUSD, lote mínimo 0.01. É um robô forex para um único mercado: opera ouro e não pares de moedas. Recomendamos 10 000 USD ou mais. A partir de 3 000 USD funciona: o drawdown no testador é de até 10.7%, e de até 15.3% com outros meses de início. Com 1 500 USD chega a 15.0%. Abaixo disso não aconselhamos: um lote de 0.01 é grande demais para uma conta assim. Com 600 USD, o drawdown no testador chegou a 26.9%.</li><li>Menos de 1 500 USD? Escolha uma conta cent ou micro em que uma operação de 0.01 lote ganhe 1 centavo, e não 1 dólar, quando o ouro se move 1 USD: nela, 100 USD operam como 10 000 USD, mas em centavos (verificado apenas no testador). Spread e comissão, juntos: no máximo 0.30 USD por onça. Verifique o swap: a taxa por cada noite em que uma operação fica aberta.</li><li>Alavancagem a partir de 1:30. O terminal precisa ficar ligado o tempo todo: em um computador ou em uma VPS.</li></ul>
+<p class="note">Faça a conta para o seu depósito: <a href="calculadora-lote-ouro/">calculadora de lote para ouro</a> · <a href="calculadora-spread-swap-ouro/">spread e swap do ouro em dinheiro</a>.</p></div></section>
+<section id="risk"><div class="wrap"><div class="eyebrow">Riscos</div><h2>O que saber antes de começar</h2><ul class="checks one wide-list"><li>Você pode perder dinheiro; haverá semanas e meses de prejuízo. Metade dos 28 testes rendeu menos de 1 700 USD cada um e 1 fechou no prejuízo; cerca de 57% do lucro desses testes vem de 2025 e 2026.</li><li>Em conta real, os resultados costumam ser menores: na sua corretora, as cotações, o spread, o swap e o slippage são diferentes.</li><li>Cinco ou mais dias de negociação seguidos sem uma nova operação acontecem cerca de 10 vezes por ano. O robô de ouro está esperando um sinal; não é defeito. Em 2017–2019 o lucro foi pequeno. Em uma queda prolongada do ouro, o EA ganha menos. O EA foi desenvolvido com preços do ouro de 2017–2026, os mesmos anos dos testes desta página; não há resultados de anos anteriores. Em um teste que começa antes de 2017, parte das entradas fica fechada: a lista interna de notícias dos EUA começa em 2017.</li><li>Como teste de resistência, deslocamos todos os candles em 1, 5 e 15 minutos: o lucro foi em média 19% menor e o drawdown chegou a 15.6%. Use esses números como referência.</li><li>Uma perda pode ultrapassar o limite: o preço pode pular o stop em um gap, e ainda há swap e slippage.</li></ul>
+<p class="note"><b>Contas de mesa proprietária (prop firm).</b> Como robô para mesa proprietária (prop firm), no desafio ou em uma conta financiada, ele precisa do modo rigoroso: ligue-o antes da primeira operação e digite o seu próprio limite de drawdown total (0 = desligado). O modo rigoroso também tem um limite de perda diária e nunca mantém compras e vendas ao mesmo tempo. O EA não promete que você vai passar em um desafio (challenge).</p>
+<p class="note">Para contas de mesa proprietária: <a href="calculadora-perda-diaria-mesa-proprietaria/">calculadora de perda diária</a> · <a href="calculadora-regra-consistencia-melhor-dia/">calculadora da regra de consistência</a>.</p></div></section>
+<section id="buy" class="dash"><div class="wrap"><div class="eyebrow">Preço</div><h2>Comprar ou alugar no MQL5 Market</h2><div class="card buy-card"><p>Aluguel por 3 ou 6 meses, ou licença completa, na página do MQL5 Market. O pagamento, a licença e as atualizações passam pelo MQL5. Teste antes a demo grátis.</p><div class="price"><div><b>30 USD</b><span>aluguel · 3 meses</span></div><div><b>60 USD</b><span>aluguel · 6 meses</span></div><div><b>100 USD</b><span>licença completa</span></div></div>
+<div class="btns"><a class="btn primary" href="https://www.mql5.com/pt/market/product/207995" rel="noopener">Abrir no MQL5 Market</a></div></div>
+<div class="namecheck" style="margin-top:20px"><div class="ic">!</div><div><h3>Não confunda: é um Expert Advisor, não um indicador</h3><p>O Golden Sniper XAU é um <b>Expert Advisor</b>, que opera. <b>Não</b> é o indicador pago “Golden Sniper Mt5” (produto 114137 do MQL5 Market): esse é outro produto, de outro autor.</p></div></div></div></section>
+<section id="calc"><div class="wrap"><div class="eyebrow">Calculadoras</div><h2>Calculadoras grátis para operar ouro no MT5</h2><p class="lead">Cada uma responde a uma pergunta prática e serve mesmo sem o EA. Elas calculam no seu navegador e não enviam nada para lugar nenhum.</p><div class="tools glist"><a class="tool gcard" href="calculadora-lote-ouro/"><h3>Calculadora de lote para ouro (XAUUSD): conta padrão e cent</h3><p>Saldo, risco em % e stop em USD por onça dão o lote. Para contas padrão, cent e micro.</p></a><a class="tool gcard" href="calculadora-spread-swap-ouro/"><h3>Calculadora de spread e swap do ouro: o custo de uma operação de XAUUSD em dinheiro</h3><p>Quanto custa uma operação de ouro com o seu lote: spread por onça, comissão por lote e swap de cada noite.</p></a><a class="tool gcard" href="calculadora-regra-consistencia-melhor-dia/"><h3>Calculadora da regra de consistência (regra do melhor dia)</h3><p>Quanto falta ganhar para o seu melhor dia não passar de X% do lucro, e quanto um único dia pode render.</p></a><a class="tool gcard" href="calculadora-perda-diaria-mesa-proprietaria/"><h3>Calculadora de perda diária para mesa proprietária (prop firm)</h3><p>Quanto a conta ainda pode perder hoje? Digite a regra da sua empresa e veja os dois pisos.</p></a></div>
+<p class="note">Os guias (como fazer backtest no MT5, regras das mesas proprietárias, por que um EA não abre operações) por enquanto estão só <a href="../#guides" hreflang="en">em inglês</a>.</p></div></section>
+<section id="faq" class="dash"><div class="wrap"><div class="eyebrow">Perguntas</div><h2>Perguntas e respostas</h2>
+<details open><summary>Ele usa grid ou martingale?</summary><p>É um EA sem grid e sem martingale: não há escada de ordens nem lote que cresce depois de uma perda. Muitas vezes há várias posições abertas ao mesmo tempo, no máximo 10 nos testes, cada uma com seu próprio stop loss.</p></details>
+<details><summary>Como comprar ou alugar?</summary><p>No MQL5 Market: aluguel por 30 USD por 3 meses ou 60 USD por 6 meses, ou licença completa por 100 USD. Teste antes a demo grátis no Testador de Estratégia.</p></details>
+<details><summary>Onde posso tirar dúvidas?</summary><p>Dúvidas sobre este robô para XAUUSD? Envie ao autor uma mensagem privada no MQL5, em inglês ou em russo; não é preciso comprar. A aba "Discussão" ("Comments") está aberta somente para quem comprou ou alugou o EA.</p></details>
+</div></section>
+<section class="tight"><div class="wrap"><div class="risk"><b>Aviso de risco.</b> Ao operar ouro com alavancagem, você pode perder dinheiro. Todos os números desta página são resultados do testador em dados históricos, não uma promessa. Teste este robô para operar ouro primeiro no testador e, depois de comprar ou alugar, em uma conta demo. Use apenas dinheiro que você pode se permitir perder.</div></div></section>
+</main>
+<footer><div class="wrap row"><div><b>Golden Sniper XAU</b> · versão 3.76 · Expert Advisor de MT5 para ouro (XAUUSD)<br>Autor: Pavel Polikarpov (krechet233) · produto 207995 do MQL5 Market · <a href="../" hreflang="en" lang="en">English version</a>
+<a class="counter" href="https://hits.sh/krechet233.github.io/golden-sniper-xau/" rel="noopener" title="Estatísticas de visitas"><img src="https://hits.sh/krechet233.github.io/golden-sniper-xau.svg?view=today-total&amp;style=flat-square&amp;label=visits&amp;color=d8b04a&amp;labelColor=141a22" alt="Contador de visitas do site" height="20" loading="lazy" onerror="this.parentNode.style.display='none'"></a></div><div>Atualizado em 30/12/2026 · Não é o indicador “Golden Sniper Mt5” (produto 114137)<br>As visitas são contadas por Yandex Metrika e hits.sh.</div></div></footer>
+<a class="sticky-buy" href="https://www.mql5.com/pt/market/product/207995" rel="noopener">Abrir no MQL5 Market</a>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagem em tamanho real" hidden><button class="x" type="button" aria-label="Fechar">×</button><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),im=lb.querySelector('img'),bt=lb.querySelector('button'),last=null,root=document.documentElement;
+  function shut(){if(lb.hidden){return}lb.classList.remove('on');lb.hidden=true;root.style.overflow='';if(last){last.focus();last=null}}
+  document.addEventListener('click',function(e){
+    var z=e.target.closest('a.zoom');
+    if(z){if(window.innerWidth<700||e.ctrlKey||e.metaKey||e.shiftKey){return}e.preventDefault();im.src=z.getAttribute('data-full');im.alt=z.querySelector('img').alt;last=z;lb.hidden=false;lb.classList.add('on');lb.scrollTop=0;root.style.overflow='hidden';bt.focus();return}
+    if(e.target.closest('#lb')){shut()}
+  });
+  document.addEventListener('keydown',function(e){if(lb.hidden){return}if(e.key==='Escape'){shut()}else if(e.key==='Tab'){e.preventDefault();bt.focus()}});
+})();
+(function(){var s=document.querySelector('.sticky-buy'),h=document.querySelector('.hero .btns');if(!s||!h||!('IntersectionObserver' in window))return;s.classList.add('off');
+new IntersectionObserver(function(e){e=e[e.length-1];s.classList.toggle('off',e.isIntersecting||e.boundingClientRect.top>0)}).observe(h)})();
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114985504" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+</body>
+</html>
