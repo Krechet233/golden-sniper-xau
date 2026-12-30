@@ -1,0 +1,39 @@
+<p><b>Backtest Ten Facts</b> lee un informe del Probador de Estrategias y muestra 10 hechos que no se ven en la curva de balance. Es un análisis del informe de backtest para quien quiere comprobar un EA antes de comprarlo: pase la demo de cualquier Asesor Experto por el probador, guarde el informe y lea 10 filas.</p>
+<p><b>Cómo se usa</b></p>
+<ul>
+<li>Pruebe cualquier Asesor Experto en el Probador de Estrategias de MetaTrader 5.</li>
+<li>En la pestaña con los resultados de la prueba ("Backtest"), clic derecho, "Informe", HTML. Guarde el archivo en MQL5\Files (menú "Archivo", "Abrir carpeta de datos").</li>
+<li>Ponga el indicador en cualquier gráfico. Encuentra por sí mismo el informe más reciente. Guarde otro informe y el panel lo mostrará unos segundos después. Los botones &lt; y &gt; recorren los informes anteriores.</li>
+</ul>
+<p><b>Las 10 filas</b></p>
+<ul>
+<li>Número de operaciones, la operación media en % del balance, su intervalo del 95% y el estadístico t: si hay operaciones suficientes para fiarse de la media.</li>
+<li>Resultados por año, un cuadrado por año: cuántos años en pérdidas, el peor año, el drawdown más profundo por operaciones cerradas.</li>
+<li>Lo mismo para tramos de 4 meses, un cuadrado por tramo.</li>
+<li>Parte del resultado neto que dieron las 10 mejores operaciones y el mejor mes.</li>
+<li>Comprobación de martingala: con qué frecuencia el lote crece después de una operación perdedora y después de una ganadora, y el paso habitual.</li>
+<li>Comprobación de grid: entradas añadidas en la misma dirección a un precio peor, el mayor número abierto a la vez, el paso del lote.</li>
+<li>Entradas enviadas sin stop loss (de la tabla Orders), salidas por stop y por objetivo, stop-outs por margen.</li>
+<li>Parte de las operaciones de menos de 1 y 2 minutos y la mediana del tiempo en posición.</li>
+<li>La operación media en puntos frente al spread, y el resultado neto si cada operación hubiera pagado un spread habitual más de su terminal.</li>
+<li>La racha de pérdidas más larga, el peor día en % del balance, el periodo más largo sin un nuevo máximo.</li>
+</ul>
+<p>Una fila se pone amarilla o roja cuando su número es inusual. Es un lugar donde mirar, no un veredicto: el programa no pone nota ni da consejos.</p>
+<p><b>Conviene saber</b></p>
+<ul>
+<li>La parte superior del panel dice si la suma de las operaciones coincide con la fila de totales del informe.</li>
+<li>El informe se lee por la estructura de sus tablas, no por sus títulos.</li>
+<li>Se admiten cuentas de cobertura (hedging) y de compensación (netting), cierres parciales y varias salidas. En un informe, el vínculo entre una entrada y una salida se reconstruye a partir de precios, volúmenes y niveles de stop; cuando hay varias operaciones iguales abiertas a la vez, el tiempo en posición de una operación suelta es una estimación. Los totales no dependen de ello.</li>
+<li>El botón "Read account history" muestra las mismas 10 filas para las operaciones cerradas de la cuenta actual.</li>
+<li>El drawdown se calcula aquí por operaciones cerradas. Las pérdidas abiertas pueden ser más profundas: compare con el drawdown de equidad del informe.</li>
+<li>Un stop loss que el Asesor Experto guarda dentro de sí mismo no se ve en un informe.</li>
+<li>Sin DLL, sin peticiones web, sin operar. Los archivos se leen solo de MQL5\Files y de la carpeta común Files.</li>
+</ul>
+<p><b>Parámetros de entrada</b></p>
+<ul>
+<li>Qué leer: informe del probador o historial de la cuenta.</li>
+<li>Archivo del informe: vacío significa el más reciente.</li>
+<li>Spread habitual en puntos: 0 lo toma de este terminal.</li>
+<li>Tamaño del panel, distancia desde el borde izquierdo y el superior.</li>
+<li>Escribir además las 10 filas en BacktestTenFacts.txt.</li>
+</ul>

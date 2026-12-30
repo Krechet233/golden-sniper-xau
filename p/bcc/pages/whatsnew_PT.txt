@@ -1,0 +1,1 @@
+Primeira versão: contagem regressiva e hora do fechamento para até 8 timeframes, fim real da sessão, estado do mercado em palavras, spread em dinheiro, alertas.

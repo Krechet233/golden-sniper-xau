@@ -1,0 +1,37 @@
+<p><b>Bar Close Clock</b> est un minuteur de bougie pour MetaTrader 5. Il montre combien de temps il reste avant la clôture de la barre en cours et à quelle heure ce sera sur votre propre horloge. C'est une horloge multi-timeframe : jusqu'à 8 unités de temps tiennent dans un petit bloc.</p>
+<p><b>Ce que vous voyez</b></p>
+<ul>
+<li>Le compte à rebours de chaque unité de temps : M5 04:22, H4 01:19:22, W1 3d 01:19:22.</li>
+<li>À côté, l'heure de clôture : "at 01:45" à l'horloge de votre ordinateur ou du serveur, au choix. Plus besoin d'ajouter de tête le fuseau horaire du broker.</li>
+<li>La vraie fin de la barre. La barre hebdomadaire se termine avec la dernière cotation de la semaine et non dans la nuit du samedi au dimanche, et une barre journalière se termine avec sa dernière session. Une ligne porte la mention "session end" quand la barre se termine 5 minutes ou plus avant sa limite sur la grille de temps.</li>
+<li>L'état du marché en mots : "CLOSED" avec le temps jusqu'à l'ouverture, "NO TICKS" avec la durée du silence, "OFFLINE". Pendant une pause dans la journée, la ligne affiche "break, back in".</li>
+<li>Le spread : points, son coût dans la devise du compte pour le lot choisi, la moyenne de la dernière heure et le spread actuel en multiple de cette moyenne. Deux seuils de couleur et, si vous le voulez, une alerte de spread.</li>
+</ul>
+<p><b>Pourquoi les secondes continuent de défiler</b></p>
+<p>Un compte à rebours de clôture de barre qui n'avance qu'avec les ticks s'arrête sur un marché calme. Celui-ci prend l'heure du serveur dans les ticks et la prolonge avec l'horloge régulière de l'ordinateur : chaque seconde s'affiche, même quand aucun tick n'arrive.</p>
+<p><b>Alertes</b></p>
+<p>Son, fenêtre ou message push N secondes avant la clôture de la bougie, sur les unités de temps que vous indiquez, une fois par barre. Rien n'est envoyé tant que le marché est fermé ou silencieux.</p>
+<p><b>Installation</b></p>
+<ul>
+<li>Dans MetaTrader 5, ouvrez l'onglet "Market", trouvez Bar Close Clock et téléchargez-le.</li>
+<li>Faites-le glisser du Navigateur sur un graphique.</li>
+<li>Indiquez les unités de temps dans le premier paramètre, par exemple CURRENT,M15,H1,D1.</li>
+</ul>
+<p><b>Paramètres d'entrée</b></p>
+<ul>
+<li>Unités de temps à afficher : une liste séparée par des virgules ; CURRENT est l'unité de temps du graphique.</li>
+<li>Heure de clôture de la barre : heure de l'ordinateur, heure du serveur ou ne pas afficher.</li>
+<li>En-tête oui ou non, le seuil de "NO TICKS", la période du minuteur.</li>
+<li>Ligne du spread oui ou non, le lot pour le coût, deux niveaux de mise en évidence, alerte de spread, minutes entre les alertes.</li>
+<li>Alerte avant la clôture de la barre : désactivée, son, fenêtre ou les deux ; unités de temps ; secondes avant la clôture ; fichier son ; push.</li>
+<li>Coin, décalages, échelle, police, taille, couleurs, fond, numéro d'instance pour une seconde copie sur le même graphique.</li>
+</ul>
+<p><b>Bon à savoir</b></p>
+<ul>
+<li>Il fonctionne sur tout symbole : or, devises, indices, cryptomonnaies. Le bloc suit l'échelle d'affichage de Windows et possède sa propre échelle en pourcentage.</li>
+<li>L'horaire vient de la spécification du symbole chez votre broker. Un jour férié que le broker n'y a pas inscrit apparaît comme "NO TICKS".</li>
+<li>Juste après le démarrage, la moyenne horaire du spread est remplie à partir de l'historique 1 minute et marquée "~" pendant les 5 premières minutes.</li>
+<li>Avant le premier tick, l'horloge s'appuie sur l'estimation de l'heure du serveur faite par le terminal lui-même. Si le serveur a changé d'heure pendant un week-end, le temps jusqu'à l'ouverture peut être décalé de 1 heure jusqu'au premier tick.</li>
+<li>Dans le Testeur de Stratégie, le minuteur suit les ticks simulés : le programme est fait pour les graphiques en direct.</li>
+<li>Il n'ouvre aucune position et ne donne aucun signal de trading. Pas de DLL, pas de requêtes web.</li>
+</ul>

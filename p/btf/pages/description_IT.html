@@ -1,0 +1,39 @@
+<p><b>Backtest Ten Facts</b> legge un report del Tester di strategia e mostra 10 fatti che la curva del saldo non mostra. È un'analisi del report di backtest per chi vuole controllare un EA prima dell'acquisto: fate girare la demo di qualsiasi Expert Advisor nel tester, salvate il report e leggete 10 righe.</p>
+<p><b>Come si usa</b></p>
+<ul>
+<li>Testate qualsiasi Expert Advisor nel Tester di strategia di MetaTrader 5.</li>
+<li>Nella scheda con i risultati del test ("Backtest") clic destro, "Report", HTML. Salvate il file in MQL5\Files (menu "File", "Apri cartella dati").</li>
+<li>Mettete l'indicatore su un grafico qualsiasi. Trova da solo il report più recente. Salvate un altro report e il pannello lo mostra pochi secondi dopo. I pulsanti &lt; e &gt; scorrono i report precedenti.</li>
+</ul>
+<p><b>Le 10 righe</b></p>
+<ul>
+<li>Numero di operazioni, l'operazione media in % del saldo, il suo intervallo al 95% e la statistica t: se le operazioni bastano per fidarsi della media.</li>
+<li>Risultati per anno, un quadrato per anno: quanti anni in perdita, l'anno peggiore, il drawdown più profondo sulle operazioni chiuse.</li>
+<li>Lo stesso per periodi di 4 mesi, un quadrato per periodo.</li>
+<li>Quota del risultato netto data dalle 10 operazioni migliori e dal mese migliore.</li>
+<li>Controllo martingala: quanto spesso il lotto cresce dopo un'operazione in perdita e dopo una in profitto, e il passo abituale.</li>
+<li>Controllo griglia: ingressi aggiunti nella stessa direzione a un prezzo peggiore, il numero più alto di posizioni aperte insieme, il passo del lotto.</li>
+<li>Ingressi inviati senza stop loss (dalla tabella Orders), uscite per stop e per obiettivo, stop-out per margine.</li>
+<li>Quota di operazioni più brevi di 1 e 2 minuti e la mediana della durata.</li>
+<li>L'operazione media in punti rispetto allo spread, e il risultato netto se ogni operazione avesse pagato uno spread abituale in più del vostro terminale.</li>
+<li>La serie di perdite più lunga, il giorno peggiore in % del saldo, il periodo più lungo senza un nuovo massimo.</li>
+</ul>
+<p>Una riga diventa gialla o rossa quando il suo numero è insolito. È un punto da guardare, non un verdetto: il programma non dà voti né consigli.</p>
+<p><b>Buono a sapersi</b></p>
+<ul>
+<li>La parte alta del pannello dice se la somma delle operazioni coincide con la riga dei totali del report.</li>
+<li>Il report viene letto in base alla struttura delle sue tabelle, non ai loro titoli.</li>
+<li>Sono supportati conti hedging e netting, chiusure parziali e più uscite. In un report il legame tra un ingresso e un'uscita viene ricostruito da prezzi, volumi e livelli di stop; quando più operazioni uguali sono aperte insieme, la durata di una singola operazione è una stima. I totali non ne dipendono.</li>
+<li>Il pulsante "Read account history" mostra le stesse 10 righe per le operazioni chiuse del conto corrente.</li>
+<li>Il drawdown qui è calcolato sulle operazioni chiuse. Le perdite aperte possono essere più profonde: confrontate con il drawdown dell'equity nel report.</li>
+<li>Uno stop loss che l'Expert Advisor tiene al proprio interno non è visibile in un report.</li>
+<li>Niente DLL, niente richieste web, niente trading. I file vengono letti solo da MQL5\Files e dalla cartella comune Files.</li>
+</ul>
+<p><b>Parametri di input</b></p>
+<ul>
+<li>Che cosa leggere: report del tester o storico del conto.</li>
+<li>File del report: vuoto significa il più recente.</li>
+<li>Spread abituale in punti: 0 lo prende da questo terminale.</li>
+<li>Dimensione del pannello, distanza dal bordo sinistro e da quello superiore.</li>
+<li>Scrivere le 10 righe anche in BacktestTenFacts.txt.</li>
+</ul>

@@ -1,0 +1,37 @@
+<p><b>Bar Close Clock</b> è un timer della candela per MetaTrader 5. Mostra quanto tempo manca alla chiusura della barra in corso e a che ora sarà sul vostro orologio. È un orologio multi timeframe: fino a 8 timeframe stanno in un piccolo blocco.</p>
+<p><b>Che cosa si vede</b></p>
+<ul>
+<li>Il conto alla rovescia di ogni timeframe: M5 04:22, H4 01:19:22, W1 3d 01:19:22.</li>
+<li>Accanto, l'ora di chiusura: "at 01:45" secondo l'orologio del computer o del server, a scelta. Non serve più sommare a mente il fuso orario del broker.</li>
+<li>La vera fine della barra. La barra settimanale finisce con l'ultima quotazione della settimana e non nella notte tra sabato e domenica, e una barra giornaliera finisce con la sua ultima sessione. Una riga porta la dicitura "session end" quando la barra finisce 5 minuti o più prima del suo confine sulla griglia del tempo.</li>
+<li>Lo stato del mercato a parole: "CLOSED" con il tempo all'apertura, "NO TICKS" con la durata del silenzio, "OFFLINE". In una pausa durante la giornata la riga dice "break, back in".</li>
+<li>Lo spread: punti, il suo costo nella valuta del conto per il lotto impostato, la media dell'ultima ora e lo spread attuale come multiplo di quella media. Due soglie di colore e, se volete, un avviso sullo spread.</li>
+</ul>
+<p><b>Perché i secondi non si fermano</b></p>
+<p>Un conto alla rovescia della chiusura della barra che avanza solo con i tick resta fermo in un mercato tranquillo. Questo prende l'ora del server dai tick e la porta avanti con l'orologio regolare del computer, così si vede ogni secondo anche quando non arriva nessun tick.</p>
+<p><b>Avvisi</b></p>
+<p>Suono, finestra o messaggio push N secondi prima della chiusura della candela, sui timeframe che indicate, una volta per barra. Finché il mercato è chiuso o fermo non viene inviato nulla.</p>
+<p><b>Come installarlo</b></p>
+<ul>
+<li>In MetaTrader 5 aprite la scheda "Market", cercate Bar Close Clock e scaricatelo.</li>
+<li>Trascinatelo dal Navigatore su un grafico.</li>
+<li>Elencate i timeframe nel primo parametro, per esempio CURRENT,M15,H1,D1.</li>
+</ul>
+<p><b>Parametri di input</b></p>
+<ul>
+<li>Timeframe da mostrare: un elenco separato da virgole; CURRENT è il timeframe del grafico.</li>
+<li>Ora di chiusura della barra: ora del computer, ora del server o non mostrare.</li>
+<li>Intestazione sì o no, la soglia di "NO TICKS", il periodo del timer.</li>
+<li>Riga dello spread sì o no, il lotto per il costo, due livelli di evidenziazione, avviso sullo spread, minuti tra gli avvisi.</li>
+<li>Avviso prima della chiusura della barra: spento, suono, finestra o entrambi; timeframe; secondi prima della chiusura; file audio; push.</li>
+<li>Angolo, distanze, scala, carattere, dimensione, colori, sfondo, numero di istanza per una seconda copia sullo stesso grafico.</li>
+</ul>
+<p><b>Buono a sapersi</b></p>
+<ul>
+<li>Funziona su qualsiasi simbolo: oro, valute, indici, criptovalute. Il blocco segue la scala dello schermo di Windows e ha una propria scala in percentuale.</li>
+<li>L'orario viene dalla specifica del simbolo del vostro broker. Una festività che il broker non vi ha inserito appare come "NO TICKS".</li>
+<li>Subito dopo l'avvio la media oraria dello spread viene riempita dallo storico a 1 minuto ed è segnata con "~" per i primi 5 minuti.</li>
+<li>Prima del primo tick l'orologio si basa sulla stima dell'ora del server fatta dal terminale stesso. Se il server ha cambiato l'ora durante un fine settimana, il tempo all'apertura può differire di 1 ora fino al primo tick.</li>
+<li>Nel Tester di strategia il timer segue i tick simulati: il programma è fatto per i grafici dal vivo.</li>
+<li>Non apre operazioni e non dà segnali di trading. Niente DLL, niente richieste web.</li>
+</ul>

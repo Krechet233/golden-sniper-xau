@@ -1,0 +1,1 @@
+İlk sürüm: 8 zaman dilimine kadar geri sayım ve kapanış saati, gerçek seans sonu, sözle piyasa durumu, para olarak spread, uyarılar.

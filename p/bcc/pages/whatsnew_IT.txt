@@ -1,0 +1,1 @@
+Prima versione: conto alla rovescia e ora di chiusura per un massimo di 8 timeframe, vera fine della sessione, stato del mercato a parole, spread in denaro, avvisi.

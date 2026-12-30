@@ -1,0 +1,1 @@
+First release: countdown and closing time for up to 8 timeframes, real session end, market state in words, spread in money, alerts.

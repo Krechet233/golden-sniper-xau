@@ -1,0 +1,39 @@
+<p><b>Backtest Ten Facts</b> liest einen Strategietester-Bericht und zeigt 10 Fakten, die man an der Bilanzkurve nicht sieht. Es ist eine Auswertung für den Backtest-Bericht, gedacht für alle, die einen EA vor dem Kauf prüfen wollen: Lassen Sie die Demo eines beliebigen Expert Advisors im Tester laufen, speichern Sie den Bericht und lesen Sie 10 Zeilen.</p>
+<p><b>So wird es benutzt</b></p>
+<ul>
+<li>Testen Sie einen beliebigen Expert Advisor im Strategietester von MetaTrader 5.</li>
+<li>Im Reiter mit den Testergebnissen ("Backtest") Rechtsklick, "Bericht", HTML. Speichern Sie die Datei in MQL5\Files (Menü "Datei", "Dateiordner öffnen").</li>
+<li>Legen Sie den Indikator auf einen beliebigen Chart. Den neuesten Bericht findet er selbst. Speichern Sie einen weiteren Bericht, und das Panel zeigt ihn einige Sekunden später. Mit den Schaltflächen &lt; und &gt; blättern Sie durch ältere Berichte.</li>
+</ul>
+<p><b>Die 10 Zeilen</b></p>
+<ul>
+<li>Anzahl der Trades, der durchschnittliche Trade in % des Kontostands, sein 95%-Bereich und die t-Statistik: Reichen die Trades, um dem Durchschnitt zu trauen.</li>
+<li>Ergebnisse nach Jahren, ein Quadrat pro Jahr: wie viele Jahre im Minus, das schlechteste Jahr, der tiefste Drawdown nach geschlossenen Trades.</li>
+<li>Dasselbe für Abschnitte von 4 Monaten, ein Quadrat pro Abschnitt.</li>
+<li>Anteil des Nettoergebnisses, den die 10 besten Trades und der beste Monat gebracht haben.</li>
+<li>Martingale-Prüfung: wie oft das Lot nach einem Verlusttrade und nach einem Gewinntrade wächst, und der übliche Schritt.</li>
+<li>Grid-Prüfung: Einstiege in dieselbe Richtung zu einem schlechteren Preis, die größte Zahl gleichzeitig offener Positionen, der Lot-Schritt.</li>
+<li>Einstiege ohne Stop-Loss (aus der Tabelle Orders), Ausstiege per Stop und per Ziel, Stop-outs wegen Margin.</li>
+<li>Anteil der Trades, die kürzer als 1 und 2 Minuten dauern, und der Median der Haltezeit.</li>
+<li>Der durchschnittliche Trade in Punkten gegenüber dem Spread, und das Nettoergebnis, wenn jeder Trade noch einen üblichen Spread Ihres Terminals bezahlt hätte.</li>
+<li>Die längste Verlustserie, der schlechteste Tag in % des Kontostands, die längste Zeit ohne neues Hoch.</li>
+</ul>
+<p>Eine Zeile wird gelb oder rot, wenn ihre Zahl ungewöhnlich ist. Das ist eine Stelle zum Hinsehen, kein Urteil: Das Programm vergibt keine Note und gibt keinen Rat.</p>
+<p><b>Gut zu wissen</b></p>
+<ul>
+<li>Oben im Panel steht, ob die Summe der Trades mit der Summenzeile des Berichts übereinstimmt.</li>
+<li>Der Bericht wird nach dem Aufbau seiner Tabellen gelesen, nicht nach ihren Überschriften.</li>
+<li>Hedging- und Netting-Konten, Teilschließungen und mehrere Ausstiege werden unterstützt. In einem Bericht wird die Verbindung von Einstieg und Ausstieg aus Preisen, Volumen und Stop-Niveaus wiederhergestellt; sind mehrere gleiche Trades gleichzeitig offen, ist die Haltezeit eines einzelnen Trades eine Schätzung. Die Summen hängen davon nicht ab.</li>
+<li>Die Schaltfläche "Read account history" zeigt dieselben 10 Zeilen für die geschlossenen Trades des aktuellen Kontos.</li>
+<li>Der Drawdown wird hier nach geschlossenen Trades gerechnet. Offene Verluste können tiefer sein: Vergleichen Sie mit dem Equity-Drawdown im Bericht.</li>
+<li>Ein Stop-Loss, den der Expert Advisor in sich selbst hält, ist in einem Bericht nicht sichtbar.</li>
+<li>Keine DLL, keine Web-Anfragen, kein Handel. Dateien werden nur aus MQL5\Files und dem gemeinsamen Ordner Files gelesen.</li>
+</ul>
+<p><b>Eingabeparameter</b></p>
+<ul>
+<li>Was gelesen wird: Testerbericht oder Kontohistorie.</li>
+<li>Berichtsdatei: leer bedeutet die neueste.</li>
+<li>Üblicher Spread in Punkten: 0 nimmt ihn aus diesem Terminal.</li>
+<li>Größe des Panels, Abstand vom linken und oberen Rand.</li>
+<li>Die 10 Zeilen zusätzlich in BacktestTenFacts.txt schreiben.</li>
+</ul>

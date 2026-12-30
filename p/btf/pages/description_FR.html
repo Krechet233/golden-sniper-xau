@@ -1,0 +1,39 @@
+<p><b>Backtest Ten Facts</b> lit un rapport du Testeur de Stratégie et montre 10 faits que la courbe du solde ne montre pas. C'est une analyse du rapport de backtest pour ceux qui veulent vérifier un EA avant l'achat : faites tourner la démo de n'importe quel Expert Advisor dans le testeur, enregistrez le rapport et lisez 10 lignes.</p>
+<p><b>Mode d'emploi</b></p>
+<ul>
+<li>Testez n'importe quel Expert Advisor dans le Testeur de Stratégie de MetaTrader 5.</li>
+<li>Dans l'onglet des résultats du test ("Backtest"), clic droit, "Rapport", HTML. Enregistrez le fichier dans MQL5\Files (menu "Fichier", "Ouvrir le dossier des données").</li>
+<li>Placez l'indicateur sur n'importe quel graphique. Il trouve lui-même le rapport le plus récent. Enregistrez un autre rapport et le panneau l'affiche quelques secondes plus tard. Les boutons &lt; et &gt; font défiler les rapports plus anciens.</li>
+</ul>
+<p><b>Les 10 lignes</b></p>
+<ul>
+<li>Nombre de trades, le trade moyen en % du solde, son intervalle à 95% et la statistique t : y a-t-il assez de trades pour se fier à la moyenne.</li>
+<li>Résultats par année, un carré par année : combien d'années en perte, la pire année, le drawdown le plus profond sur trades clôturés.</li>
+<li>La même chose par tranches de 4 mois, un carré par tranche.</li>
+<li>Part du résultat net apportée par les 10 meilleurs trades et par le meilleur mois.</li>
+<li>Vérification martingale : à quelle fréquence le lot augmente après un trade perdant et après un trade gagnant, et le pas habituel.</li>
+<li>Vérification grille : entrées ajoutées dans le même sens à un prix moins bon, le plus grand nombre ouvert en même temps, le pas du lot.</li>
+<li>Entrées envoyées sans stop loss (d'après le tableau Orders), sorties sur stop et sur objectif, stop-outs sur marge.</li>
+<li>Part des trades de moins de 1 et 2 minutes et la médiane de la durée de détention.</li>
+<li>Le trade moyen en points face au spread, et le résultat net si chaque trade avait payé un spread habituel de plus de votre terminal.</li>
+<li>La plus longue série de pertes, le pire jour en % du solde, la plus longue période sans nouveau sommet.</li>
+</ul>
+<p>Une ligne devient jaune ou rouge quand son chiffre est inhabituel. C'est un endroit à regarder, pas un verdict : le programme ne donne ni note ni conseil.</p>
+<p><b>Bon à savoir</b></p>
+<ul>
+<li>Le haut du panneau indique si la somme des trades est égale à la ligne des totaux du rapport.</li>
+<li>Le rapport est lu d'après la structure de ses tableaux, pas d'après leurs titres.</li>
+<li>Les comptes hedging et netting, les clôtures partielles et les sorties multiples sont pris en charge. Dans un rapport, le lien entre une entrée et une sortie est reconstruit à partir des prix, des volumes et des niveaux de stop ; quand plusieurs trades identiques sont ouverts en même temps, la durée de détention d'un trade isolé est une estimation. Les totaux n'en dépendent pas.</li>
+<li>Le bouton "Read account history" affiche les mêmes 10 lignes pour les trades clôturés du compte actuel.</li>
+<li>Le drawdown est calculé ici sur les trades clôturés. Les pertes ouvertes peuvent être plus profondes : comparez avec le drawdown des fonds propres dans le rapport.</li>
+<li>Un stop loss que l'Expert Advisor garde en interne n'est pas visible dans un rapport.</li>
+<li>Pas de DLL, pas de requêtes web, pas de trading. Les fichiers sont lus uniquement dans MQL5\Files et dans le dossier commun Files.</li>
+</ul>
+<p><b>Paramètres d'entrée</b></p>
+<ul>
+<li>Quoi lire : rapport du testeur ou historique du compte.</li>
+<li>Fichier du rapport : vide signifie le plus récent.</li>
+<li>Spread habituel en points : 0 le prend dans ce terminal.</li>
+<li>Taille du panneau, distance depuis le bord gauche et le bord supérieur.</li>
+<li>Écrire aussi les 10 lignes dans BacktestTenFacts.txt.</li>
+</ul>

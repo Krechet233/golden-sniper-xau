@@ -1,0 +1,37 @@
+<p><b>Bar Close Clock</b>, MetaTrader 5 için bir mum zamanlayıcıdır. Mevcut barın kapanmasına ne kadar kaldığını ve bunun sizin saatinizle saat kaçta olacağını gösterir. Çoklu zaman dilimi saatidir: 8 zaman dilimine kadar hepsi küçük bir blokta durur.</p>
+<p><b>Ne görürsünüz</b></p>
+<ul>
+<li>Her zaman diliminin geri sayımı: M5 04:22, H4 01:19:22, W1 3d 01:19:22.</li>
+<li>Yanında kapanış saati: "at 01:45", seçiminize göre bilgisayarınızın veya sunucunun saatiyle. Brokerin saat dilimini artık akıldan eklemek gerekmez.</li>
+<li>Barın gerçek sonu. Haftalık bar, cumartesiyi pazara bağlayan gece değil, haftanın son fiyatıyla biter; günlük bar ise son seansıyla biter. Bar, zaman ızgarasındaki sınırından 5 dakika veya daha fazla önce bitiyorsa satırda "session end" notu olur.</li>
+<li>Piyasanın durumu sözle: açılışa kalan süreyle "CLOSED", sessizliğin süresiyle "NO TICKS", "OFFLINE". Gün içindeki bir arada satırda "break, back in" yazar.</li>
+<li>Spread: puan, ayarladığınız lot için hesap para birimindeki maliyeti, son bir saatin ortalaması ve güncel spreadin bu ortalamanın kaç katı olduğu. İki renk eşiği ve isteğe bağlı spread uyarısı.</li>
+</ul>
+<p><b>Saniyeler neden durmaz</b></p>
+<p>Yalnızca tiklerle ilerleyen bir bar kapanışı geri sayım sayacı sakin piyasada durur. Bu program sunucu saatini tiklerden alır ve bilgisayarın düzenli saatiyle sürdürür; bu yüzden tik gelmese de her saniye görünür.</p>
+<p><b>Uyarılar</b></p>
+<p>Mum kapanışından N saniye önce ses, pencere veya push mesajı; listelediğiniz zaman dilimlerinde, bar başına bir kez. Piyasa kapalıyken veya sessizken hiçbir şey gönderilmez.</p>
+<p><b>Kurulum</b></p>
+<ul>
+<li>MetaTrader 5'te "Market" sekmesini açın, Bar Close Clock'u bulun ve indirin.</li>
+<li>Onu Kılavuz (Navigator) penceresinden bir grafiğe sürükleyin.</li>
+<li>İlk girdide zaman dilimlerini listeleyin, örneğin CURRENT,M15,H1,D1.</li>
+</ul>
+<p><b>Girdiler</b></p>
+<ul>
+<li>Gösterilecek zaman dilimleri: virgülle ayrılmış liste; CURRENT grafiğin zaman dilimidir.</li>
+<li>Barın kapanış saati: bilgisayar saati, sunucu saati veya gösterme.</li>
+<li>Başlık açık veya kapalı, "NO TICKS" eşiği, zamanlayıcının periyodu.</li>
+<li>Spread satırı açık veya kapalı, maliyet için lot, iki vurgu seviyesi, spread uyarısı, uyarılar arasındaki dakika.</li>
+<li>Bar kapanışı öncesi uyarı: kapalı, ses, pencere veya ikisi; zaman dilimleri; kapanıştan önceki saniye; ses dosyası; push.</li>
+<li>Köşe, uzaklıklar, ölçek, yazı tipi, boyut, renkler, arka plan, aynı grafikteki ikinci kopya için örnek numarası.</li>
+</ul>
+<p><b>Bilmekte fayda var</b></p>
+<ul>
+<li>Her sembolde çalışır: altın, dövizler, endeksler, kripto. Blok Windows ekran ölçeğini izler ve yüzde olarak kendi ölçeği vardır.</li>
+<li>Program, seans saatlerini brokerinizin sembol özelliklerinden alır. Brokerin oraya yazmadığı bir tatil "NO TICKS" olarak görünür.</li>
+<li>Başlangıçtan hemen sonra spreadin saatlik ortalaması 1 dakikalık geçmişten doldurulur ve ilk 5 dakika "~" ile işaretlenir.</li>
+<li>İlk tikten önce saat, terminalin kendi sunucu saati tahminine dayanır. Sunucu hafta sonunda saatini değiştirdiyse, açılışa kalan süre ilk tike kadar 1 saat farklı olabilir.</li>
+<li>Strateji Sınayıcıda zamanlayıcı simüle edilen tikleri izler: program canlı grafikler için yapılmıştır.</li>
+<li>İşlem açmaz ve alım satım sinyali vermez. DLL yok, web isteği yok.</li>
+</ul>

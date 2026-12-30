@@ -1,0 +1,1 @@
+Erste Version: Countdown und Schlusszeit für bis zu 8 Zeitrahmen, wirkliches Sitzungsende, Marktzustand in Worten, Spread in Geld, Alarme.

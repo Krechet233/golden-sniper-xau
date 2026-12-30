@@ -1,0 +1,37 @@
+<p><b>Bar Close Clock</b> is a candle timer for MetaTrader 5. It shows how much time is left until the current bar closes, and at what time that will be on your own clock. It is a multi timeframe clock: up to 8 timeframes stand in one small block.</p>
+<p><b>What you see</b></p>
+<ul>
+<li>The countdown of every timeframe: M5 04:22, H4 01:19:22, W1 3d 01:19:22.</li>
+<li>The closing time next to it: "at 01:45" on the clock of your computer or of the server, as you choose. The broker's time zone no longer has to be added in your head.</li>
+<li>The real end of the bar. The weekly bar ends with the last quote of the week, not in the night from Saturday to Sunday, and a daily bar ends with its last session. A row is marked "session end" when the bar ends 5 minutes or more before its border on the time grid.</li>
+<li>The state of the market in words: "CLOSED" with the time to the opening, "NO TICKS" with the length of the silence, "OFFLINE". In a break inside the day the row says "break, back in".</li>
+<li>The spread: points, its cost in the account currency for the lot you set, the average of the last hour and the current spread as a multiple of that average. Two colour thresholds and an optional spread alert.</li>
+</ul>
+<p><b>Why the seconds keep running</b></p>
+<p>A bar countdown that moves only with ticks stands still in a quiet market. This one takes the server time from the ticks and carries it on with the steady clock of the computer, so every second is shown even when no tick arrives.</p>
+<p><b>Alerts</b></p>
+<p>Sound, pop-up or push message N seconds before the candle close, on the timeframes you list, once per bar. Nothing is sent while the market is closed or silent.</p>
+<p><b>How to install</b></p>
+<ul>
+<li>In MetaTrader 5 open the Market tab, find Bar Close Clock and download it.</li>
+<li>Drag it from the Navigator onto a chart.</li>
+<li>List the timeframes in the first input, for example CURRENT,M15,H1,D1.</li>
+</ul>
+<p><b>Inputs</b></p>
+<ul>
+<li>Timeframes to show: a comma separated list; CURRENT is the timeframe of the chart.</li>
+<li>When the bar closes: computer time, server time or not shown.</li>
+<li>Header on or off, the "NO TICKS" threshold, the timer period.</li>
+<li>Spread line on or off, the lot for the cost, two highlight levels, spread alert, minutes between alerts.</li>
+<li>Bar close alert: off, sound, pop-up or both; timeframes; seconds before the close; sound file; push.</li>
+<li>Corner, offsets, scale, font, size, colours, background, instance number for a second copy on the same chart.</li>
+</ul>
+<p><b>Good to know</b></p>
+<ul>
+<li>It works on any symbol: gold, currencies, indices, crypto. The block follows the display scale of Windows and has its own scale in percent.</li>
+<li>The schedule comes from the symbol specification of your broker. A holiday that the broker did not put there is shown as "NO TICKS".</li>
+<li>Right after the start the hourly spread average is filled from 1-minute history and marked "~" for the first 5 minutes.</li>
+<li>Before the first tick the clock relies on the terminal's own estimate of the server time. If the server changed its clock over a weekend, the time to the opening can be 1 hour off until the first tick.</li>
+<li>In the Strategy Tester the timer follows simulated ticks: the program is made for live charts.</li>
+<li>It opens no trades and gives no trading signals. No DLL, no web requests.</li>
+</ul>

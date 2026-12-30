@@ -1,0 +1,1 @@
+Première version : compte à rebours et heure de clôture pour jusqu'à 8 unités de temps, vraie fin de session, état du marché en mots, spread en argent, alertes.

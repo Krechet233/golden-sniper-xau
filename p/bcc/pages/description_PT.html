@@ -1,0 +1,37 @@
+<p><b>Bar Close Clock</b> é um temporizador de vela para MetaTrader 5. Mostra quanto tempo falta para a barra atual fechar e a que horas isso será no seu próprio relógio. É um relógio multi timeframe: até 8 timeframes cabem em um bloco pequeno.</p>
+<p><b>O que você vê</b></p>
+<ul>
+<li>A contagem regressiva de cada timeframe: M5 04:22, H4 01:19:22, W1 3d 01:19:22.</li>
+<li>Ao lado, a hora do fechamento: "at 01:45" pelo relógio do seu computador ou do servidor, à escolha. Não é mais preciso somar de cabeça o fuso horário da corretora.</li>
+<li>O fim real da barra. A barra semanal termina com a última cotação da semana e não na noite de sábado para domingo, e uma barra diária termina com a sua última sessão. Uma linha recebe a marca "session end" quando a barra termina 5 minutos ou mais antes do seu limite na grade de tempo.</li>
+<li>O estado do mercado em palavras: "CLOSED" com o tempo até a abertura, "NO TICKS" com a duração do silêncio, "OFFLINE". Em uma pausa dentro do dia a linha diz "break, back in".</li>
+<li>O spread: pontos, o seu custo na moeda da conta para o lote definido, a média da última hora e o spread atual como múltiplo dessa média. Dois limites de cor e, se quiser, um alerta de spread.</li>
+</ul>
+<p><b>Por que os segundos não param</b></p>
+<p>Uma contagem regressiva do fechamento da barra que só anda com os ticks fica parada em um mercado calmo. Esta tira a hora do servidor dos ticks e a leva adiante com o relógio uniforme do computador, por isso cada segundo aparece mesmo quando não chega nenhum tick.</p>
+<p><b>Alertas</b></p>
+<p>Som, janela ou mensagem push N segundos antes do fechamento da vela, nos timeframes que você indicar, uma vez por barra. Enquanto o mercado está fechado ou em silêncio nada é enviado.</p>
+<p><b>Como instalar</b></p>
+<ul>
+<li>No MetaTrader 5 abra a aba "Mercado", encontre Bar Close Clock e baixe-o.</li>
+<li>Arraste-o do "Navegador" para um gráfico.</li>
+<li>Liste os timeframes no primeiro parâmetro, por exemplo CURRENT,M15,H1,D1.</li>
+</ul>
+<p><b>Parâmetros de entrada</b></p>
+<ul>
+<li>Timeframes a mostrar: uma lista separada por vírgulas; CURRENT é o timeframe do gráfico.</li>
+<li>Hora do fechamento da barra: hora do computador, hora do servidor ou não mostrar.</li>
+<li>Cabeçalho ligado ou desligado, o limite de "NO TICKS", o período do temporizador.</li>
+<li>Linha do spread ligada ou desligada, o lote para o custo, dois níveis de destaque, alerta de spread, minutos entre alertas.</li>
+<li>Alerta antes do fechamento da barra: desligado, som, janela ou ambos; timeframes; segundos antes do fechamento; arquivo de som; push.</li>
+<li>Canto, distâncias, escala, fonte, tamanho, cores, fundo, número da instância para uma segunda cópia no mesmo gráfico.</li>
+</ul>
+<p><b>Bom saber</b></p>
+<ul>
+<li>Funciona em qualquer símbolo: ouro, moedas, índices, criptomoedas. O bloco acompanha a escala de tela do Windows e tem a sua própria escala em porcentagem.</li>
+<li>O horário vem da especificação do símbolo na sua corretora. Um feriado que a corretora não colocou ali aparece como "NO TICKS".</li>
+<li>Logo após o início a média horária do spread é preenchida com o histórico de 1 minuto e marcada com "~" nos primeiros 5 minutos.</li>
+<li>Antes do primeiro tick o relógio se apoia na estimativa da hora do servidor feita pelo próprio terminal. Se o servidor mudou a hora durante um fim de semana, o tempo até a abertura pode ficar 1 hora errado até o primeiro tick.</li>
+<li>No Testador de Estratégias o temporizador segue os ticks simulados: o programa é feito para gráficos ao vivo.</li>
+<li>Não abre operações e não dá sinais de negociação. Sem DLL, sem requisições web.</li>
+</ul>

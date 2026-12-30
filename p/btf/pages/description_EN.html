@@ -1,0 +1,39 @@
+<p><b>Backtest Ten Facts</b> reads a Strategy Tester report and shows ten facts that the balance curve does not show. It is a backtest report analyzer for those who want to check an EA before buying: run the demo of any Expert Advisor in the tester, save the report and read ten rows.</p>
+<p><b>How to use it</b></p>
+<ul>
+<li>Test any Expert Advisor in the Strategy Tester of MetaTrader 5.</li>
+<li>On the Backtest tab right click, Report, HTML. Save the file into MQL5\Files (menu File, Open Data Folder).</li>
+<li>Put the indicator on any chart. It finds the newest report by itself. Save another report and the panel shows it a few seconds later. The buttons &lt; and &gt; step through older reports.</li>
+</ul>
+<p><b>The ten rows</b></p>
+<ul>
+<li>Number of trades, the average trade in % of the balance, its 95% range and t-statistic: are there enough trades to trust the average.</li>
+<li>Results by year, one square per year: how many years lost money, the worst year, the deepest drawdown on closed trades.</li>
+<li>The same for parts of four months, one square per part.</li>
+<li>Share of the net result made by the 10 best trades and by the best month.</li>
+<li>Martingale check: how often the lot grows after a losing trade and after a winning one, and the usual step.</li>
+<li>Grid check: entries added in the same direction at a worse price, the largest number open at once, the lot step.</li>
+<li>Entries sent without a stop loss (from the Orders table), exits by stop and by target, margin stop-outs.</li>
+<li>Share of trades shorter than 1 and 2 minutes and the median holding time.</li>
+<li>The average trade in points against the spread, and the net result if every trade had paid one more usual spread of your terminal.</li>
+<li>The longest losing run, the worst day in % of the balance, the longest time without a new high.</li>
+</ul>
+<p>A row turns yellow or red when its number is unusual. This is a place to look, not a verdict: the program gives no score and no advice.</p>
+<p><b>Good to know</b></p>
+<ul>
+<li>The top of the panel says whether the sum of the trades equals the totals row of the report.</li>
+<li>The report is read by the layout of its tables, not by their titles.</li>
+<li>Hedging and netting accounts, partial closes and several exits are supported. In a report the link between an entry and an exit is rebuilt from prices, volumes and stop levels; when several equal trades are open at once, the holding time of a single trade is an estimate. Totals do not depend on it.</li>
+<li>The button "Read account history" shows the same ten rows for the closed trades of the current account.</li>
+<li>Drawdown here is counted on closed trades. Open losses can be deeper: compare with the equity drawdown in the report.</li>
+<li>A stop loss kept inside the Expert Advisor is not visible in a report.</li>
+<li>No DLL, no web requests, no trading. Files are read only from MQL5\Files and the common Files folder.</li>
+</ul>
+<p><b>Inputs</b></p>
+<ul>
+<li>What to read: tester report or account history.</li>
+<li>Report file: empty means the newest one.</li>
+<li>Usual spread in points: 0 takes it from this terminal.</li>
+<li>Panel size, distance from the left and top edges.</li>
+<li>Also write the ten rows to BacktestTenFacts.txt.</li>
+</ul>

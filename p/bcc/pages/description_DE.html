@@ -1,0 +1,37 @@
+<p><b>Bar Close Clock</b> ist ein Kerzen-Timer für MetaTrader 5. Er zeigt, wie viel Zeit bis zum Schluss des laufenden Bars bleibt und um wie viel Uhr das auf Ihrer eigenen Uhr sein wird. Die Anzeige ist Multi-Timeframe: bis zu 8 Zeitrahmen stehen in einem kleinen Block.</p>
+<p><b>Was Sie sehen</b></p>
+<ul>
+<li>Den Countdown jedes Zeitrahmens: M5 04:22, H4 01:19:22, W1 3d 01:19:22.</li>
+<li>Daneben die Schlusszeit: "at 01:45" nach der Uhr Ihres Computers oder des Servers, nach Wahl. Die Zeitzone des Brokers muss man nicht mehr im Kopf umrechnen.</li>
+<li>Das wirkliche Ende des Bars. Der Wochenbar endet mit dem letzten Kurs der Woche und nicht in der Nacht von Samstag auf Sonntag, ein Tagesbar endet mit seiner letzten Sitzung. Eine Zeile trägt den Vermerk "session end", wenn der Bar 5 Minuten oder mehr vor seiner Grenze im Zeitraster endet.</li>
+<li>Den Zustand des Marktes in Worten: "CLOSED" mit der Zeit bis zur Eröffnung, "NO TICKS" mit der Dauer der Stille, "OFFLINE". In einer Pause innerhalb des Tages steht in der Zeile "break, back in".</li>
+<li>Den Spread: Punkte, seine Kosten in der Kontowährung für das eingestellte Lot, den Durchschnitt der letzten Stunde und den aktuellen Spread als Vielfaches dieses Durchschnitts. Zwei Farbschwellen und auf Wunsch ein Spread-Alarm.</li>
+</ul>
+<p><b>Warum die Sekunden weiterlaufen</b></p>
+<p>Ein Countdown bis zum Kerzenschluss, der sich nur mit Ticks bewegt, bleibt in einem ruhigen Markt stehen. Dieser nimmt die Serverzeit aus den Ticks und führt sie mit der gleichmäßigen Uhr des Computers weiter, deshalb sehen Sie jede Sekunde, auch wenn kein Tick kommt.</p>
+<p><b>Alarme</b></p>
+<p>Ton, Fenster oder Push-Nachricht N Sekunden vor dem Schluss der Kerze, auf den Zeitrahmen, die Sie angeben, einmal pro Bar. Solange der Markt geschlossen oder still ist, wird nichts gesendet.</p>
+<p><b>Installation</b></p>
+<ul>
+<li>Öffnen Sie in MetaTrader 5 den Reiter "Market", suchen Sie Bar Close Clock und laden Sie ihn herunter.</li>
+<li>Ziehen Sie ihn aus dem Navigator auf einen Chart.</li>
+<li>Geben Sie im ersten Eingabeparameter die Zeitrahmen an, zum Beispiel CURRENT,M15,H1,D1.</li>
+</ul>
+<p><b>Eingabeparameter</b></p>
+<ul>
+<li>Angezeigte Zeitrahmen: eine Liste mit Kommas; CURRENT ist der Zeitrahmen des Charts.</li>
+<li>Schlusszeit des Bars: Computerzeit, Serverzeit oder nicht anzeigen.</li>
+<li>Kopfzeile an oder aus, die Schwelle für "NO TICKS", die Periode des Timers.</li>
+<li>Spread-Zeile an oder aus, das Lot für die Kosten, zwei Stufen der Hervorhebung, Spread-Alarm, Minuten zwischen den Alarmen.</li>
+<li>Alarm vor dem Schluss des Bars: aus, Ton, Fenster oder beides; Zeitrahmen; Sekunden vor dem Schluss; Tondatei; Push.</li>
+<li>Ecke, Abstände, Skalierung, Schrift, Größe, Farben, Hintergrund, Nummer der Instanz für eine zweite Kopie auf demselben Chart.</li>
+</ul>
+<p><b>Gut zu wissen</b></p>
+<ul>
+<li>Er arbeitet auf jedem Symbol: Gold, Währungen, Indizes, Krypto. Der Block folgt der Anzeigeskalierung von Windows und hat eine eigene Skalierung in Prozent.</li>
+<li>Der Zeitplan kommt aus der Symbolspezifikation Ihres Brokers. Ein Feiertag, den der Broker dort nicht eingetragen hat, erscheint als "NO TICKS".</li>
+<li>Gleich nach dem Start wird der Stundendurchschnitt des Spreads aus der 1-Minuten-Historie gefüllt und in den ersten 5 Minuten mit "~" markiert.</li>
+<li>Vor dem ersten Tick stützt sich die Uhr auf die Schätzung der Serverzeit durch das Terminal selbst. Hat der Server über ein Wochenende die Uhr umgestellt, kann die Zeit bis zur Eröffnung bis zum ersten Tick um 1 Stunde abweichen.</li>
+<li>Im Strategietester folgt der Timer den simulierten Ticks: das Programm ist für Live-Charts gemacht.</li>
+<li>Er eröffnet keine Trades und gibt keine Handelssignale. Keine DLL, keine Web-Anfragen.</li>
+</ul>

@@ -1,0 +1,1 @@
+Primera versión: cuenta regresiva y hora de cierre para hasta 8 marcos temporales, final real de la sesión, estado del mercado con palabras, spread en dinero, alertas.

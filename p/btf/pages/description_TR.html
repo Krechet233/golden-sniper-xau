@@ -1,0 +1,39 @@
+<p><b>Backtest Ten Facts</b> bir Strateji Sınayıcı raporunu okur ve bakiye eğrisinde görünmeyen 10 gerçeği gösterir. Bir EA'yı satın almadan önce test etmek isteyenler için bir backtest raporu analizidir: herhangi bir Expert Advisor'ın demosunu sınayıcıda çalıştırın, raporu kaydedin ve 10 satırı okuyun.</p>
+<p><b>Nasıl kullanılır</b></p>
+<ul>
+<li>Herhangi bir Expert Advisor'ı MetaTrader 5'in Strateji Sınayıcısında test edin.</li>
+<li>Test sonuçlarının olduğu sekmede ("Backtest") sağ tık, "Rapor", HTML. Dosyayı MQL5\Files klasörüne kaydedin ("Dosya" menüsü, "Veri Klasörünü Aç").</li>
+<li>Göstergeyi herhangi bir grafiğe koyun. En yeni raporu kendisi bulur. Başka bir rapor kaydedin, panel onu birkaç saniye sonra gösterir. &lt; ve &gt; düğmeleri eski raporlar arasında gezdirir.</li>
+</ul>
+<p><b>10 satır</b></p>
+<ul>
+<li>İşlem sayısı, bakiyenin %'si olarak ortalama işlem, onun %95 aralığı ve t istatistiği: ortalamaya güvenmek için yeterli işlem var mı.</li>
+<li>Yıllara göre sonuçlar, her yıl için bir kare: kaç yıl zararda, en kötü yıl, kapanmış işlemlere göre en derin düşüş (drawdown).</li>
+<li>Aynısı 4 aylık parçalar için, her parça için bir kare.</li>
+<li>Net sonucun ne kadarını en iyi 10 işlemin ve en iyi ayın getirdiği.</li>
+<li>Martingale kontrolü: zararlı bir işlemden sonra ve kârlı bir işlemden sonra lotun ne sıklıkla büyüdüğü ve olağan adım.</li>
+<li>Grid kontrolü: aynı yönde daha kötü fiyattan eklenen girişler, aynı anda açık olan en büyük sayı, lot adımı.</li>
+<li>Stop loss olmadan gönderilen girişler (Orders tablosundan), stop ile ve hedef ile çıkışlar, marj nedeniyle stop-out'lar.</li>
+<li>1 ve 2 dakikadan kısa işlemlerin payı ve elde tutma süresinin medyanı.</li>
+<li>Spread karşısında puan olarak ortalama işlem ve her işlem terminalinizin olağan spreadinden bir tane daha ödeseydi net sonuç.</li>
+<li>En uzun zarar serisi, bakiyenin %'si olarak en kötü gün, yeni zirve olmadan geçen en uzun süre.</li>
+</ul>
+<p>Sayısı olağan dışı olduğunda satır sarı veya kırmızı olur. Bu bakılacak bir yerdir, hüküm değildir: program puan vermez ve tavsiye vermez.</p>
+<p><b>Bilmekte fayda var</b></p>
+<ul>
+<li>Panelin üst kısmı, işlemlerin toplamının raporun toplam satırına eşit olup olmadığını söyler.</li>
+<li>Rapor, tablolarının başlıklarına göre değil, yapısına göre okunur.</li>
+<li>Hedging ve netting hesaplar, kısmi kapanışlar ve birden fazla çıkış desteklenir. Bir raporda giriş ile çıkış arasındaki bağ fiyatlardan, hacimlerden ve stop seviyelerinden yeniden kurulur; aynı anda birkaç eşit işlem açıksa tek bir işlemin elde tutma süresi bir tahmindir. Toplamlar buna bağlı değildir.</li>
+<li>"Read account history" düğmesi aynı 10 satırı mevcut hesabın kapanmış işlemleri için gösterir.</li>
+<li>Düşüş (drawdown) burada kapanmış işlemlere göre hesaplanır. Açık zararlar daha derin olabilir: rapordaki varlık (equity) düşüşüyle karşılaştırın.</li>
+<li>Expert Advisor'ın kendi içinde tuttuğu bir stop loss raporda görünmez.</li>
+<li>DLL yok, web isteği yok, işlem yok. Dosyalar yalnızca MQL5\Files klasöründen ve ortak Files klasöründen okunur.</li>
+</ul>
+<p><b>Girdiler</b></p>
+<ul>
+<li>Ne okunacak: sınayıcı raporu veya hesap geçmişi.</li>
+<li>Rapor dosyası: boş bırakılırsa en yenisi.</li>
+<li>Puan olarak olağan spread: 0 ise bu terminalden alınır.</li>
+<li>Panel boyutu, sol ve üst kenardan uzaklık.</li>
+<li>10 satırı ayrıca BacktestTenFacts.txt dosyasına yaz.</li>
+</ul>
