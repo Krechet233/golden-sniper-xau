@@ -504,7 +504,8 @@ a.gcard p{color:var(--muted);margin:6px 0 0;font-size:.92rem}
 html[lang=ja] body{font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif;line-break:strict}
 html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3{letter-spacing:0;line-height:1.3}
 html[lang=ja] .eyebrow{letter-spacing:.08em}
-html[lang=de] h1,html[lang=de] h2,html[lang=de] .calc label{hyphens:auto;overflow-wrap:break-word}
+html[lang=de] h1,html[lang=de] h2{hyphens:manual;overflow-wrap:break-word}
+html[lang=de] .calc label{hyphens:auto;overflow-wrap:break-word}
 html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] summary,html[lang=ja] .gcard h3{word-break:auto-phrase}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Calculadora da regra de consistência (regra do melhor dia)","description":"Calculadora da regra de consistência: quanto falta ganhar para o seu melhor dia não passar de X% do total. Com as duas formas de contar a regra.","inLanguage":"pt","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Person","name":"Pavel Polikarpov","alternateName":"krechet233","url":"https://www.mql5.com/pt/users/krechet233/seller"},"publisher":{"@type":"Organization","name":"Golden Sniper XAU","url":"https://krechet233.github.io/golden-sniper-xau/"},"image":"https://krechet233.github.io/golden-sniper-xau/assets/og-image-376.png","mainEntityOfPage":"https://krechet233.github.io/golden-sniper-xau/pt/calculadora-regra-consistencia-melhor-dia/"}</script>
@@ -522,7 +523,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 <section class="art"><div class="wrap"><h2 id="calc">Digite os seus números</h2>
 <p>Pegue o melhor dia e o lucro no painel da sua mesa proprietária, para o período que ela conta.</p>
 <form class="calc ym-hide-content ym-disable-keys" data-num="eu" data-m-read="“{0}” foi lido como {1}, e não como {2}." data-calc="bestday" data-loc="pt-BR" data-m-ask="Digite o melhor dia, o lucro e o limite." data-m-ok="A regra está cumprida agora. Um dia acima do último número viraria o novo melhor dia e quebraria a regra." data-m-bad="A regra ainda não está cumprida. Ganhe o primeiro número em dias que não passem do seu melhor dia; um dia maior afasta a meta." data-m-neg="O lucro total é zero ou negativo. O primeiro número é o que você precisa ganhar ao todo, em dias que não passem do melhor dia." data-m-tok="O melhor dia está dentro do limite. Um único dia não pode render mais do que o último número." data-m-tbad="O melhor dia passa do limite no valor do primeiro número. Nesse tipo de regra, ganhar mais não conserta: pergunte à sua empresa o que acontece depois."><label class="full">Como a sua empresa conta a regra<select name="mode"><option value="total">O melhor dia como parte de todo o lucro</option><option value="target">O melhor dia como parte da meta de lucro</option></select></label><label>Lucro do seu melhor dia<input name="bday" inputmode="decimal" value="1200"></label><label>Lucro total até agora<input name="total" inputmode="decimal" value="3000"></label><label>Limite da regra, %<input name="pct" inputmode="decimal" value="30"></label><label data-show="target" hidden>Meta de lucro<input name="target" inputmode="decimal" value="8000"></label><div class="res" aria-live="polite"><div class="big"><span data-l1="Ainda falta ganhar" data-l2="O melhor dia passa do teto em">Ainda falta ganhar</span><b data-out="more">—</b></div><div><span>O melhor dia agora</span><b data-out="share">—</b></div><div><span data-l1="Lucro com que a regra é cumprida" data-l2="Teto para um dia">Lucro com que a regra é cumprida</span><b data-out="need">—</b></div><div><span data-l1="Dias de negociação que faltam, no mínimo" data-l2="Dias de negociação até a meta, no mínimo">Dias de negociação que faltam, no mínimo</span><b data-out="days">—</b></div><div><span data-l1="Lucro máximo de mais um dia" data-l2="Lucro máximo de um dia">Lucro máximo de mais um dia</span><b data-out="cap">—</b></div><p class="why"></p></div></form><noscript><p><b>A calculadora precisa de JavaScript.</b> Ative-o no navegador e os números aparecem.</p></noscript>
-<p class="note numnote"><b>Como digitar os números.</b> Vírgula ou ponto servem como decimal: 0,5 e 0.5 são a mesma coisa. Os milhares você escreve como quiser: 10000, 10 000, 10.000 ou 10,000 são lidos como dez mil, e a calculadora avisa embaixo do resultado quando lê um número assim. No texto os números aparecem como no MetaTrader, com ponto decimal (0.05).</p>
+<p class="note numnote"><b>Como digitar os números.</b> Vírgula ou ponto servem como separador decimal: 0,5 e 0.5 são a mesma coisa. Os milhares você escreve como quiser: 10000, 10 000, 10.000 ou 10,000 são lidos como dez mil, e a calculadora avisa embaixo do resultado quando lê um número assim. No texto os números aparecem como no MetaTrader, com ponto decimal (0.05).</p>
 <p class="note">A calculadora só faz conta com os números que você digita. Cada empresa conta a regra de um jeito e muda de tempos em tempos: o que vale é o texto da sua.</p></div></section>
 <section class="art"><div class="wrap"><h2>A fórmula, com um exemplo</h2>
 <p><b>Parte do melhor dia = melhor dia ÷ lucro total.</b> O seu melhor dia rendeu 1 200 USD e o lucro total é de 3 000 USD: a parte é de 40%. O limite da regra é 30%.</p>
@@ -552,7 +553,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 <p>A tabela mostra por que um dia muito bom vira problema com essa regra: quanto maior o dia, mais lucro o resto do período precisa trazer, e em pedaços menores.</p></div></section>
 <section class="art"><div class="wrap"><h2>Como conviver com a regra</h2>
 <ul class="checks one wide-list">
-  <li><b>Saiba o seu teto para um dia antes de o dia começar</b>, e pare quando chegar nele.</li>
+  <li><b>Saiba o seu teto para um dia antes de o dia começar</b>, e pare quando chegar a ele.</li>
   <li><b>Feche um ganho grande em partes, em dias diferentes</b>, se a sua empresa permitir. Algumas não permitem: pergunte antes.</li>
   <li><b>Não corra atrás do lucro que falta com um lote maior.</b> Um novo melhor dia afasta a meta, e uma perda também.</li>
 </ul>
@@ -622,7 +623,7 @@ var GSNum = (function () {
 var GSCalc = (function () {
   'use strict';
   function ok(x) { return typeof x === 'number' && isFinite(x); }
-  function floorStep(v, step) { return Math.floor(v / step + 1e-9) * step; }
+  function floorStep(v, step) { var q = v / step; return Math.floor(q + Math.max(1e-9, Math.min(Math.abs(q) * 4e-15, 1e-4))) * step; }   /* the allowance grows with the number of steps: 60 706.62 lots must not become 60 706.619 */
   function r2(v) { return Math.round(v * 100) / 100; }
 
   /* Lot for gold. oz = ounces behind 1.00 lot in the money of the account (100 on a standard account, 1 on a cent or micro account). */

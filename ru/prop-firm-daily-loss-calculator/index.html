@@ -547,7 +547,7 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 var GSCalc = (function () {
   'use strict';
   function ok(x) { return typeof x === 'number' && isFinite(x); }
-  function floorStep(v, step) { return Math.floor(v / step + 1e-9) * step; }
+  function floorStep(v, step) { var q = v / step; return Math.floor(q + Math.max(1e-9, Math.min(Math.abs(q) * 4e-15, 1e-4))) * step; }   /* the allowance grows with the number of steps: 60 706.62 lots must not become 60 706.619 */
   function r2(v) { return Math.round(v * 100) / 100; }
 
   /* Lot for gold. oz = ounces behind 1.00 lot in the money of the account (100 on a standard account, 1 on a cent or micro account). */
