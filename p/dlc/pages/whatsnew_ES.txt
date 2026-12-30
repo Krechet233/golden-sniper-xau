@@ -1,0 +1,1 @@
+Primera versión: lote por las líneas de entrada y stop, pérdida si saltan todos los stops, resto del límite diario, lote más grande por debajo del límite.

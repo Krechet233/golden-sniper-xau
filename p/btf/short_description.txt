@@ -1,0 +1,1 @@
+Ten facts from a Strategy Tester report that the balance curve does not show: martingale, grid, stops, spread cost.

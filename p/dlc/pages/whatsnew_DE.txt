@@ -1,0 +1,1 @@
+Erste Version: Lot aus Einstiegs- und Stop-Linie, Verlust, wenn alle Stops ausgelöst werden, Rest des Tageslimits, größtes Lot unter dem Limit.

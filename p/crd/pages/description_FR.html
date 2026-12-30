@@ -1,0 +1,40 @@
+<p><b>Consistency Rule Day Meter</b> montre où en est votre compte de prop firm par rapport à la règle qu'on appelle règle de cohérence ou règle du meilleur jour : le meilleur jour ne peut pas représenter plus d'une part fixée du profit réalisé depuis le dernier paiement (payout). Le panneau vous dit combien il reste à gagner et combien la journée d'aujourd'hui peut ajouter.</p>
+<p><b>La règle en mots simples</b></p>
+<p>Une société qui applique cette règle ne paie que lorsque le profit est réparti sur plusieurs jours. Prenons une limite de 30%. Le profit de la période est de 2 475.00 et le meilleur jour a rapporté 780.00. 780 / 2 475 = 31.5%, au-dessus de la limite. Le profit doit atteindre 780 / 0.30 = 2 600.00, il reste donc 125.00 à gagner. Si un nouveau jour rapporte plus de 780.00, il devient le meilleur jour et le profit requis remonte. Le panneau refait ce calcul après chaque transaction clôturée.</p>
+<p><b>Ce que montre le panneau</b></p>
+<ul>
+<li>Le profit de la période, le meilleur jour avec sa date, sa part et votre limite.</li>
+<li>"Still to earn" : le profit qui manque pour respecter la règle et le plus petit nombre de jours nécessaire.</li>
+<li>"Room left today" : combien la journée peut encore rapporter avant de devenir un nouveau meilleur jour qui enfreint la règle.</li>
+<li>"If all closed now" : les mêmes chiffres avec le résultat flottant des positions ouvertes ajouté à la journée.</li>
+<li>Les jours gagnants face au nombre que demande votre société, avec un résultat minimum pour qu'un jour compte. Les jours perdants et leur somme sont affichés aussi.</li>
+<li>Une bande de jours : une barre par jour, le meilleur jour mis en évidence, aujourd'hui marqué. Pointez une barre pour lire sa date et son résultat.</li>
+<li>Une ligne pour l'objectif de profit, si vous en avez fixé un.</li>
+<li>Une alerte (son, fenêtre, push) quand la journée atteint la part de sa marge que vous fixez, 80% par défaut, et quand elle dépasse la marge : une fois par jour pour chacune.</li>
+</ul>
+<p><b>Comment il compte</b></p>
+<ul>
+<li>Il lit les transactions clôturées du compte : profit, swap, commission et frais de chaque transaction, au jour de cette transaction. Les commissions, intérêts, dividendes et taxes que le broker enregistre comme transactions séparées sont comptés aussi.</li>
+<li>Dépôts, retraits, crédit, bonus, corrections et prélèvements ne sont pas du profit : ils sont laissés de côté et leur nombre est affiché.</li>
+<li>Les clôtures partielles, plusieurs symboles, les comptes hedging et netting, les comptes cent et toute devise de dépôt sont pris en charge.</li>
+<li>La période commence d'elle-même après le dernier retrait, ou à partir de la date que vous fixez.</li>
+<li>Un nouveau jour peut commencer à 00:00 du serveur, à 00:00 UTC, à l'heure du serveur décalée de quelques heures, ou à minuit d'un fuseau horaire avec le calendrier d'heure d'été européen ou américain.</li>
+<li>La limite peut être une part du profit net de la période ou seulement de la somme des jours gagnants. Les sociétés utilisent les deux, et les deux donnent des pourcentages différents pour les mêmes trades.</li>
+</ul>
+<p><b>Bon à savoir</b></p>
+<ul>
+<li>Les règles diffèrent d'une société à l'autre : la limite, la période, l'heure de début de journée, ce qui compte comme profit. Lisez les règles de votre société, réglez les paramètres en conséquence et comparez avec le tableau de bord de la société. Ce sont les chiffres de la société qui décident, pas ce panneau.</li>
+<li>Certaines sociétés n'enregistrent pas un profit payé comme un retrait sur le compte de trading, ou vous donnent un nouveau compte. Fixez alors la date de début de la période à la main.</li>
+<li>Le programme compte des jours. Une limite pour un seul trade ou pour une "idée de trade" est une autre règle et n'est pas comptée ici.</li>
+<li>Pour le jour UTC et le jour d'un fuseau horaire, le programme mesure le fuseau du serveur avec l'horloge de votre ordinateur. Gardez cette horloge à l'heure, ou saisissez l'écart dans les paramètres.</li>
+<li>Le panneau est purement informatif. Il n'ouvre, ne modifie et ne clôture rien et n'a pas besoin d'autorisation de trading. C'est un indicateur, il peut donc rester sur un graphique avec n'importe quel Expert Advisor.</li>
+<li>Pas de DLL, pas de requêtes web, pas de fichiers. Le panneau suit un graphique sombre ou clair, l'échelle de Windows et votre propre échelle. Faites-le glisser par le titre.</li>
+</ul>
+<p><b>Paramètres d'entrée</b></p>
+<ul>
+<li>Règle : limite en %, de quoi la limite est une part, "égal ne suffit pas", jours gagnants exigés, résultat minimum d'un jour gagnant, objectif de profit.</li>
+<li>Période : après le dernier retrait ou à partir d'une date ; les retraits inférieurs à un montant fixé peuvent être ignorés.</li>
+<li>Jour de trading : serveur, UTC, heure du serveur décalée ou un fuseau horaire ; heure d'été du fuseau et de l'horloge du serveur ; heure du serveur moins UTC (99 = mesurer).</li>
+<li>Alerte : désactivée, son ou fenêtre ; part de la marge ; compter les positions ouvertes ; fichier son ; push.</li>
+<li>Panneau : les lignes "If all closed now", position, taille.</li>
+</ul>

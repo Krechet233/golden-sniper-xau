@@ -1,0 +1,1 @@
+First release: lot from the entry and stop lines, loss if all stops are hit, room left in the daily limit, largest lot below the limit.

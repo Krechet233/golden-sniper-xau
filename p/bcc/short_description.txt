@@ -1,0 +1,1 @@
+Candle timer for up to 8 timeframes: time left and the closing time on your clock, real session end, spread in money.

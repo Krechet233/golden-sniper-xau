@@ -1,0 +1,1 @@
+Prima versione: quota del giorno migliore nel profitto del periodo, quanto resta da guadagnare, spazio per oggi, striscia di giorni, avviso.

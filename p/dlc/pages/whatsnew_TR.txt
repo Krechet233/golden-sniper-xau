@@ -1,0 +1,1 @@
+İlk sürüm: giriş ve stop çizgilerinden lot, bütün stoplar çalışırsa zarar, günlük limitten kalan, limitin altındaki en büyük lot.

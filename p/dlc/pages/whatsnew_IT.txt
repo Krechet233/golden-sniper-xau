@@ -1,0 +1,1 @@
+Prima versione: lotto dalle linee di ingresso e di stop, perdita se scattano tutti gli stop, resto del limite giornaliero, lotto più grande sotto il limite.

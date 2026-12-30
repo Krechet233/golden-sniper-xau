@@ -1,0 +1,53 @@
+<p><b>Daily Limit Lot Size Calculator</b> ist ein Lotgrößenrechner direkt im Chart, der auch weiß, wie viel vom heutigen Verlustspielraum noch frei ist. Ziehen Sie die Einstiegslinie und die Stop-Linie mit der Maus und lesen Sie das Lot für Ihr Risiko ab. Eine Zeile tiefer sehen Sie, was mit dem Konto geschieht, wenn jeder offene Stop ausgelöst wird, und das größte Lot, das noch innerhalb des täglichen Verlustlimits bleibt.</p>
+<p><b>Was Sie sehen</b></p>
+<ul>
+<li>Das Lot für das eingestellte Risiko: ein Prozentsatz des Kontostands, ein Prozentsatz der Equity oder ein Geldbetrag. Das Lot wird immer auf den Volumenschritt des Symbols abgerundet.</li>
+<li>Das wirkliche Risiko dieses Lots in Geld und in Prozent, neben dem Risiko, das Sie verlangt haben. Ein Werkzeug, das nur die Positionsgröße zeigt, verbirgt den Unterschied durch die Rundung; hier stehen beide Zahlen auf dem Bildschirm.</li>
+<li>Die Ziellinie: Gewinn in Geld, Abstand in Punkten und das Verhältnis von Gewinn zu Risiko.</li>
+<li>Kosten: die Kommission pro Lot, die Sie einstellen, ist im Risiko enthalten. Der aktuelle Spread steht daneben und wird nicht zum Verlust addiert, solange Sie es nicht verlangen.</li>
+<li>Margin für den Trade, mit "~" markiert, und die freie Margin danach.</li>
+<li>Offene Trades: um wie viel sich die Equity ändert, wenn alle Stops ausgelöst werden; Pending Orders zählen als ausgeführt. Trades ohne Stop stehen in einer eigenen Zeile, weil ihr Verlust keine Grenze hat.</li>
+<li>Der Tag: geschlossenes Ergebnis, schwebendes Ergebnis, wie viel vom Limit jetzt übrig ist und wie viel nach allen Stops übrig wäre.</li>
+<li>Das größte Lot für den neuen Trade, bei dem der schlimmste Fall unter dem Limit bleibt. Es geht nicht bis an das Limit selbst: ein Verlust, der genau nichts übrig lässt, gilt als gebrochenes Limit. Ist Ihr Lot größer, wird die Zeile rot und sagt in Worten, um wie viel es über das Limit hinausgeht.</li>
+</ul>
+<p><b>Warum der Spread nicht addiert wird</b></p>
+<p>Bei einer Pending Order ist der Verlust genau der Abstand zwischen Einstieg und Stop: ein Kauf wird zum Ask ausgeführt und zum Bid geschlossen. Deshalb wird der Spread standardmäßig nicht addiert. Wenn Sie eine Reserve wollen, schalten Sie den Parameter "Add the current spread to the loss as a safety margin" ein. Bei einem Einstieg zum Marktpreis steckt der Spread schon im Einstiegspreis.</p>
+<p><b>Für wen es gedacht ist</b></p>
+<ul>
+<li>Für Trader, die eine Regel für den täglichen Drawdown einhalten, die eigene oder die einer Prop-Firma, und die Antwort wissen wollen, bevor die Order gesendet wird, nicht danach.</li>
+<li>Für alle, die das Lot für Gold, Währungen, Indizes und Krypto auf einem Konto in beliebiger Währung brauchen, Cent-Konten eingeschlossen.</li>
+<li>Es ist ein Werkzeug für das Money-Management. Es gibt keine Signale und handelt nicht.</li>
+</ul>
+<p><b>So fangen Sie an</b></p>
+<ul>
+<li>Öffnen Sie in MetaTrader 5 den Reiter "Market", suchen Sie das Programm nach seinem Namen und laden Sie es herunter.</li>
+<li>Ziehen Sie es aus dem Navigator auf einen Chart. In der Nähe des Preises erscheinen drei Linien: Einstieg, Stop, Ziel.</li>
+<li>Ziehen Sie die Stop-Linie auf Ihr Niveau und lesen Sie das Lot ab. Verschieben Sie die Einstiegslinie für eine Pending Order, oder drücken Sie "Entry: line", um zum Marktpreis zu wechseln.</li>
+</ul>
+<p><b>Schaltflächen im Panel</b></p>
+<ul>
+<li>"Entry: line" und "Entry: market": eine Pending Order an der Linie oder eine Order zum aktuellen Preis.</li>
+<li>"Target" zeigt oder verbirgt die Ziellinie. "Flip" setzt dieselben Abstände auf die andere Seite: aus Kauf wird Verkauf. "Reset" bringt die Linien zum aktuellen Preis zurück.</li>
+<li>"-" und "+" ändern das Risiko um einen Schritt. Ziehen Sie am Titel, um das Panel zu verschieben; die kleine Schaltfläche in der Ecke klappt es ein.</li>
+</ul>
+<p><b>Eingabeparameter</b></p>
+<ul>
+<li>Risiko: Prozent des Kontostands, Prozent der Equity oder Geld; der Wert; der Schritt der Schaltflächen.</li>
+<li>Kommission pro 1 Lot für eine Seite. Der Spread als Sicherheitsreserve: standardmäßig aus.</li>
+<li>Die Ziellinie und wo ein neues Ziel gesetzt wird, in Stop-Abständen. Pending Orders als ausgeführt zählen: an oder aus.</li>
+<li>Tageslimit: aus, Prozent oder Geld; der Wert; eine feste Kontogröße für den Prozentsatz, falls Ihre Regel vom Anfangskontostand rechnet.</li>
+<li>Der Verlust des Tages wird vom Kontostand zu Tagesbeginn, von der Equity zu Tagesbeginn oder vom höheren der beiden gerechnet. Der Tag beginnt um 00:00 Serverzeit, um 00:00 UTC oder zu einer beliebigen Stunde des Servers.</li>
+<li>Der Wert zu Beginn des heutigen Tages, falls Sie ihn aus dem Dashboard Ihres Kontos kennen.</li>
+<li>Farbschema, eigene Skalierung, Position, Farben der Linien.</li>
+</ul>
+<p><b>Gut zu wissen</b></p>
+<ul>
+<li>Es ist ein Rechner, kein Wächter: Er zeigt Zahlen und sendet, schließt oder sperrt nie etwas.</li>
+<li>Alles Geld ist in der Kontowährung und wird aus den Daten des Symbols bei Ihrem Broker gerechnet: Kontraktgröße und Tick-Wert der Verlustseite. Die Funktionen des Terminals zur Berechnung eines Trades sind in Indikatoren nicht erlaubt, deshalb ruft das Programm sie nicht auf.</li>
+<li>Die Margin ist eine Schätzung nach den Regeln der Plattform, deshalb trägt sie "~". Wo sie nicht sicher berechnet werden kann, wird die Zeile nicht gezeigt.</li>
+<li>"If all stops hit" ist der schlimmste Fall: Gegenläufige Positionen auf einem Symbol werden addiert, nicht verrechnet.</li>
+<li>Ein Stop kann zu einem schlechteren Preis als seinem Niveau ausgeführt werden. Slippage und Kurslücken sind in den Zahlen nicht enthalten.</li>
+<li>Die Equity zu Tagesbeginn ist nur bekannt, wenn das Programm in diesem Moment lief. Bis dahin wird der Kontostand verwendet, und das Panel sagt es.</li>
+<li>Der Tag ab 00:00 UTC stützt sich auf die Uhr Ihres Computers. Die Kommission aus den Eingabeparametern gilt nur für den geplanten Trade.</li>
+<li>Eine Kopie pro Chart. Keine DLL, keine Web-Anfragen, keine Dateien. Die Linien bleiben beim Wechsel des Zeitrahmens und werden zusammen mit dem Programm entfernt.</li>
+</ul>

@@ -1,0 +1,53 @@
+<p><b>Daily Limit Lot Size Calculator</b> est un calculateur de lot directement sur le graphique, qui sait aussi quelle part de la marge de perte du jour est encore libre. Faites glisser à la souris la ligne d'entrée et la ligne de stop et lisez le lot pour votre risque. Une ligne plus bas, vous voyez ce qui arrive au compte si chaque stop ouvert est touché, et le plus grand lot qui reste encore dans la limite de perte journalière.</p>
+<p><b>Ce que vous voyez</b></p>
+<ul>
+<li>Le lot pour le risque choisi : un pourcentage du solde, un pourcentage des fonds propres ou une somme d'argent. Le lot est toujours arrondi vers le bas au pas de volume du symbole.</li>
+<li>Le risque réel de ce lot en argent et en pourcentage, à côté du risque que vous avez demandé. Un outil qui ne montre que la taille de position cache l'écart créé par l'arrondi ; ici les deux chiffres sont à l'écran.</li>
+<li>La ligne d'objectif : gain en argent, distance en points et rapport entre gain et risque.</li>
+<li>Coûts : la commission par lot que vous indiquez est comprise dans le risque. Le spread actuel est affiché à côté et n'est pas ajouté à la perte tant que vous ne le demandez pas.</li>
+<li>La marge pour le trade, marquée "~", et la marge libre après lui.</li>
+<li>Trades ouverts : de combien les fonds propres changent si tous les stops sont touchés, les ordres en attente étant comptés comme exécutés. Les trades sans stop figurent sur une ligne à part, car leur perte n'a pas de limite.</li>
+<li>La journée : résultat clôturé, résultat flottant, ce qui reste de la limite maintenant et ce qui resterait après tous les stops.</li>
+<li>Le plus grand lot pour le nouveau trade qui garde le pire cas sous la limite. Il ne va pas jusqu'à la limite elle-même : une perte qui ne laisse exactement rien compte comme une limite franchie. Si votre lot est plus grand, la ligne devient rouge et dit en mots de combien il dépasse la limite.</li>
+</ul>
+<p><b>Pourquoi le spread n'est pas ajouté</b></p>
+<p>Pour un ordre en attente, la perte est exactement la distance entre l'entrée et le stop : un achat est exécuté à l'Ask et clôturé au Bid. Le spread n'est donc pas ajouté par défaut. Si vous voulez une réserve, activez le paramètre "Add the current spread to the loss as a safety margin". Pour une entrée au marché, le spread est déjà dans le prix d'entrée.</p>
+<p><b>À qui il s'adresse</b></p>
+<ul>
+<li>Aux traders qui suivent une règle de drawdown journalier, la leur ou celle d'une prop firm, et veulent la réponse avant l'envoi de l'ordre, pas après.</li>
+<li>À ceux qui ont besoin du lot pour l'or, les devises, les indices et les cryptomonnaies sur un compte dans n'importe quelle devise, comptes cent compris.</li>
+<li>C'est un outil de money management. Il ne donne pas de signaux et ne trade pas.</li>
+</ul>
+<p><b>Pour commencer</b></p>
+<ul>
+<li>Dans MetaTrader 5, ouvrez l'onglet "Market", trouvez le programme par son nom et téléchargez-le.</li>
+<li>Faites-le glisser du Navigateur sur un graphique. Trois lignes apparaissent près du prix : entrée, stop, objectif.</li>
+<li>Faites glisser la ligne de stop à votre niveau et lisez le lot. Déplacez la ligne d'entrée pour un ordre en attente, ou appuyez sur "Entry: line" pour passer au prix du marché.</li>
+</ul>
+<p><b>Boutons du panneau</b></p>
+<ul>
+<li>"Entry: line" et "Entry: market" : un ordre en attente sur la ligne ou un ordre au prix actuel.</li>
+<li>"Target" affiche ou masque la ligne d'objectif. "Flip" reporte les mêmes distances de l'autre côté : l'achat devient vente. "Reset" ramène les lignes au prix actuel.</li>
+<li>"-" et "+" changent le risque d'un pas. Faites glisser le titre pour déplacer le panneau ; le petit bouton dans le coin le replie.</li>
+</ul>
+<p><b>Paramètres d'entrée</b></p>
+<ul>
+<li>Risque : pourcentage du solde, pourcentage des fonds propres ou argent ; la valeur ; le pas des boutons.</li>
+<li>Commission pour 1 lot, pour un côté. Le spread comme marge de sécurité : désactivé par défaut.</li>
+<li>La ligne d'objectif et l'endroit où un nouvel objectif est placé, en distances de stop. Compter les ordres en attente comme exécutés : oui ou non.</li>
+<li>Limite journalière : désactivée, pourcentage ou argent ; la valeur ; une taille de compte fixe pour le pourcentage, si votre règle compte à partir du solde initial.</li>
+<li>La perte du jour est comptée à partir du solde au début de la journée, des fonds propres au début de la journée ou du plus élevé des deux. La journée commence à 00:00 heure du serveur, à 00:00 UTC ou à n'importe quelle heure du serveur.</li>
+<li>La valeur au début de la journée d'aujourd'hui, si vous la connaissez par le tableau de bord de votre compte.</li>
+<li>Thème, échelle propre, position, couleurs des lignes.</li>
+</ul>
+<p><b>Bon à savoir</b></p>
+<ul>
+<li>C'est un calculateur, pas un gardien : il montre des chiffres et n'envoie, ne clôture ni ne bloque jamais rien.</li>
+<li>Tout l'argent est dans la devise du compte et se calcule à partir des données du symbole chez votre broker : taille du contrat et valeur du tick du côté perdant. Les fonctions du terminal qui calculent un trade ne sont pas autorisées dans les indicateurs, le programme ne les appelle donc pas.</li>
+<li>La marge est une estimation selon les règles de la plateforme, c'est pourquoi elle porte "~". Là où elle ne peut pas être calculée avec certitude, la ligne n'est pas affichée.</li>
+<li>"If all stops hit" est le pire cas : les positions opposées sur un même symbole sont additionnées, pas compensées.</li>
+<li>Un stop peut être exécuté à un prix moins bon que son niveau. Le slippage et les gaps ne sont pas dans les chiffres.</li>
+<li>Les fonds propres au début de la journée ne sont connus que si le programme tournait à ce moment-là. Jusque-là le solde est utilisé, et le panneau le dit.</li>
+<li>La journée à partir de 00:00 UTC s'appuie sur l'horloge de votre ordinateur. La commission des paramètres s'applique uniquement au trade prévu.</li>
+<li>Une copie par graphique. Pas de DLL, pas de requêtes web, pas de fichiers. Les lignes restent quand vous changez d'unité de temps et sont retirées avec le programme.</li>
+</ul>

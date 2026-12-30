@@ -1,0 +1,40 @@
+<p><b>Consistency Rule Day Meter</b>, prop firma hesabınızın tutarlılık kuralı veya en iyi gün kuralı denen kural karşısında nerede durduğunu gösterir: en iyi gün, son kâr ödemesinden (payout) beri kazanılan kârın belirlenmiş bir payından fazla olamaz. Panel, daha ne kadar kazanmanız gerektiğini ve bugünün ne kadar ekleyebileceğini söyler.</p>
+<p><b>Kural, sade sözlerle</b></p>
+<p>Bu kuralı uygulayan bir firma, kâr ancak birkaç güne yayılmışsa ödeme yapar. %30 limit alalım. Dönemin kârı 2 475.00, en iyi gün 780.00 getirdi. 780 / 2 475 = %31.5, limitin üstünde. Kârın 780 / 0.30 = 2 600.00 olması gerekir, yani kazanılacak 125.00 kaldı. Yeni bir gün 780.00'dan fazla getirirse en iyi gün o olur ve gereken kâr yeniden yükselir. Panel bu hesabı kapanan her işlemden sonra tekrarlar.</p>
+<p><b>Panel ne gösterir</b></p>
+<ul>
+<li>Dönemin kârı, tarihiyle birlikte en iyi gün, onun payı ve sizin limitiniz.</li>
+<li>"Still to earn": kural için eksik olan kâr ve bunun için gereken en az gün sayısı.</li>
+<li>"Room left today": bugün, kuralı bozan yeni bir en iyi güne dönüşmeden önce daha ne kadar kazanabilir.</li>
+<li>"If all closed now": açık pozisyonların sonucu bugüne eklenmiş olarak aynı sayılar.</li>
+<li>Firmanızın istediği sayı karşısında kârlı günler; bir günün sayılması için en düşük sonuçla birlikte. Zararlı günler ve toplamları da gösterilir.</li>
+<li>Bir gün şeridi: her gün için bir çubuk, en iyi gün vurgulu, bugün işaretli. Tarihini ve sonucunu okumak için bir çubuğun üzerine gelin.</li>
+<li>Belirlediyseniz, kâr hedefi için bir satır.</li>
+<li>Bugün, payının sizin belirlediğiniz oranına (varsayılan %80) ulaştığında ve payın üstüne çıktığında bir uyarı (ses, pencere, push): her biri için günde bir kez.</li>
+</ul>
+<p><b>Nasıl hesaplar</b></p>
+<ul>
+<li>Hesabın kapanmış işlemlerini okur: her işlemin kârı, swapı, komisyonu ve ücreti, o işlemin gününde. Brokerin ayrı işlem olarak kaydettiği komisyonlar, faizler, temettüler ve vergiler de sayılır.</li>
+<li>Para yatırma, para çekme, kredi, bonus, düzeltmeler ve kesintiler kâr değildir: dışarıda bırakılır ve sayıları gösterilir.</li>
+<li>Kısmi kapanışlar, birden fazla sembol, hedging ve netting hesaplar, cent hesaplar ve her yatırma para birimi desteklenir.</li>
+<li>Dönem, son para çekme işleminden sonra kendiliğinden veya sizin belirlediğiniz tarihten başlar.</li>
+<li>Yeni bir gün sunucunun 00:00'ında, 00:00 UTC'de, birkaç saat kaydırılmış sunucu saatine göre veya Avrupa ya da ABD yaz saati takvimli bir saat diliminin gece yarısında başlayabilir.</li>
+<li>Limit, dönemin net kârının veya yalnızca kârlı günlerin toplamının bir payı olabilir. Firmalar ikisini de kullanır ve ikisi aynı işlemler için farklı yüzdeler verir.</li>
+</ul>
+<p><b>Bilmekte fayda var</b></p>
+<ul>
+<li>Kurallar firmadan firmaya değişir: limit, dönem, günün başladığı saat, neyin kâr sayıldığı. Firmanızın kurallarını okuyun, girdileri ona göre ayarlayın ve firmanın paneliyle karşılaştırın. Bu panel değil, firmanın sayıları belirleyicidir.</li>
+<li>Bazı firmalar ödenen kârı işlem hesabında para çekme olarak kaydetmez veya size yeni bir hesap verir. O zaman dönemin başlangıç tarihini elle ayarlayın.</li>
+<li>Program günleri sayar. Tek bir işlem veya tek bir "işlem fikri" için limit başka bir kuraldır ve burada sayılmaz.</li>
+<li>UTC günü ve saat dilimi günü için program, sunucunun saat dilimini bilgisayarınızın saatiyle ölçer. Bu saati doğru tutun veya farkı girdilere yazın.</li>
+<li>Panel yalnızca bilgi verir. Hiçbir şey açmaz, değiştirmez ve kapatmaz, işlem iznine ihtiyacı yoktur. Bir göstergedir, bu yüzden herhangi bir Expert Advisor ile aynı grafikte durabilir.</li>
+<li>DLL yok, web isteği yok, dosya yok. Panel koyu veya açık grafiğe, Windows ölçeğine ve sizin ölçeğinize uyar. Başlığından sürükleyin.</li>
+</ul>
+<p><b>Girdiler</b></p>
+<ul>
+<li>Kural: % olarak limit, limitin neyin payı olduğu, "eşit olması yetmez", gereken kârlı gün sayısı, kârlı bir günün en düşük sonucu, kâr hedefi.</li>
+<li>Dönem: son para çekmeden sonra veya bir tarihten; belirlenen tutardan küçük para çekmeler atlanabilir.</li>
+<li>İşlem günü: sunucu, UTC, kaydırılmış sunucu saati veya bir saat dilimi; dilimin ve sunucu saatinin yaz saati; sunucu saati eksi UTC (99 = ölç).</li>
+<li>Uyarı: kapalı, ses veya pencere; payın oranı; açık pozisyonları say; ses dosyası; push.</li>
+<li>Panel: "If all closed now" satırları, konum, boyut.</li>
+</ul>

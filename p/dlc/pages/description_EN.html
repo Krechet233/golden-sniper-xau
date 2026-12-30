@@ -1,0 +1,53 @@
+<p><b>Daily Limit Lot Size Calculator</b> is a lot size calculator that works on the chart and also knows how much of today's loss room is still free. Drag the entry line and the stop line with the mouse and read the lot for your risk. One row lower you see what happens to the account if every open stop is hit, and the largest lot that still stays inside the daily loss limit.</p>
+<p><b>What you see</b></p>
+<ul>
+<li>The lot for the risk you set: a percent of the balance, a percent of the equity, or a sum of money. The lot is always rounded down to the volume step of the symbol.</li>
+<li>The real risk of that lot in money and in percent, next to the risk you asked for. A tool that shows only the position size hides the difference made by rounding; here both numbers are on the screen.</li>
+<li>The target line: profit in money, distance in points and the ratio of profit to risk.</li>
+<li>Costs: the commission you set per lot is inside the risk. The current spread is shown next to it and is not added to the loss unless you ask for it.</li>
+<li>Margin for the trade, marked "~", and the free margin after it.</li>
+<li>Open trades: how much the equity changes if all stops are hit, with pending orders counted as filled. Trades without a stop stand in a separate row, because their loss has no limit.</li>
+<li>The day: closed result, floating result, how much of the limit is left now and how much would be left after all stops.</li>
+<li>The largest lot for the new trade that keeps the worst case below the limit. It does not go up to the limit itself: a loss that leaves exactly nothing counts as a broken limit. If your lot is larger, the row turns red and says in words by how much it goes past the limit.</li>
+</ul>
+<p><b>Why the spread is not added</b></p>
+<p>For a pending order the loss is exactly the distance between the entry and the stop: a buy is filled at the Ask and closed at the Bid. So the spread is not added by default. If you want a reserve, turn on the input "Add the current spread to the loss as a safety margin". With an entry at the market the spread is already inside the entry price.</p>
+<p><b>Who it is for</b></p>
+<ul>
+<li>Traders who keep a daily drawdown rule of their own or of a prop firm and want the answer before the order is sent, not after.</li>
+<li>Anyone who needs the lot for gold, currencies, indices and crypto on an account in any currency, cent accounts included.</li>
+<li>It is a tool for money management. It gives no signals and does not trade.</li>
+</ul>
+<p><b>How to start</b></p>
+<ul>
+<li>In MetaTrader 5 open the Market tab, find the program by its name and download it.</li>
+<li>Drag it from the Navigator onto a chart. Three lines appear near the price: entry, stop, target.</li>
+<li>Drag the stop line to your level and read the lot. Move the entry line for a pending order, or press "Entry: line" to switch to the market price.</li>
+</ul>
+<p><b>Buttons on the panel</b></p>
+<ul>
+<li>"Entry: line" and "Entry: market": a pending order at the line, or an order at the current price.</li>
+<li>"Target" shows or hides the target line. "Flip" puts the same distances on the other side: buy becomes sell. "Reset" brings the lines back to the current price.</li>
+<li>"-" and "+" change the risk by one step. Drag the title to move the panel; the small button in the corner folds it.</li>
+</ul>
+<p><b>Inputs</b></p>
+<ul>
+<li>Risk: percent of the balance, percent of the equity or money; the value; the step of the buttons.</li>
+<li>Commission per 1 lot for one side. Add the current spread to the loss as a safety margin: on or off, off by default.</li>
+<li>The target line and where a new target is put, in stop distances. Pending orders counted as filled: on or off.</li>
+<li>Daily limit: off, percent or money; the value; a fixed account size for the percent, if your rule counts from the initial balance.</li>
+<li>The loss of the day is counted from the balance at the start of the day, the equity at the start of the day, or the higher of the two. The day starts at 00:00 server time, at 00:00 UTC, or at any hour of the server.</li>
+<li>The value at the start of today, if you know it from the dashboard of your account.</li>
+<li>Theme, own scale, position, colours of the lines.</li>
+</ul>
+<p><b>Good to know</b></p>
+<ul>
+<li>It is a calculator, not a guard: it shows numbers and never sends, closes or blocks anything.</li>
+<li>All money is in the account currency and is counted from the data of the symbol at your broker: contract size and the tick value of the losing side. The trade calculation functions of the terminal are not allowed in indicators, so the program does not call them.</li>
+<li>The margin is an estimate by the rules of the platform, which is why it carries "~". Where it cannot be counted for sure, the row is not shown.</li>
+<li>"If all stops hit" is the worst case: opposite positions on one symbol are added up, not netted.</li>
+<li>A stop can be filled at a worse price than its level. Slippage and gaps are not in the numbers.</li>
+<li>The equity at the start of the day is known only if the program was running at that moment. Until then the balance is used and the panel says so.</li>
+<li>The 00:00 UTC day relies on the clock of your computer. The commission from the inputs is applied to the planned trade only.</li>
+<li>One copy per chart. No DLL, no web requests, no files. The lines stay when you change the timeframe and are removed together with the program.</li>
+</ul>

@@ -1,0 +1,1 @@
+Première version : lot d'après les lignes d'entrée et de stop, perte si tous les stops sont touchés, reste de la limite journalière, plus grand lot sous la limite.

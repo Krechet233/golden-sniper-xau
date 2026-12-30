@@ -1,0 +1,53 @@
+<p><b>Daily Limit Lot Size Calculator</b>, doğrudan grafik üzerinde çalışan bir lot hesaplayıcıdır ve bugünkü zarar payının ne kadarının hâlâ boş olduğunu da bilir. Giriş çizgisini ve stop çizgisini fareyle sürükleyin, riskinize göre lotu okuyun. Bir satır aşağıda, açık stopların hepsi çalışırsa hesaba ne olacağını ve günlük zarar limiti içinde kalan en büyük lotu görürsünüz.</p>
+<p><b>Ne görürsünüz</b></p>
+<ul>
+<li>Belirlediğiniz risk için lot: bakiyenin yüzdesi, varlığın (equity) yüzdesi veya bir para tutarı. Lot her zaman sembolün hacim adımına aşağı doğru yuvarlanır.</li>
+<li>Bu lotun para ve yüzde olarak gerçek riski, istediğiniz riskin yanında. Yalnızca pozisyon büyüklüğü gösteren bir araç yuvarlamadan doğan farkı gizler; burada iki sayı da ekrandadır.</li>
+<li>Hedef çizgisi: para olarak kâr, puan olarak uzaklık ve kârın riske oranı.</li>
+<li>Maliyetler: lot başına belirlediğiniz komisyon riskin içindedir. Güncel spread yanında gösterilir ve siz istemedikçe zarara eklenmez.</li>
+<li>İşlem için teminat, "~" ile işaretli, ve işlemden sonraki serbest teminat.</li>
+<li>Açık işlemler: bütün stoplar çalışırsa varlığın ne kadar değişeceği; bekleyen emirler gerçekleşmiş sayılır. Stopsuz işlemler ayrı bir satırda durur, çünkü zararlarının sınırı yoktur.</li>
+<li>Gün: kapanmış sonuç, açık pozisyonların sonucu, limitten şu an ne kadar kaldığı ve bütün stoplardan sonra ne kadar kalacağı.</li>
+<li>Yeni işlem için, en kötü durumu limitin altında tutan en büyük lot. Limitin kendisine kadar çıkmaz: geriye tam olarak hiçbir şey bırakmayan bir zarar, limitin aşılması sayılır. Lotunuz daha büyükse satır kırmızı olur ve limiti ne kadar aştığını sözle yazar.</li>
+</ul>
+<p><b>Spread neden eklenmez</b></p>
+<p>Bekleyen bir emirde zarar, giriş ile stop arasındaki uzaklığa tam olarak eşittir: alış Ask fiyatından gerçekleşir, Bid fiyatından kapanır. Bu yüzden spread varsayılan olarak eklenmez. Bir pay isterseniz "Add the current spread to the loss as a safety margin" girdisini açın. Piyasa fiyatından girişte spread zaten giriş fiyatının içindedir.</p>
+<p><b>Kimler için</b></p>
+<ul>
+<li>Kendisinin veya bir prop firmanın günlük düşüş (drawdown) kuralına uyan ve cevabı emri gönderdikten sonra değil, göndermeden önce bilmek isteyen yatırımcılar için.</li>
+<li>Altın, dövizler, endeksler ve kripto için, cent hesaplar dahil her para birimindeki hesapta lota ihtiyacı olan herkes için.</li>
+<li>Bir para yönetimi aracıdır. Sinyal vermez ve işlem yapmaz.</li>
+</ul>
+<p><b>Nasıl başlanır</b></p>
+<ul>
+<li>MetaTrader 5'te "Market" sekmesini açın, programı adıyla bulun ve indirin.</li>
+<li>Onu Kılavuz (Navigator) penceresinden bir grafiğe sürükleyin. Fiyatın yakınında üç çizgi belirir: giriş, stop, hedef.</li>
+<li>Stop çizgisini kendi seviyenize sürükleyin ve lotu okuyun. Bekleyen emir için giriş çizgisini taşıyın veya piyasa fiyatına geçmek için "Entry: line" düğmesine basın.</li>
+</ul>
+<p><b>Paneldeki düğmeler</b></p>
+<ul>
+<li>"Entry: line" ve "Entry: market": çizgide bekleyen bir emir veya güncel fiyattan bir emir.</li>
+<li>"Target" hedef çizgisini gösterir veya gizler. "Flip" aynı uzaklıkları öbür tarafa koyar: alış satışa döner. "Reset" çizgileri güncel fiyata geri getirir.</li>
+<li>"-" ve "+" riski bir adım değiştirir. Paneli taşımak için başlığı sürükleyin; köşedeki küçük düğme paneli katlar.</li>
+</ul>
+<p><b>Girdiler</b></p>
+<ul>
+<li>Risk: bakiyenin yüzdesi, varlığın yüzdesi veya para; değer; düğmelerin adımı.</li>
+<li>Tek yön için 1 lot başına komisyon. Güvenlik payı olarak spread: varsayılan olarak kapalı.</li>
+<li>Hedef çizgisi ve yeni hedefin stop uzaklığı cinsinden nereye konacağı. Bekleyen emirleri gerçekleşmiş say: açık veya kapalı.</li>
+<li>Günlük limit: kapalı, yüzde veya para; değer; kuralınız başlangıç bakiyesinden hesaplıyorsa yüzde için sabit bir hesap büyüklüğü.</li>
+<li>Günün zararı, gün başındaki bakiyeden, gün başındaki varlıktan veya ikisinden yüksek olandan hesaplanır. Gün, sunucu saatiyle 00:00'da, 00:00 UTC'de veya sunucunun herhangi bir saatinde başlar.</li>
+<li>Hesabınızın panelinden biliyorsanız, bugünün başındaki değer.</li>
+<li>Tema, kendi ölçeği, konum, çizgilerin renkleri.</li>
+</ul>
+<p><b>Bilmekte fayda var</b></p>
+<ul>
+<li>Bu bir hesaplayıcıdır, bekçi değildir: sayıları gösterir ve hiçbir zaman bir şey göndermez, kapatmaz veya engellemez.</li>
+<li>Bütün para hesap para birimindedir ve brokerinizdeki sembol verilerinden hesaplanır: sözleşme büyüklüğü ve zarar tarafının tik değeri. Terminalin işlem hesaplama fonksiyonlarına göstergelerde izin verilmez, bu yüzden program onları çağırmaz.</li>
+<li>Teminat, platformun kurallarına göre bir tahmindir, bu yüzden "~" taşır. Kesin hesaplanamadığı yerde satır gösterilmez.</li>
+<li>"If all stops hit" en kötü durumdur: aynı semboldeki zıt pozisyonlar toplanır, birbirinden düşülmez.</li>
+<li>Bir stop, seviyesinden daha kötü bir fiyattan gerçekleşebilir. Kayma (slippage) ve fiyat boşlukları sayılara dahil değildir.</li>
+<li>Gün başındaki varlık, yalnızca program o anda çalışıyorsa bilinir. O zamana kadar bakiye kullanılır ve panel bunu yazar.</li>
+<li>00:00 UTC ile başlayan gün bilgisayarınızın saatine dayanır. Girdilerdeki komisyon yalnızca planlanan işleme uygulanır.</li>
+<li>Grafik başına bir kopya. DLL yok, web isteği yok, dosya yok. Çizgiler zaman dilimi değişince yerinde kalır ve programla birlikte kaldırılır.</li>
+</ul>

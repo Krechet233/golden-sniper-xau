@@ -1,0 +1,1 @@
+Première version : part du meilleur jour dans le profit de la période, combien il reste à gagner, marge pour aujourd'hui, bande de jours, alerte.

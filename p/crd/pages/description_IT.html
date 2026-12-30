@@ -1,0 +1,40 @@
+<p><b>Consistency Rule Day Meter</b> mostra a che punto è il vostro conto di una prop firm rispetto alla regola chiamata regola di consistenza o regola del giorno migliore: il giorno migliore non può valere più di una quota fissata del profitto realizzato dall'ultimo payout. Il pannello vi dice quanto resta da guadagnare e quanto può aggiungere la giornata di oggi.</p>
+<p><b>La regola in parole semplici</b></p>
+<p>Una società con questa regola paga solo quando il profitto è distribuito su più giorni. Prendiamo un limite del 30%. Il profitto del periodo è 2 475.00 e il giorno migliore ha dato 780.00. 780 / 2 475 = 31.5%, sopra il limite. Il profitto deve arrivare a 780 / 0.30 = 2 600.00, quindi restano 125.00 da guadagnare. Se un nuovo giorno dà più di 780.00, diventa il giorno migliore e il profitto richiesto sale di nuovo. Il pannello ripete questo calcolo dopo ogni transazione chiusa.</p>
+<p><b>Che cosa mostra il pannello</b></p>
+<ul>
+<li>Il profitto del periodo, il giorno migliore con la sua data, la sua quota e il vostro limite.</li>
+<li>"Still to earn": il profitto che manca per rispettare la regola e il numero minimo di giorni necessari.</li>
+<li>"Room left today": quanto può ancora rendere la giornata di oggi prima di diventare un nuovo giorno migliore che viola la regola.</li>
+<li>"If all closed now": gli stessi numeri con il risultato fluttuante delle posizioni aperte aggiunto a oggi.</li>
+<li>I giorni in profitto rispetto al numero che chiede la vostra società, con un risultato minimo perché un giorno conti. Sono mostrati anche i giorni in perdita e la loro somma.</li>
+<li>Una striscia di giorni: una barra per giorno, il giorno migliore evidenziato, oggi segnato. Puntate una barra per leggerne data e risultato.</li>
+<li>Una riga per l'obiettivo di profitto, se ne avete impostato uno.</li>
+<li>Un avviso (suono, finestra, push) quando oggi raggiunge la quota del suo spazio che impostate, 80% per impostazione predefinita, e quando supera lo spazio: una volta al giorno per ciascuno.</li>
+</ul>
+<p><b>Come conta</b></p>
+<ul>
+<li>Legge le transazioni chiuse del conto: profitto, swap, commissione e spese di ogni transazione, nel giorno di quella transazione. Sono contati anche commissioni, interessi, dividendi e tasse che il broker registra come transazioni separate.</li>
+<li>Depositi, prelievi, credito, bonus, correzioni e addebiti non sono profitto: vengono esclusi e ne viene mostrato il numero.</li>
+<li>Sono supportati chiusure parziali, più simboli, conti hedging e netting, conti cent e qualsiasi valuta di deposito.</li>
+<li>Il periodo inizia da solo dopo l'ultimo prelievo, oppure dalla data che impostate.</li>
+<li>Un nuovo giorno può iniziare alle 00:00 del server, alle 00:00 UTC, all'ora del server spostata di alcune ore, o alla mezzanotte di un fuso orario con il calendario dell'ora legale europea o statunitense.</li>
+<li>Il limite può essere una quota del profitto netto del periodo o solo della somma dei giorni in profitto. Le società usano entrambi i modi, e i due danno percentuali diverse per le stesse operazioni.</li>
+</ul>
+<p><b>Buono a sapersi</b></p>
+<ul>
+<li>Le regole cambiano da società a società: il limite, il periodo, l'ora in cui inizia il giorno, che cosa conta come profitto. Leggete le regole della vostra società, impostate i parametri di conseguenza e confrontate con la dashboard della società. Decidono i numeri della società, non questo pannello.</li>
+<li>Alcune società non registrano un profitto pagato come prelievo sul conto di trading, oppure vi danno un conto nuovo. Allora impostate a mano la data di inizio del periodo.</li>
+<li>Il programma conta i giorni. Un limite per una singola operazione o per una "idea di trading" è un'altra regola e qui non viene contato.</li>
+<li>Per il giorno UTC e per il giorno di un fuso orario il programma misura il fuso del server con l'orologio del vostro computer. Tenete quell'orologio esatto, oppure scrivete la differenza nei parametri.</li>
+<li>Il pannello è solo informativo. Non apre, non modifica e non chiude nulla e non ha bisogno del permesso di fare trading. È un indicatore, quindi può stare su un grafico insieme a qualsiasi Expert Advisor.</li>
+<li>Niente DLL, niente richieste web, niente file. Il pannello segue un grafico scuro o chiaro, la scala di Windows e la vostra scala. Trascinatelo per il titolo.</li>
+</ul>
+<p><b>Parametri di input</b></p>
+<ul>
+<li>Regola: limite in %, di che cosa il limite è una quota, "uguale non basta", giorni in profitto richiesti, risultato minimo di un giorno in profitto, obiettivo di profitto.</li>
+<li>Periodo: dopo l'ultimo prelievo o da una data; i prelievi inferiori a un importo impostato possono essere saltati.</li>
+<li>Giorno di trading: server, UTC, ora del server spostata o un fuso orario; ora legale del fuso e dell'orologio del server; ora del server meno UTC (99 = misurare).</li>
+<li>Avviso: spento, suono o finestra; quota dello spazio; contare le posizioni aperte; file audio; push.</li>
+<li>Pannello: le righe "If all closed now", posizione, dimensione.</li>
+</ul>

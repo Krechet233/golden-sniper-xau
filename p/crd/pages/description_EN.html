@@ -1,0 +1,40 @@
+<p><b>Consistency Rule Day Meter</b> shows where your funded account stands against the consistency rule, which some firms call the best day rule: the best day may not be more than a set share of the profit made since the last payout. The panel tells you how much is still to earn and how much today may add.</p>
+<p><b>The rule in plain words</b></p>
+<p>A firm with this rule pays only when the profit is spread over several days. Take a limit of 30%. The profit of the period is 2 475.00 and the best day made 780.00. 780 / 2 475 = 31.5%, above the limit. The profit has to reach 780 / 0.30 = 2 600.00, so 125.00 is still to earn. If a new day makes more than 780.00, it becomes the best day and the required profit goes up again. The panel repeats this arithmetic after every closed deal.</p>
+<p><b>What the panel shows</b></p>
+<ul>
+<li>Profit of the period, the best day with its date, its share and your limit.</li>
+<li>"Still to earn": the profit that is missing for the rule and the smallest number of days it takes.</li>
+<li>"Room left today": how much today may still make before it turns into a new best day that breaks the rule.</li>
+<li>"If all closed now": the same numbers with the floating result of the open positions added to today.</li>
+<li>Profitable days against the number your firm asks for, with a minimum result for a day to count. Losing days and their sum are shown as well.</li>
+<li>A strip of days: one bar for a day, the best day highlighted, today marked. Point at a bar to read its date and result.</li>
+<li>A row for the profit target, if you set one.</li>
+<li>An alert (sound, window, push) when today reaches the share of its room that you set, 80% by default, and when it goes above the room: once a day for each.</li>
+</ul>
+<p><b>How it counts</b></p>
+<ul>
+<li>It reads the closed deals of the account: profit, swap, commission and fee of every deal, on the day of that deal. Commissions, interest, dividends and taxes that the broker books as separate deals are counted too.</li>
+<li>Deposits, withdrawals, credit, bonus, corrections and charges are not profit: they are left out and their number is shown.</li>
+<li>Partial closes, several symbols, hedging and netting accounts, cent accounts and any deposit currency are supported.</li>
+<li>The period starts by itself after the last withdrawal, or from the date you set.</li>
+<li>A new day can start at 00:00 of the server, at 00:00 UTC, at the server time moved by some hours, or at midnight of a time zone with the European or the US summer time calendar.</li>
+<li>The limit can be a share of the net profit of the period or of the sum of the profitable days only. Firms use both, and the two give different percentages for the same trades.</li>
+</ul>
+<p><b>Good to know</b></p>
+<ul>
+<li>Rules differ from one prop firm to another: the limit, the period, the hour the day starts, what counts as profit. Read the rules of your firm, set the inputs to match and compare with the dashboard of the firm. The numbers of the firm decide, not this panel.</li>
+<li>Some firms do not book a paid profit as a withdrawal on the trading account, or they give you a new account. Then set the start date of the period by hand.</li>
+<li>The program counts days. A limit for one trade or for one "trade idea" is another rule and is not counted here.</li>
+<li>For the UTC day and the time zone day the program measures the time zone of the server with the clock of your computer. Keep that clock right, or type the difference into the inputs.</li>
+<li>The panel is information only. It opens, changes and closes nothing and needs no permission to trade. It is an indicator, so it can stay on a chart together with any Expert Advisor.</li>
+<li>No DLL, no web requests, no files. The panel follows a dark or a light chart, the Windows scale and your own scale. Drag it by the title.</li>
+</ul>
+<p><b>Inputs</b></p>
+<ul>
+<li>Rule: limit in %, what the limit is a share of, "equal is not enough", profitable days required, minimum result of a profitable day, profit target.</li>
+<li>Period: after the last withdrawal or from a date; withdrawals smaller than a set amount can be skipped.</li>
+<li>Trading day: server, UTC, moved server time, or a time zone; summer time of the zone and of the server clock; server time minus UTC (99 = measure).</li>
+<li>Alert: off, sound or window; share of the room; count the open positions; sound file; push.</li>
+<li>Panel: the rows "If all closed now", position, size.</li>
+</ul>

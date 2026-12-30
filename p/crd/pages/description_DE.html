@@ -1,0 +1,40 @@
+<p><b>Consistency Rule Day Meter</b> zeigt, wo Ihr Konto bei einer Prop-Firma gegenüber der Regel steht, die man Konsistenzregel oder Best-Day-Regel nennt: der beste Tag darf nicht mehr als einen festgelegten Anteil des Gewinns ausmachen, der seit der letzten Auszahlung erzielt wurde. Das Panel sagt Ihnen, wie viel noch zu verdienen ist und wie viel der heutige Tag hinzufügen darf.</p>
+<p><b>Die Regel in einfachen Worten</b></p>
+<p>Eine Firma mit dieser Regel zahlt nur aus, wenn der Gewinn auf mehrere Tage verteilt ist. Nehmen wir ein Limit von 30%. Der Gewinn der Periode ist 2 475.00, und der beste Tag brachte 780.00. 780 / 2 475 = 31.5%, über dem Limit. Der Gewinn muss 780 / 0.30 = 2 600.00 erreichen, also sind noch 125.00 zu verdienen. Bringt ein neuer Tag mehr als 780.00, wird er der beste Tag, und der nötige Gewinn steigt wieder. Das Panel wiederholt diese Rechnung nach jedem geschlossenen Deal.</p>
+<p><b>Was das Panel zeigt</b></p>
+<ul>
+<li>Gewinn der Periode, den besten Tag mit Datum, seinen Anteil und Ihr Limit.</li>
+<li>"Still to earn": der Gewinn, der für die Regel fehlt, und die kleinste Zahl von Tagen, die es dauert.</li>
+<li>"Room left today": wie viel der heutige Tag noch bringen darf, bevor er zu einem neuen besten Tag wird, der die Regel bricht.</li>
+<li>"If all closed now": dieselben Zahlen, wenn das schwebende Ergebnis der offenen Positionen zum heutigen Tag addiert wird.</li>
+<li>Gewinntage gegenüber der Zahl, die Ihre Firma verlangt, mit einem Mindestergebnis, ab dem ein Tag zählt. Verlusttage und ihre Summe werden ebenfalls gezeigt.</li>
+<li>Ein Streifen der Tage: ein Balken pro Tag, der beste Tag hervorgehoben, der heutige markiert. Zeigen Sie auf einen Balken, um Datum und Ergebnis zu lesen.</li>
+<li>Eine Zeile für das Gewinnziel, wenn Sie eines eingestellt haben.</li>
+<li>Ein Alarm (Ton, Fenster, Push), wenn der heutige Tag den von Ihnen eingestellten Anteil seines Spielraums erreicht, standardmäßig 80%, und wenn er über den Spielraum hinausgeht: je einmal pro Tag.</li>
+</ul>
+<p><b>Wie gerechnet wird</b></p>
+<ul>
+<li>Es liest die geschlossenen Deals des Kontos: Gewinn, Swap, Kommission und Gebühr jedes Deals, am Tag dieses Deals. Kommissionen, Zinsen, Dividenden und Steuern, die der Broker als eigene Deals bucht, werden ebenfalls gezählt.</li>
+<li>Einzahlungen, Abhebungen, Kredit, Bonus, Korrekturen und Belastungen sind kein Gewinn: sie werden ausgelassen, und ihre Zahl wird gezeigt.</li>
+<li>Teilschließungen, mehrere Symbole, Hedging- und Netting-Konten, Cent-Konten und jede Einlagewährung werden unterstützt.</li>
+<li>Die Periode beginnt von selbst nach der letzten Abhebung oder ab dem Datum, das Sie einstellen.</li>
+<li>Ein neuer Tag kann um 00:00 des Servers beginnen, um 00:00 UTC, nach der um einige Stunden verschobenen Serverzeit oder um Mitternacht einer Zeitzone mit dem europäischen oder dem US-Sommerzeitkalender.</li>
+<li>Das Limit kann ein Anteil am Nettogewinn der Periode sein oder nur an der Summe der Gewinntage. Firmen verwenden beides, und die beiden ergeben für dieselben Trades verschiedene Prozentsätze.</li>
+</ul>
+<p><b>Gut zu wissen</b></p>
+<ul>
+<li>Die Regeln unterscheiden sich von Firma zu Firma: das Limit, die Periode, die Stunde des Tagesbeginns, was als Gewinn zählt. Lesen Sie die Regeln Ihrer Firma, stellen Sie die Eingabeparameter passend ein und vergleichen Sie mit dem Dashboard der Firma. Es entscheiden die Zahlen der Firma, nicht dieses Panel.</li>
+<li>Manche Firmen buchen einen ausgezahlten Gewinn nicht als Abhebung auf dem Handelskonto, oder sie geben Ihnen ein neues Konto. Dann stellen Sie das Startdatum der Periode von Hand ein.</li>
+<li>Das Programm zählt Tage. Ein Limit für einen einzelnen Trade oder für eine "Trade-Idee" ist eine andere Regel und wird hier nicht gezählt.</li>
+<li>Für den UTC-Tag und den Tag einer Zeitzone misst das Programm die Zeitzone des Servers mit der Uhr Ihres Computers. Halten Sie diese Uhr genau, oder tragen Sie die Differenz in die Eingabeparameter ein.</li>
+<li>Das Panel dient nur der Information. Es öffnet, ändert und schließt nichts und braucht keine Handelserlaubnis. Es ist ein Indikator und kann deshalb zusammen mit jedem Expert Advisor auf einem Chart stehen.</li>
+<li>Keine DLL, keine Web-Anfragen, keine Dateien. Das Panel folgt einem dunklen oder hellen Chart, der Windows-Skalierung und Ihrer eigenen Skalierung. Ziehen Sie es am Titel.</li>
+</ul>
+<p><b>Eingabeparameter</b></p>
+<ul>
+<li>Regel: Limit in %, wovon das Limit ein Anteil ist, "gleich reicht nicht", verlangte Gewinntage, Mindestergebnis eines Gewinntages, Gewinnziel.</li>
+<li>Periode: nach der letzten Abhebung oder ab einem Datum; Abhebungen unter einem eingestellten Betrag können übersprungen werden.</li>
+<li>Handelstag: Server, UTC, verschobene Serverzeit oder eine Zeitzone; Sommerzeit der Zone und der Serveruhr; Serverzeit minus UTC (99 = messen).</li>
+<li>Alarm: aus, Ton oder Fenster; Anteil des Spielraums; offene Positionen mitzählen; Tondatei; Push.</li>
+<li>Panel: die Zeilen "If all closed now", Position, Größe.</li>
+</ul>

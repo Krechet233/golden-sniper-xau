@@ -1,0 +1,53 @@
+<p><b>Daily Limit Lot Size Calculator</b> é uma calculadora de lote direto no gráfico, que também sabe quanto da margem de perda de hoje ainda está livre. Arraste com o mouse a linha de entrada e a linha de stop e leia o lote para o seu risco. Uma linha abaixo você vê o que acontece com a conta se cada stop aberto for atingido, e o maior lote que ainda fica dentro do limite de perda diária.</p>
+<p><b>O que você vê</b></p>
+<ul>
+<li>O lote para o risco definido: uma porcentagem do saldo, uma porcentagem do capital líquido ou uma quantia em dinheiro. O lote é sempre arredondado para baixo até o passo de volume do símbolo.</li>
+<li>O risco real desse lote em dinheiro e em porcentagem, ao lado do risco que você pediu. Uma ferramenta que mostra só o tamanho da posição esconde a diferença criada pelo arredondamento; aqui os dois números estão na tela.</li>
+<li>A linha do alvo: lucro em dinheiro, distância em pontos e a relação entre lucro e risco.</li>
+<li>Custos: a comissão por lote que você define está dentro do risco. O spread atual é mostrado ao lado e não é somado à perda enquanto você não pedir.</li>
+<li>A margem para a operação, marcada com "~", e a margem livre depois dela.</li>
+<li>Operações abertas: quanto o capital líquido muda se todos os stops forem atingidos, com as ordens pendentes contadas como executadas. As operações sem stop ficam em uma linha separada, porque a perda delas não tem limite.</li>
+<li>O dia: resultado fechado, resultado flutuante, quanto do limite resta agora e quanto restaria depois de todos os stops.</li>
+<li>O maior lote para a nova operação que mantém o pior caso abaixo do limite. Ele não vai até o próprio limite: uma perda que deixa exatamente nada conta como limite quebrado. Se o seu lote for maior, a linha fica vermelha e diz em palavras em quanto ele passa do limite.</li>
+</ul>
+<p><b>Por que o spread não é somado</b></p>
+<p>Em uma ordem pendente a perda é exatamente a distância entre a entrada e o stop: uma compra é executada no Ask e fechada no Bid. Por isso o spread não é somado por padrão. Se quiser uma reserva, ligue o parâmetro "Add the current spread to the loss as a safety margin". Em uma entrada a mercado o spread já está dentro do preço de entrada.</p>
+<p><b>Para quem é</b></p>
+<ul>
+<li>Para traders que seguem uma regra de drawdown diário, própria ou de uma mesa proprietária (prop firm), e querem a resposta antes de enviar a ordem, não depois.</li>
+<li>Para quem precisa do lote para ouro, moedas, índices e criptomoedas em uma conta em qualquer moeda, contas cent incluídas.</li>
+<li>É uma ferramenta de gerenciamento de capital. Não dá sinais e não negocia.</li>
+</ul>
+<p><b>Como começar</b></p>
+<ul>
+<li>No MetaTrader 5 abra a aba "Mercado", encontre o programa pelo nome e baixe-o.</li>
+<li>Arraste-o do "Navegador" para um gráfico. Perto do preço aparecem três linhas: entrada, stop, alvo.</li>
+<li>Arraste a linha de stop até o seu nível e leia o lote. Mova a linha de entrada para uma ordem pendente, ou pressione "Entry: line" para passar ao preço de mercado.</li>
+</ul>
+<p><b>Botões do painel</b></p>
+<ul>
+<li>"Entry: line" e "Entry: market": uma ordem pendente na linha ou uma ordem ao preço atual.</li>
+<li>"Target" mostra ou esconde a linha do alvo. "Flip" coloca as mesmas distâncias do outro lado: a compra vira venda. "Reset" traz as linhas de volta ao preço atual.</li>
+<li>"-" e "+" mudam o risco em um passo. Arraste o título para mover o painel; o botão pequeno no canto o recolhe.</li>
+</ul>
+<p><b>Parâmetros de entrada</b></p>
+<ul>
+<li>Risco: porcentagem do saldo, porcentagem do capital líquido ou dinheiro; o valor; o passo dos botões.</li>
+<li>Comissão por 1 lote para um lado. O spread como margem de segurança: desligado por padrão.</li>
+<li>A linha do alvo e onde um novo alvo é colocado, em distâncias de stop. Contar as ordens pendentes como executadas: sim ou não.</li>
+<li>Limite diário: desligado, porcentagem ou dinheiro; o valor; um tamanho fixo de conta para a porcentagem, se a sua regra conta a partir do saldo inicial.</li>
+<li>A perda do dia é contada a partir do saldo no início do dia, do capital líquido no início do dia ou do maior dos dois. O dia começa às 00:00 do servidor, às 00:00 UTC ou em qualquer hora do servidor.</li>
+<li>O valor no início do dia de hoje, se você o conhece pelo painel da sua conta.</li>
+<li>Tema, escala própria, posição, cores das linhas.</li>
+</ul>
+<p><b>Bom saber</b></p>
+<ul>
+<li>É uma calculadora, não um guarda: mostra números e nunca envia, fecha ou bloqueia nada.</li>
+<li>Todo o dinheiro está na moeda da conta e é calculado pelos dados do símbolo na sua corretora: tamanho do contrato e valor do tick do lado perdedor. As funções do terminal que calculam uma operação não são permitidas em indicadores, por isso o programa não as chama.</li>
+<li>A margem é uma estimativa pelas regras da plataforma, por isso leva "~". Onde ela não pode ser calculada com certeza, a linha não é mostrada.</li>
+<li>"If all stops hit" é o pior caso: posições opostas em um mesmo símbolo são somadas, não compensadas.</li>
+<li>Um stop pode ser executado a um preço pior que o seu nível. Slippage e gaps não estão nos números.</li>
+<li>O capital líquido no início do dia só é conhecido se o programa estava rodando naquele momento. Até lá o saldo é usado, e o painel diz isso.</li>
+<li>O dia a partir das 00:00 UTC depende do relógio do seu computador. A comissão dos parâmetros vale só para a operação planejada.</li>
+<li>Uma cópia por gráfico. Sem DLL, sem requisições web, sem arquivos. As linhas ficam quando você muda de timeframe e são removidas junto com o programa.</li>
+</ul>

@@ -1,0 +1,40 @@
+<p><b>Consistency Rule Day Meter</b> mostra como a sua conta de mesa proprietária (prop firm) está em relação à regra chamada regra de consistência ou regra do melhor dia: o melhor dia não pode valer mais do que uma parte definida do lucro obtido desde o último saque de lucros (payout). O painel diz quanto ainda falta ganhar e quanto o dia de hoje pode acrescentar.</p>
+<p><b>A regra em palavras simples</b></p>
+<p>Uma empresa com essa regra só paga quando o lucro está distribuído por vários dias. Tome um limite de 30%. O lucro do período é 2 475.00 e o melhor dia rendeu 780.00. 780 / 2 475 = 31.5%, acima do limite. O lucro precisa chegar a 780 / 0.30 = 2 600.00, então ainda faltam 125.00. Se um novo dia render mais de 780.00, ele vira o melhor dia e o lucro exigido sobe de novo. O painel refaz essa conta depois de cada transação fechada.</p>
+<p><b>O que o painel mostra</b></p>
+<ul>
+<li>O lucro do período, o melhor dia com a data, a parte dele e o seu limite.</li>
+<li>"Still to earn": o lucro que falta para cumprir a regra e o menor número de dias necessário.</li>
+<li>"Room left today": quanto o dia de hoje ainda pode render antes de virar um novo melhor dia que quebra a regra.</li>
+<li>"If all closed now": os mesmos números com o resultado flutuante das posições abertas somado a hoje.</li>
+<li>Dias com lucro diante do número que a sua empresa pede, com um resultado mínimo para o dia contar. Os dias com prejuízo e a soma deles também aparecem.</li>
+<li>Uma faixa de dias: uma barra por dia, o melhor dia destacado, o de hoje marcado. Aponte para uma barra para ler a data e o resultado.</li>
+<li>Uma linha para a meta de lucro, se você definiu uma.</li>
+<li>Um alerta (som, janela, push) quando o dia de hoje chega à parte do seu espaço que você definir, 80% por padrão, e quando passa do espaço: uma vez por dia para cada um.</li>
+</ul>
+<p><b>Como ele conta</b></p>
+<ul>
+<li>Lê as transações fechadas da conta: lucro, swap, comissão e taxa de cada transação, no dia dessa transação. Comissões, juros, dividendos e impostos que a corretora lança como transações separadas também são contados.</li>
+<li>Depósitos, saques, crédito, bônus, correções e débitos não são lucro: ficam de fora e o número deles é mostrado.</li>
+<li>Fechamentos parciais, vários símbolos, contas hedging e netting, contas cent e qualquer moeda de depósito são suportados.</li>
+<li>O período começa sozinho depois do último saque, ou a partir da data que você definir.</li>
+<li>Um novo dia pode começar às 00:00 do servidor, às 00:00 UTC, pela hora do servidor deslocada em algumas horas, ou à meia-noite de um fuso horário com o calendário de horário de verão europeu ou dos EUA.</li>
+<li>O limite pode ser uma parte do lucro líquido do período ou apenas da soma dos dias com lucro. As empresas usam as duas formas, e as duas dão porcentagens diferentes para as mesmas operações.</li>
+</ul>
+<p><b>Bom saber</b></p>
+<ul>
+<li>As regras mudam de empresa para empresa: o limite, o período, a hora em que o dia começa, o que conta como lucro. Leia as regras da sua empresa, ajuste os parâmetros de acordo e compare com o painel da empresa. Quem decide são os números da empresa, não este painel.</li>
+<li>Algumas empresas não lançam um lucro pago como saque na conta de negociação, ou dão a você uma conta nova. Nesse caso, defina a data de início do período à mão.</li>
+<li>O programa conta dias. Um limite para uma única operação ou para uma "ideia de trade" é outra regra e não é contado aqui.</li>
+<li>Para o dia UTC e o dia de um fuso horário, o programa mede o fuso do servidor com o relógio do seu computador. Mantenha esse relógio certo, ou digite a diferença nos parâmetros.</li>
+<li>O painel é apenas informativo. Não abre, não altera e não fecha nada e não precisa de permissão para negociar. É um indicador, então pode ficar em um gráfico junto com qualquer Expert Advisor.</li>
+<li>Sem DLL, sem requisições web, sem arquivos. O painel acompanha um gráfico escuro ou claro, a escala do Windows e a sua própria escala. Arraste-o pelo título.</li>
+</ul>
+<p><b>Parâmetros de entrada</b></p>
+<ul>
+<li>Regra: limite em %, de que o limite é uma parte, "igual não basta", dias com lucro exigidos, resultado mínimo de um dia com lucro, meta de lucro.</li>
+<li>Período: depois do último saque ou a partir de uma data; saques menores que um valor definido podem ser ignorados.</li>
+<li>Dia de negociação: servidor, UTC, hora do servidor deslocada ou um fuso horário; horário de verão do fuso e do relógio do servidor; hora do servidor menos UTC (99 = medir).</li>
+<li>Alerta: desligado, som ou janela; parte do espaço; contar as posições abertas; arquivo de som; push.</li>
+<li>Painel: as linhas "If all closed now", posição, tamanho.</li>
+</ul>

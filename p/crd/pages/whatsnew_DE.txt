@@ -1,0 +1,1 @@
+Erste Version: Anteil des besten Tages am Gewinn der Periode, wie viel noch zu verdienen ist, Spielraum für heute, Streifen der Tage, Alarm.

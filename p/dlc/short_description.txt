@@ -1,0 +1,1 @@
+Drag the entry and stop lines: the lot for your risk, the loss if all stops hit, the largest lot below your daily limit.

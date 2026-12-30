@@ -1,0 +1,40 @@
+<p><b>Consistency Rule Day Meter</b> muestra cómo está su cuenta de una empresa de fondeo (prop firm) frente a la regla que llaman regla de consistencia o regla del mejor día: el mejor día no puede suponer más de una parte fijada del beneficio obtenido desde el último retiro de beneficios (payout). El panel le dice cuánto falta por ganar y cuánto puede añadir el día de hoy.</p>
+<p><b>La regla en palabras sencillas</b></p>
+<p>Una empresa con esta regla paga solo cuando el beneficio está repartido en varios días. Tomemos un límite del 30%. El beneficio del periodo es 2 475.00 y el mejor día dio 780.00. 780 / 2 475 = 31.5%, por encima del límite. El beneficio tiene que llegar a 780 / 0.30 = 2 600.00, así que faltan 125.00 por ganar. Si un día nuevo da más de 780.00, pasa a ser el mejor día y el beneficio necesario vuelve a subir. El panel repite esta cuenta después de cada operación cerrada.</p>
+<p><b>Qué muestra el panel</b></p>
+<ul>
+<li>Beneficio del periodo, el mejor día con su fecha, su parte y su límite.</li>
+<li>"Still to earn": el beneficio que falta para cumplir la regla y el menor número de días que hacen falta.</li>
+<li>"Room left today": cuánto puede ganar todavía el día de hoy antes de convertirse en un nuevo mejor día que rompa la regla.</li>
+<li>"If all closed now": los mismos números con el resultado flotante de las posiciones abiertas sumado al día de hoy.</li>
+<li>Días con beneficio frente al número que pide su empresa, con un resultado mínimo para que un día cuente. También se muestran los días con pérdida y su suma.</li>
+<li>Una tira de días: una barra por día, el mejor día resaltado, el de hoy marcado. Apunte a una barra para leer su fecha y su resultado.</li>
+<li>Una fila para el objetivo de beneficio, si lo ha indicado.</li>
+<li>Una alerta (sonido, ventana, push) cuando el día de hoy llega a la parte de su margen que usted fije, 80% por defecto, y cuando pasa por encima del margen: una vez al día para cada una.</li>
+</ul>
+<p><b>Cómo cuenta</b></p>
+<ul>
+<li>Lee las transacciones cerradas de la cuenta: beneficio, swap, comisión y tasa de cada transacción, en el día de esa transacción. También se cuentan las comisiones, intereses, dividendos e impuestos que el bróker anota como transacciones aparte.</li>
+<li>Depósitos, retiros, crédito, bono, correcciones y cargos no son beneficio: se dejan fuera y se muestra cuántos son.</li>
+<li>Se admiten cierres parciales, varios símbolos, cuentas de cobertura (hedging) y de compensación (netting), cuentas cent y cualquier divisa de depósito.</li>
+<li>El periodo empieza por sí solo después del último retiro, o desde la fecha que usted indique.</li>
+<li>Un día nuevo puede empezar a las 00:00 del servidor, a las 00:00 UTC, según la hora del servidor desplazada unas horas, o a la medianoche de una zona horaria con el calendario de horario de verano europeo o de EE. UU.</li>
+<li>El límite puede ser una parte del beneficio neto del periodo o solo de la suma de los días con beneficio. Las empresas usan las dos formas, y dan porcentajes distintos para las mismas operaciones.</li>
+</ul>
+<p><b>Conviene saber</b></p>
+<ul>
+<li>Las reglas cambian de una empresa a otra: el límite, el periodo, la hora en que empieza el día, qué cuenta como beneficio. Lea las reglas de su empresa, ajuste los parámetros a ellas y compare con el panel de la empresa. Deciden los números de la empresa, no este panel.</li>
+<li>Algunas empresas no anotan el beneficio pagado como un retiro en la cuenta de trading, o le dan una cuenta nueva. Entonces ponga a mano la fecha de inicio del periodo.</li>
+<li>El programa cuenta días. Un límite para una sola operación o para una "idea de trading" es otra regla y aquí no se cuenta.</li>
+<li>Para el día UTC y el día de una zona horaria, el programa mide la zona horaria del servidor con el reloj de su ordenador. Mantenga ese reloj en hora, o escriba la diferencia en los parámetros.</li>
+<li>El panel es solo informativo. No abre, cambia ni cierra nada y no necesita permiso para operar. Es un indicador, así que puede estar en un gráfico junto con cualquier Asesor Experto.</li>
+<li>Sin DLL, sin peticiones web, sin archivos. El panel sigue un gráfico oscuro o claro, la escala de Windows y su propia escala. Arrástrelo por el título.</li>
+</ul>
+<p><b>Parámetros de entrada</b></p>
+<ul>
+<li>Regla: límite en %, de qué es parte el límite, "igual no basta", días con beneficio exigidos, resultado mínimo de un día con beneficio, objetivo de beneficio.</li>
+<li>Periodo: después del último retiro o desde una fecha; los retiros menores que un importe fijado se pueden omitir.</li>
+<li>Día de trading: servidor, UTC, hora del servidor desplazada o una zona horaria; horario de verano de la zona y del reloj del servidor; hora del servidor menos UTC (99 = medir).</li>
+<li>Alerta: apagada, sonido o ventana; parte del margen; contar las posiciones abiertas; archivo de sonido; push.</li>
+<li>Panel: las filas "If all closed now", posición, tamaño.</li>
+</ul>
