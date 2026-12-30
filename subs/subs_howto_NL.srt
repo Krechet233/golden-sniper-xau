@@ -1,0 +1,121 @@
+1
+00:00:00,600 --> 00:00:03,830
+Voordat je betaalt voor een goudrobot:
+test hem zelf.
+
+2
+00:00:03,850 --> 00:00:06,290
+Het is gratis en kost vijf stappen.
+
+3
+00:00:06,790 --> 00:00:10,200
+Stap één. Klik op de productpagina
+op "Free Demo".
+
+4
+00:00:10,220 --> 00:00:13,270
+Druk daarna in MetaTrader 5 op Ctrl+R.
+
+5
+00:00:13,290 --> 00:00:15,810
+Dat opent de Strategie Tester.
+
+6
+00:00:16,010 --> 00:00:18,680
+Kies de Expert: Golden Sniper XAU.
+
+7
+00:00:18,700 --> 00:00:20,880
+Symbool: het goud van je broker.
+
+8
+00:00:20,900 --> 00:00:22,540
+Timeframe: H1.
+
+9
+00:00:22,690 --> 00:00:24,660
+Storting: 10 000 USD.
+
+10
+00:00:24,680 --> 00:00:26,580
+Hefboom: 1:100.
+
+11
+00:00:26,600 --> 00:00:29,290
+En het rekeningtype moet hedging zijn.
+
+12
+00:00:29,840 --> 00:00:35,870
+Stap twee. De datum:
+van 01.01.2026 tot 12.12.2026.
+
+13
+00:00:36,420 --> 00:00:38,430
+Stap drie. Modellering.
+
+14
+00:00:38,480 --> 00:00:40,390
+Hier gaan de meeste tests mis.
+
+15
+00:00:40,640 --> 00:00:43,310
+Kies "1 minuut OHLC": dat gaat snel.
+
+16
+00:00:43,330 --> 00:00:47,300
+Of "Elke tick gebaseerd op echte ticks":
+dat is nauwkeuriger.
+
+17
+00:00:47,500 --> 00:00:51,080
+Niet "Alleen open prijzen":
+dan komen er helemaal geen trades.
+
+18
+00:00:51,430 --> 00:00:52,820
+Klik nu op Starten.
+
+19
+00:00:53,310 --> 00:00:57,800
+De eerste run duurt langer: de tester
+laadt ook drie valutaparen.
+
+20
+00:00:58,500 --> 00:01:11,590
+Stap 4: Vergelijk. Wij, echte ticks:
+246 trades, +48 371 USD, drawdown 12.6%.
+
+21
+00:01:11,800 --> 00:01:13,670
+Dat is de tester, op historie.
+
+22
+00:01:13,690 --> 00:01:14,790
+Geen belofte.
+
+23
+00:01:15,040 --> 00:01:19,730
+Jouw cijfers wijken af: elke broker heeft
+eigen koersen, spread en swap.
+
+24
+00:01:20,330 --> 00:01:22,750
+Nog iets. Kijk niet eerst naar de winst.
+
+25
+00:01:22,770 --> 00:01:26,350
+Kijk naar de drawdown, het aantal trades
+en de slechtste maand.
+
+26
+00:01:26,950 --> 00:01:29,740
+Stap vijf. Lees daarna
+de volledige handleiding.
+
+27
+00:01:29,760 --> 00:01:32,750
+Of huur de robot eerst drie maanden.
+
+28
+00:01:33,300 --> 00:01:35,410
+Eerst testen. Dan beslissen.

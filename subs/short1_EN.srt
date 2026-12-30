@@ -1,0 +1,59 @@
+1
+00:00:00,400 --> 00:00:02,028
+How often does gold hit your stop?
+
+2
+00:00:02,048 --> 00:00:02,871
+I measured it.
+
+3
+00:00:02,891 --> 00:00:05,032
+9 years of gold, minute by minute.
+
+4
+00:00:05,122 --> 00:00:06,592
+A stop of 1 ATR.
+
+5
+00:00:06,612 --> 00:00:08,932
+Hit within an hour: about 14%.
+
+6
+00:00:08,952 --> 00:00:10,894
+Within 4 hours: about 40%.
+
+7
+00:00:10,914 --> 00:00:12,617
+Within a day: 75%.
+
+8
+00:00:12,637 --> 00:00:14,066
+Nobody has to hunt your stop.
+
+9
+00:00:14,086 --> 00:00:15,606
+Gold just moves that much.
+
+10
+00:00:15,696 --> 00:00:16,781
+And a 10-dollar stop?
+
+11
+00:00:16,801 --> 00:00:19,775
+In 2019, 4 hours took it out 4% of the time.
+
+12
+00:00:19,795 --> 00:00:22,136
+In 2026: 66%.
+
+13
+00:00:22,156 --> 00:00:24,206
+Same 10 dollars. Different gold.
+
+14
+00:00:24,296 --> 00:00:25,540
+Check it on your own chart.
+
+15
+00:00:25,560 --> 00:00:27,253
+Free script in the description.

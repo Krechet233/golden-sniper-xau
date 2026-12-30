@@ -1,0 +1,55 @@
+1
+00:00:00,400 --> 00:00:02,211
+Fibonacci 61.8.
+
+2
+00:00:02,231 --> 00:00:03,710
+Does price really turn there?
+
+3
+00:00:03,800 --> 00:00:07,113
+I measured 17,210 swings on gold.
+
+4
+00:00:07,133 --> 00:00:09,844
+If the level worked, pullbacks would pile up there.
+
+5
+00:00:09,864 --> 00:00:10,664
+They don't.
+
+6
+00:00:10,754 --> 00:00:12,885
+At the level: 1.83%.
+
+7
+00:00:12,905 --> 00:00:14,778
+Right next to it: 1.98%.
+
+8
+00:00:14,798 --> 00:00:17,119
+A coin-flip market: 1.82%.
+
+9
+00:00:17,209 --> 00:00:19,423
+And once a pullback reaches 61.8,
+
+10
+00:00:19,443 --> 00:00:21,364
+the swing goes on one time in three.
+
+11
+00:00:21,384 --> 00:00:22,422
+Same as the coin.
+
+12
+00:00:22,442 --> 00:00:26,008
+No bump. No step. 59 or 64 would serve just as well.
+
+13
+00:00:26,098 --> 00:00:27,420
+Check it on your own chart.
+
+14
+00:00:27,440 --> 00:00:29,035
+Free script in the description.

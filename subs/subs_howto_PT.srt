@@ -1,0 +1,124 @@
+1
+00:00:00,600 --> 00:00:03,830
+Antes de pagar por um robô de ouro,
+teste você mesmo.
+
+2
+00:00:03,850 --> 00:00:06,290
+É grátis e são cinco passos.
+
+3
+00:00:06,790 --> 00:00:10,200
+Passo um. Na página do produto,
+clique em "Baixar demo grátis".
+
+4
+00:00:10,220 --> 00:00:13,270
+Depois, no MetaTrader 5, aperte Ctrl+R.
+
+5
+00:00:13,290 --> 00:00:15,810
+Isso abre o Testador de Estratégia.
+
+6
+00:00:16,010 --> 00:00:18,680
+Escolha o Expert Advisor:
+Golden Sniper XAU.
+
+7
+00:00:18,700 --> 00:00:20,880
+Ativo: o ouro da sua corretora.
+
+8
+00:00:20,900 --> 00:00:22,540
+Timeframe: H1.
+
+9
+00:00:22,690 --> 00:00:24,660
+Depósito: 10 000 USD.
+
+10
+00:00:24,680 --> 00:00:26,580
+Alavancagem: 1:100.
+
+11
+00:00:26,600 --> 00:00:29,290
+E a conta precisa ser do tipo hedge.
+
+12
+00:00:29,840 --> 00:00:35,870
+Passo dois. As datas:
+de 01.01.2026 a 12.12.2026.
+
+13
+00:00:36,420 --> 00:00:38,430
+Passo três. Modelagem.
+
+14
+00:00:38,480 --> 00:00:40,390
+É aqui que quase todo teste dá errado.
+
+15
+00:00:40,640 --> 00:00:43,310
+Escolha "OHLC por 1 minuto": é rápido.
+
+16
+00:00:43,330 --> 00:00:47,300
+Ou "Cada tick é baseado em um tick real":
+é mais preciso.
+
+17
+00:00:47,500 --> 00:00:51,080
+Não "Somente Abertura de Preços":
+não haverá nenhuma operação.
+
+18
+00:00:51,430 --> 00:00:52,820
+Agora clique em Iniciar.
+
+19
+00:00:53,310 --> 00:00:57,800
+A primeira vez demora mais: o testador
+também carrega três pares de moedas.
+
+20
+00:00:58,500 --> 00:01:11,590
+Passo 4: compare. Nós, ticks reais:
+246 operações, +48 371 USD, drawdown 12.6%
+
+21
+00:01:11,800 --> 00:01:13,670
+É o testador, em dados históricos.
+
+22
+00:01:13,690 --> 00:01:14,790
+Não é promessa.
+
+23
+00:01:15,040 --> 00:01:19,730
+Seus números serão outros: cada corretora
+tem suas próprias cotações, spread e swap.
+
+24
+00:01:20,330 --> 00:01:22,750
+Mais uma coisa. Não olhe primeiro
+para o lucro.
+
+25
+00:01:22,770 --> 00:01:26,350
+Olhe o drawdown, o número de operações
+e o pior mês.
+
+26
+00:01:26,950 --> 00:01:29,740
+Passo cinco. Depois, leia
+o guia completo.
+
+27
+00:01:29,760 --> 00:01:32,750
+Ou alugue o robô primeiro
+por três meses.
+
+28
+00:01:33,300 --> 00:01:35,410
+Primeiro teste. Depois decida.

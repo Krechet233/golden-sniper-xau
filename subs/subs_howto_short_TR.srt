@@ -1,0 +1,58 @@
+1
+00:00:00,350 --> 00:00:03,500
+Altın robotunu ücretsiz test edin:
+beş adım.
+
+2
+00:00:03,650 --> 00:00:07,850
+Bir. "Ücretsiz Demo"ya basın,
+sonra MetaTrader 5'te Ctrl+R.
+
+3
+00:00:07,870 --> 00:00:10,560
+Uzman: Golden Sniper XAU. Sembol: altın.
+
+4
+00:00:10,580 --> 00:00:15,790
+H1. 10 000 USD, kaldıraç 1:100, hedging.
+
+5
+00:00:15,960 --> 00:00:21,310
+İki. Tarih: 01.01.2026 - 12.12.2026.
+
+6
+00:00:21,480 --> 00:00:25,480
+Üç. Modelleme: "1 dakikalık OHLC"
+ya da gerçek tikler.
+
+7
+00:00:25,500 --> 00:00:29,080
+"Sadece açılış fiyatları" olmasın:
+hiç işlem açılmaz.
+
+8
+00:00:30,180 --> 00:00:41,200
+Dört. Kıyaslayın. Biz, gerçek tikler:
+246 işlem, +48 371 USD, drawdown %12.6.
+
+9
+00:00:41,270 --> 00:00:43,090
+Bu, sınayıcının geçmiş veri sonucu.
+
+10
+00:00:43,110 --> 00:00:44,190
+Vaat değil.
+
+11
+00:00:44,260 --> 00:00:48,800
+Sizde rakamlar farklı çıkar: her
+brokerın fiyatı, spread'i, swap'ı ayrı.
+
+12
+00:00:48,970 --> 00:00:52,040
+Beş. Kılavuzu okuyun
+ya da üç aylığına kiralayın.
+
+13
+00:00:52,240 --> 00:00:54,250
+Önce test edin. Sonra karar verin.

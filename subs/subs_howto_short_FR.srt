@@ -1,0 +1,59 @@
+1
+00:00:00,350 --> 00:00:03,500
+Testez gratuitement un robot pour l'or,
+en cinq étapes.
+
+2
+00:00:03,650 --> 00:00:07,850
+Un. Cliquez sur "Démo gratuite",
+puis Ctrl+R dans MetaTrader 5.
+
+3
+00:00:07,870 --> 00:00:10,560
+Expert : Golden Sniper XAU.
+Symbole : l'or.
+
+4
+00:00:10,580 --> 00:00:15,790
+H1. 10 000 USD, levier 1:100, hedging.
+
+5
+00:00:15,960 --> 00:00:21,310
+Deux. Dates : 01.01.2026 au 12.12.2026.
+
+6
+00:00:21,480 --> 00:00:25,480
+Trois. Modélisation : "1 minute OHLC"
+ou ticks réels.
+
+7
+00:00:25,500 --> 00:00:29,080
+Pas "Prix d'ouverture uniquement" :
+cela ne donne aucun trade.
+
+8
+00:00:30,180 --> 00:00:41,200
+Quatre. Comparez. Nous, ticks réels :
+246 trades, +48 371 USD, drawdown 12.6%.
+
+9
+00:00:41,270 --> 00:00:43,090
+C'est le testeur, sur l'historique.
+
+10
+00:00:43,110 --> 00:00:44,190
+Pas une promesse.
+
+11
+00:00:44,260 --> 00:00:48,800
+Vos chiffres seront différents : chaque
+broker a ses cotations, spread et swap.
+
+12
+00:00:48,970 --> 00:00:52,040
+Cinq. Lisez le guide
+ou louez-le pour trois mois.
+
+13
+00:00:52,240 --> 00:00:54,250
+Testez d'abord. Décidez ensuite.

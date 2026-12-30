@@ -1,0 +1,123 @@
+1
+00:00:00,600 --> 00:00:03,830
+Bir altın robotuna para ödemeden önce
+kendiniz test edin.
+
+2
+00:00:03,850 --> 00:00:06,290
+Ücretsiz ve yalnızca beş adım.
+
+3
+00:00:06,790 --> 00:00:10,200
+Birinci adım. Ürün sayfasında
+"Ücretsiz Demo" düğmesine basın.
+
+4
+00:00:10,220 --> 00:00:13,270
+Sonra MetaTrader 5'te Ctrl+R'ye basın.
+
+5
+00:00:13,290 --> 00:00:15,810
+Strateji Sınayıcı açılır.
+
+6
+00:00:16,010 --> 00:00:18,680
+Uzman olarak
+Golden Sniper XAU'yu seçin.
+
+7
+00:00:18,700 --> 00:00:20,880
+Sembol: brokerınızdaki altın.
+
+8
+00:00:20,900 --> 00:00:22,540
+Zaman dilimi: H1.
+
+9
+00:00:22,690 --> 00:00:24,660
+Teminat (depozito): 10 000 USD.
+
+10
+00:00:24,680 --> 00:00:26,580
+Kaldıraç: 1:100.
+
+11
+00:00:26,600 --> 00:00:29,290
+Hesap türü de hedging olmalı.
+
+12
+00:00:29,840 --> 00:00:35,870
+İkinci adım. Tarih:
+01.01.2026 - 12.12.2026.
+
+13
+00:00:36,420 --> 00:00:38,430
+Üçüncü adım. Modelleme.
+
+14
+00:00:38,480 --> 00:00:40,390
+Testlerin çoğu burada yanlış gider.
+
+15
+00:00:40,640 --> 00:00:43,310
+"1 dakikalık OHLC" seçin: hızlıdır.
+
+16
+00:00:43,330 --> 00:00:47,300
+Ya da "Gerçek tiklere dayanan tüm tikler":
+daha hassastır.
+
+17
+00:00:47,500 --> 00:00:51,080
+"Sadece açılış fiyatları" olmasın:
+hiç işlem açılmaz.
+
+18
+00:00:51,430 --> 00:00:52,820
+Şimdi Başla'ya basın.
+
+19
+00:00:53,310 --> 00:00:57,800
+İlk çalıştırma daha uzun sürer: sınayıcı
+üç döviz çiftini de yükler.
+
+20
+00:00:58,500 --> 00:01:11,590
+4. adım: kıyaslayın. Biz, gerçek tikler:
+246 işlem, +48 371 USD, drawdown %12.6.
+
+21
+00:01:11,800 --> 00:01:13,670
+Bu, sınayıcının geçmiş veri sonucu.
+
+22
+00:01:13,690 --> 00:01:14,790
+Vaat değil.
+
+23
+00:01:15,040 --> 00:01:19,730
+Sizde rakamlar farklı çıkar: her
+brokerın fiyatı, spread'i, swap'ı ayrı.
+
+24
+00:01:20,330 --> 00:01:22,750
+Bir şey daha. Önce kâra bakmayın.
+
+25
+00:01:22,770 --> 00:01:26,350
+Düşüşe (drawdown), işlem sayısına
+ve en kötü aya bakın.
+
+26
+00:01:26,950 --> 00:01:29,740
+Beşinci adım. Sonra tam
+kullanım kılavuzunu okuyun.
+
+27
+00:01:29,760 --> 00:01:32,750
+Ya da robotu önce
+üç aylığına kiralayın.
+
+28
+00:01:33,300 --> 00:01:35,410
+Önce test edin. Sonra karar verin.

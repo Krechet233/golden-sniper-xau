@@ -1,0 +1,126 @@
+1
+00:00:00,600 --> 00:00:03,830
+Bevor Sie für einen Gold-Roboter zahlen:
+Testen Sie ihn selbst.
+
+2
+00:00:03,850 --> 00:00:06,290
+Das ist kostenlos
+und braucht fünf Schritte.
+
+3
+00:00:06,790 --> 00:00:10,200
+Schritt eins. Klicken Sie auf der
+Produktseite auf "Demo gratis".
+
+4
+00:00:10,220 --> 00:00:13,270
+Dann in MetaTrader 5: Strg+R drücken.
+
+5
+00:00:13,290 --> 00:00:15,810
+Das öffnet den Strategietester.
+
+6
+00:00:16,010 --> 00:00:18,680
+Wählen Sie den Expert:
+Golden Sniper XAU.
+
+7
+00:00:18,700 --> 00:00:20,880
+Symbol: Gold bei Ihrem Broker.
+
+8
+00:00:20,900 --> 00:00:22,540
+Zeitrahmen: H1.
+
+9
+00:00:22,690 --> 00:00:24,660
+Einlage: 10 000 USD.
+
+10
+00:00:24,680 --> 00:00:26,580
+Hebel: 1:100.
+
+11
+00:00:26,600 --> 00:00:29,290
+Und der Kontotyp muss Hedging sein.
+
+12
+00:00:29,840 --> 00:00:35,870
+Schritt zwei. Das Datum:
+vom 01.01.2026 bis 12.12.2026.
+
+13
+00:00:36,420 --> 00:00:38,430
+Schritt drei. Modellierung.
+
+14
+00:00:38,480 --> 00:00:40,390
+Hier gehen die meisten Tests schief.
+
+15
+00:00:40,640 --> 00:00:43,310
+Wählen Sie "1 Minute OHLC":
+Das ist schnell.
+
+16
+00:00:43,330 --> 00:00:47,300
+Oder "Jeder Tick anhand realer Ticks":
+Das ist genauer.
+
+17
+00:00:47,500 --> 00:00:51,080
+Nicht "Nur Öffnungspreise":
+Damit gibt es gar keine Trades.
+
+18
+00:00:51,430 --> 00:00:52,820
+Jetzt den Test starten.
+
+19
+00:00:53,310 --> 00:00:57,800
+Der erste Lauf dauert länger: Der Tester
+lädt auch drei Währungspaare.
+
+20
+00:00:58,500 --> 00:01:11,590
+Schritt 4: Vergleichen. Wir, reale Ticks:
+246 Trades, +48 371 USD, Drawdown 12.6%.
+
+21
+00:01:11,800 --> 00:01:13,670
+Nur der Tester, historische Daten.
+
+22
+00:01:13,690 --> 00:01:14,790
+Kein Versprechen.
+
+23
+00:01:15,040 --> 00:01:19,730
+Ihre Zahlen werden abweichen: Jeder Broker
+hat eigene Kurse, Spreads und Swaps.
+
+24
+00:01:20,330 --> 00:01:22,750
+Noch etwas: Nicht zuerst
+auf den Gewinn schauen.
+
+25
+00:01:22,770 --> 00:01:26,350
+Schauen Sie auf Drawdown, Zahl der Trades
+und den schlechtesten Monat.
+
+26
+00:01:26,950 --> 00:01:29,740
+Schritt fünf. Lesen Sie dann
+die vollständige Anleitung.
+
+27
+00:01:29,760 --> 00:01:32,750
+Oder mieten Sie den Roboter
+zuerst für drei Monate.
+
+28
+00:01:33,300 --> 00:01:35,410
+Erst testen. Dann entscheiden.

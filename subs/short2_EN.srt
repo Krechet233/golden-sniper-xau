@@ -1,0 +1,47 @@
+1
+00:00:00,400 --> 00:00:02,457
+How far does gold run without a pullback?
+
+2
+00:00:02,477 --> 00:00:04,620
+For a grid, that's the whole question.
+
+3
+00:00:04,640 --> 00:00:06,681
+So I counted. 9 years of gold.
+
+4
+00:00:06,771 --> 00:00:09,020
+One step: a quarter of the daily ATR.
+
+5
+00:00:09,040 --> 00:00:12,527
+5 steps in a row, no pullback: about 31 times a year.
+
+6
+00:00:12,547 --> 00:00:14,452
+8 steps: about once a year.
+
+7
+00:00:14,542 --> 00:00:15,422
+Here's the twist.
+
+8
+00:00:15,442 --> 00:00:17,832
+Gold doesn't run further than a coin flip would.
+
+9
+00:00:17,922 --> 00:00:19,437
+The arithmetic does the damage.
+
+10
+00:00:19,457 --> 00:00:23,483
+By level 8, a doubling grid holds 255 times its first order.
+
+11
+00:00:23,573 --> 00:00:24,797
+Check it on your own chart.
+
+12
+00:00:24,817 --> 00:00:26,396
+Free script in the description.

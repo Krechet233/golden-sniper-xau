@@ -1,0 +1,172 @@
+1
+00:00:00,450 --> 00:00:01,830
+Zo ging het.
+
+2
+00:00:02,202 --> 00:00:03,238
+Ik ben ingenieur.
+
+3
+00:00:03,258 --> 00:00:04,539
+Ik repareer motoren.
+
+4
+00:00:04,737 --> 00:00:05,350
+Kapot?
+
+5
+00:00:05,370 --> 00:00:06,195
+Dan maak ik 'm.
+
+6
+00:00:06,215 --> 00:00:07,040
+Niet kapot?
+
+7
+00:00:07,060 --> 00:00:07,939
+Dan tune ik 'm.
+
+8
+00:00:08,117 --> 00:00:09,384
+Dat ben ik, trouwens.
+
+9
+00:00:09,807 --> 00:00:11,477
+En 's nachts: computers.
+
+10
+00:00:11,497 --> 00:00:12,322
+Hardware.
+
+11
+00:00:12,342 --> 00:00:13,121
+Code.
+
+12
+00:00:13,187 --> 00:00:13,982
+Koffie.
+
+13
+00:00:14,032 --> 00:00:16,124
+Op een nacht keek ik eens naar goud.
+
+14
+00:00:16,144 --> 00:00:18,659
+Het schokt, het ruist
+en er is geen handleiding.
+
+15
+00:00:18,679 --> 00:00:19,661
+Geen twijfel:
+
+16
+00:00:19,681 --> 00:00:20,799
+Het is een machine!
+
+17
+00:00:21,215 --> 00:00:22,199
+Simpel plan:
+
+18
+00:00:22,219 --> 00:00:24,152
+Een robot die volgens regels handelt.
+
+19
+00:00:24,172 --> 00:00:25,020
+Zonder zenuwen.
+
+20
+00:00:25,040 --> 00:00:26,309
+En zonder lunchpauze.
+
+21
+00:00:26,707 --> 00:00:27,834
+Makkelijk, dacht je?
+
+22
+00:00:28,034 --> 00:00:29,493
+Eerste poging: niks.
+
+23
+00:00:29,513 --> 00:00:30,971
+Tiende poging: niks.
+
+24
+00:00:30,991 --> 00:00:33,169
+Bij poging honderd telde ik niet meer.
+
+25
+00:00:33,526 --> 00:00:34,662
+Toen door de historie:
+
+26
+00:00:34,682 --> 00:00:36,253
+Negen jaar, elke tick.
+
+27
+00:00:36,273 --> 00:00:36,886
+Gesloopt.
+
+28
+00:00:36,906 --> 00:00:37,520
+Gemaakt.
+
+29
+00:00:37,540 --> 00:00:38,503
+Weer gesloopt.
+
+30
+00:00:38,596 --> 00:00:40,478
+En hier is hij: nummer tweehonderd.
+
+31
+00:00:40,498 --> 00:00:41,401
+Hij zit klaar.
+
+32
+00:00:41,451 --> 00:00:42,355
+Hij wacht.
+
+33
+00:00:42,399 --> 00:00:44,267
+Een stop-loss op elke trade.
+
+34
+00:00:44,512 --> 00:00:45,794
+Ik beloof geen magie:
+
+35
+00:00:45,814 --> 00:00:47,159
+Verliestrades horen erbij.
+
+36
+00:00:47,258 --> 00:00:48,993
+Het is techniek, geen loterij.
+
+37
+00:00:49,159 --> 00:00:49,984
+Niet overtuigd?
+
+38
+00:00:50,004 --> 00:00:50,980
+Test het zelf.
+
+39
+00:00:51,000 --> 00:00:51,824
+In de Strategie Tester.
+
+40
+00:00:51,844 --> 00:00:52,665
+Gratis.
+
+41
+00:00:52,962 --> 00:00:53,484
+Goed.
+
+42
+00:00:53,504 --> 00:00:54,421
+Weer aan het werk.
+
+43
+00:00:54,441 --> 00:00:56,514
+Waar ligt nou mijn sleutel tien?

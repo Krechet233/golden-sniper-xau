@@ -1,0 +1,124 @@
+1
+00:00:00,600 --> 00:00:03,830
+Antes de pagar por un robot de oro,
+pruébalo tú mismo.
+
+2
+00:00:03,850 --> 00:00:06,290
+Es gratis y son cinco pasos.
+
+3
+00:00:06,790 --> 00:00:10,200
+Paso uno. En la página del producto,
+pulsa "Descargar demo gratis".
+
+4
+00:00:10,220 --> 00:00:13,270
+Luego, en MetaTrader 5, pulsa Ctrl+R.
+
+5
+00:00:13,290 --> 00:00:15,810
+Se abre el Probador de Estrategias.
+
+6
+00:00:16,010 --> 00:00:18,680
+Elige el Experto: Golden Sniper XAU.
+
+7
+00:00:18,700 --> 00:00:20,880
+Símbolo: el oro de tu bróker.
+
+8
+00:00:20,900 --> 00:00:22,540
+Temporalidad: H1.
+
+9
+00:00:22,690 --> 00:00:24,660
+Depósito inicial: 10 000 USD.
+
+10
+00:00:24,680 --> 00:00:26,580
+Apalancamiento: 1:100.
+
+11
+00:00:26,600 --> 00:00:29,290
+Y la cuenta tiene que ser
+de tipo hedging.
+
+12
+00:00:29,840 --> 00:00:35,870
+Paso dos. El intervalo:
+del 01.01.2026 al 12.12.2026.
+
+13
+00:00:36,420 --> 00:00:38,430
+Paso tres. Modelado.
+
+14
+00:00:38,480 --> 00:00:40,390
+Aquí fallan casi todas las pruebas.
+
+15
+00:00:40,640 --> 00:00:43,310
+Elige "OHLC en M1": es rápido.
+
+16
+00:00:43,330 --> 00:00:47,300
+O "Cada tick a base de ticks reales":
+es más exacto.
+
+17
+00:00:47,500 --> 00:00:51,080
+No "Sólo precios de apertura":
+no habrá ninguna operación.
+
+18
+00:00:51,430 --> 00:00:52,820
+Ahora pulsa Empezar.
+
+19
+00:00:53,310 --> 00:00:57,800
+La primera vez tarda más: el probador
+carga también tres pares de divisas.
+
+20
+00:00:58,500 --> 00:01:11,590
+4. Compara. Nosotros: 246 operaciones,
++48 371 USD, drawdown 12.6% (ticks reales)
+
+21
+00:01:11,800 --> 00:01:13,670
+Es el probador, sobre el historial.
+
+22
+00:01:13,690 --> 00:01:14,790
+No es una promesa.
+
+23
+00:01:15,040 --> 00:01:19,730
+Tus cifras serán distintas: cada bróker
+tiene sus cotizaciones, spread y swap.
+
+24
+00:01:20,330 --> 00:01:22,750
+Una cosa más. No mires primero
+la ganancia.
+
+25
+00:01:22,770 --> 00:01:26,350
+Mira el drawdown, el número de
+operaciones y el peor mes.
+
+26
+00:01:26,950 --> 00:01:29,740
+Paso cinco. Después, lee
+la guía completa.
+
+27
+00:01:29,760 --> 00:01:32,750
+O alquila primero el robot
+por tres meses.
+
+28
+00:01:33,300 --> 00:01:35,410
+Primero prueba. Después decide.

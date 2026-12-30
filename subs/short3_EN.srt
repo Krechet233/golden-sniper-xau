@@ -1,0 +1,51 @@
+1
+00:00:00,400 --> 00:00:02,355
+RSI 70/30.
+
+2
+00:00:02,375 --> 00:00:03,626
+It's in every textbook.
+
+3
+00:00:03,646 --> 00:00:04,884
+Does it work on gold?
+
+4
+00:00:04,974 --> 00:00:07,901
+I checked 1,829 signals.
+
+5
+00:00:07,921 --> 00:00:09,846
+9 years. Hourly chart.
+
+6
+00:00:09,936 --> 00:00:13,666
+The test: what comes first, 1 ATR up, or 1 ATR down?
+
+7
+00:00:13,756 --> 00:00:17,270
+Sell signal. Price went up first, 53% of the time.
+
+8
+00:00:17,290 --> 00:00:19,116
+A random hour does the same.
+
+9
+00:00:19,206 --> 00:00:21,753
+Buy signal. Up first: 45%.
+
+10
+00:00:21,773 --> 00:00:24,134
+A bit worse than random. And not in every year.
+
+11
+00:00:24,154 --> 00:00:26,583
+9 years of signals. Pretty much a coin.
+
+12
+00:00:26,673 --> 00:00:27,927
+Check it on your own chart.
+
+13
+00:00:27,947 --> 00:00:29,654
+Free script in the description.

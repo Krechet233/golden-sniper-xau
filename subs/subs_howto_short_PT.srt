@@ -1,0 +1,59 @@
+1
+00:00:00,350 --> 00:00:03,500
+Teste um robô de ouro de graça,
+em cinco passos.
+
+2
+00:00:03,650 --> 00:00:07,850
+Um. Clique em "Baixar demo grátis",
+depois Ctrl+R no MetaTrader 5.
+
+3
+00:00:07,870 --> 00:00:10,560
+Expert Advisor: Golden Sniper XAU.
+Ativo: ouro.
+
+4
+00:00:10,580 --> 00:00:15,790
+H1. 10 000 USD, alavancagem 1:100, hedge.
+
+5
+00:00:15,960 --> 00:00:21,310
+Dois. Datas: 01.01.2026 a 12.12.2026.
+
+6
+00:00:21,480 --> 00:00:25,480
+Três. Modelagem: "OHLC por 1 minuto"
+ou ticks reais.
+
+7
+00:00:25,500 --> 00:00:29,080
+Não "Somente Abertura de Preços":
+aí não sai nenhuma operação.
+
+8
+00:00:30,180 --> 00:00:41,200
+Quatro. Compare. Nós, ticks reais:
+246 operações, +48 371 USD, drawdown 12.6%
+
+9
+00:00:41,270 --> 00:00:43,090
+É o testador, em dados históricos.
+
+10
+00:00:43,110 --> 00:00:44,190
+Não é promessa.
+
+11
+00:00:44,260 --> 00:00:48,800
+Seus números serão outros: cada corretora
+tem suas próprias cotações, spread e swap.
+
+12
+00:00:48,970 --> 00:00:52,040
+Cinco. Leia o guia
+ou alugue por três meses.
+
+13
+00:00:52,240 --> 00:00:54,250
+Primeiro teste. Depois decida.

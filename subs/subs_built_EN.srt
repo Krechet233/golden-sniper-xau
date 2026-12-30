@@ -1,0 +1,171 @@
+1
+00:00:00,450 --> 00:00:01,830
+Here's how it went.
+
+2
+00:00:02,202 --> 00:00:03,238
+I'm an engineer.
+
+3
+00:00:03,258 --> 00:00:04,539
+I fix motorbikes.
+
+4
+00:00:04,737 --> 00:00:05,350
+Broken?
+
+5
+00:00:05,370 --> 00:00:06,195
+I'll fix it.
+
+6
+00:00:06,215 --> 00:00:07,040
+Not broken?
+
+7
+00:00:07,060 --> 00:00:07,939
+I'll tune it.
+
+8
+00:00:08,117 --> 00:00:09,384
+That's me, by the way.
+
+9
+00:00:09,807 --> 00:00:11,477
+And at night, it's computers.
+
+10
+00:00:11,497 --> 00:00:12,322
+Hardware.
+
+11
+00:00:12,342 --> 00:00:13,121
+Code.
+
+12
+00:00:13,187 --> 00:00:13,982
+Coffee.
+
+13
+00:00:14,032 --> 00:00:16,124
+Then one night, I took a look at gold.
+
+14
+00:00:16,144 --> 00:00:18,659
+It twitches, it's noisy, and there's no manual.
+
+15
+00:00:18,679 --> 00:00:19,661
+No doubt about it.
+
+16
+00:00:19,681 --> 00:00:20,799
+It's a machine!
+
+17
+00:00:21,215 --> 00:00:22,199
+The plan was simple:
+
+18
+00:00:22,219 --> 00:00:24,152
+Build a robot that trades by the rules.
+
+19
+00:00:24,172 --> 00:00:25,020
+No nerves.
+
+20
+00:00:25,040 --> 00:00:26,309
+And no lunch breaks.
+
+21
+00:00:26,707 --> 00:00:27,834
+Thought it was that easy?
+
+22
+00:00:28,034 --> 00:00:29,493
+First build: nope.
+
+23
+00:00:29,513 --> 00:00:30,971
+Tenth build: nope.
+
+24
+00:00:30,991 --> 00:00:33,169
+By build one hundred, I'd stopped counting.
+
+25
+00:00:33,526 --> 00:00:34,662
+I ran it through history:
+
+26
+00:00:34,682 --> 00:00:36,253
+Nine years, every tick.
+
+27
+00:00:36,273 --> 00:00:36,886
+Broke it.
+
+28
+00:00:36,906 --> 00:00:37,520
+Fixed it.
+
+29
+00:00:37,540 --> 00:00:38,503
+Broke it again.
+
+30
+00:00:38,596 --> 00:00:40,478
+And here it is: build two hundred.
+
+31
+00:00:40,498 --> 00:00:41,401
+It sits.
+
+32
+00:00:41,451 --> 00:00:42,355
+It waits.
+
+33
+00:00:42,399 --> 00:00:44,267
+A stop-loss on every single trade.
+
+34
+00:00:44,512 --> 00:00:45,794
+I'm not promising magic:
+
+35
+00:00:45,814 --> 00:00:47,159
+Losing trades happen.
+
+36
+00:00:47,258 --> 00:00:48,993
+It's engineering, not a lottery.
+
+37
+00:00:49,159 --> 00:00:49,984
+Don't believe me?
+
+38
+00:00:50,004 --> 00:00:50,980
+Test it yourself.
+
+39
+00:00:51,000 --> 00:00:51,824
+In the tester.
+
+40
+00:00:51,844 --> 00:00:52,665
+For free.
+
+41
+00:00:52,962 --> 00:00:53,484
+Right.
+
+42
+00:00:53,504 --> 00:00:54,421
+Back to work.
+
+43
+00:00:54,441 --> 00:00:56,514
+Now, where's my ten-millimetre spanner?
